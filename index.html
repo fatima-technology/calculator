@@ -581,6 +581,15 @@ body{background:
 .mic-status.st-error{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
 .mic-status.st-error::before{background:#DC2626;animation:none}
 .mic-clock{font-variant-numeric:tabular-nums;font-weight:800}
+/* "Ho gaya — jawab do" button: sunte hue mic ke paas bara wazeh */
+.vt-done{display:none;margin:8px auto 2px;min-height:52px;padding:10px 26px;
+  border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;
+  font-size:1.08rem;color:#fff;max-width:calc(100% - 24px);overflow-wrap:anywhere;
+  background:linear-gradient(120deg,#059669,#047857);
+  box-shadow:0 14px 28px -12px rgba(5,150,105,.9),inset 0 2px 0 rgba(255,255,255,.45)}
+.vt-done:active{transform:scale(.97)}
+#voiceTutor.st-listening .vt-done{display:block}
+@media (prefers-reduced-motion:reduce){.vt-done{transition:none!important}}
 @media (prefers-reduced-motion:reduce){
   .vt-spin,.vt-bars i,#voiceTutor.st-opening .vt-mic,
   #voiceTutor.st-listening .vt-mic,.mic-btn.listening{animation:none!important}}
@@ -608,7 +617,8 @@ body{background:
 <div class="vt-status" id="vtStatus" aria-live="polite"><span class="vt-spin" aria-hidden="true"></span><span class="vt-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="vt-status-txt" id="vtStatusTxt"></span><span class="vt-clock" id="vtClock"></span></div>
 <div class="vt-live" id="vtLive" aria-live="polite"></div>
 <div class="vt-mic-wrap"><button type="button" class="vt-mic" id="vtMic" aria-label="Boliye / Speak" aria-pressed="false"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></button>
-<div class="vt-mic-hint" id="vtMicHint">Mic dabao aur boliye</div></div>
+<div class="vt-mic-hint" id="vtMicHint">Mic dabao aur boliye</div>
+<button type="button" class="vt-done" id="vtDone">✓ Ho gaya — jawab do</button></div>
 <div class="vt-chips">
 <button type="button" data-vt-cmd="agla" data-cmd-ur="Agla step" data-cmd-en="Next step">Agla step</button>
 <button type="button" data-vt-cmd="dobara" data-cmd-ur="Dobara" data-cmd-en="Repeat">Dobara</button>
@@ -2841,8 +2851,10 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  check:'Check',meaning:'What the answer means:',now:'Now:',
  errHead:'Please check the question',errGeneric:'This question could not be solved with this tool. Check it or write it another way.',
  liveHint:'Keep typing — the answer updates by itself',
- listen:'🔊 Listen',stop:'⏹ Stop',speak:'Speak',listening:'Listening… speak now',
+ listen:'🔊 Listen',stop:'⏹ Stop',speak:'Speak',listening:'Listening… speak your question, then stop — the answer will come by itself, or tap “Done”.',
  micStop:'Tap to stop',vtSpeaking:'Speaking… listen',vtTapMic:'Tap the mic and speak',
+ micDone:'✓ Done — answer',micDoneChip:'✓ Done — solve',micGot:'Got your question, answering…',
+ micGuide:'Speak your question, then stop — the answer will come by itself. Or tap “Done”.',
  voiceAskHint:'Say your question — hear the answer step by step',
  voiceNo:'Voice is not available on this phone/browser.',
  micNoSR:'The microphone does not work in this browser. Please open this page in Chrome — tap below to copy the link.',
@@ -2866,8 +2878,10 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  check:'Check — tasdeeq',meaning:'Jawab ka matlab:',now:'Ab:',
  errHead:'Sawal check karo',errGeneric:'Ye sawal is tool se hal nahi hua. Sawal check karo ya doosre tareeqe se likho.',
  liveHint:'Type karte raho — jawab khud update hoga',
- listen:'🔊 Sunao',stop:'⏹ Roko',speak:'Bol kar likho',listening:'Sun raha hun… boliye',
+ listen:'🔊 Sunao',stop:'⏹ Roko',speak:'Bol kar likho',listening:'Sun raha hun… sawal bol kar ruk jayein, jawab khud ayega — ya “Ho gaya” dabayein.',
  micStop:'Rokne ke liye tap karo',vtSpeaking:'Bol raha hun… suniye',vtTapMic:'Mic dabao aur boliye',
+ micDone:'✓ Ho gaya — jawab do',micDoneChip:'✓ Ho gaya — hal karo',micGot:'Sawal mil gaya, jawab de raha hun…',
+ micGuide:'Sawal bol kar ruk jayein, jawab khud ayega — ya “Ho gaya” dabayein.',
  voiceAskHint:'Sawal bolo — jawab awaz mein step by step milega',
  voiceNo:'Is phone/browser par voice nahi chalti.',
  micNoSR:'Is browser mein mic nahi chalta. Ye page Chrome mein kholein — neeche tap karke link copy kar lein.',
@@ -4015,10 +4029,14 @@ function startMic(opts){
   if(!SR){opts.onError&&opts.onError('micNoSR');return null}
   let lang=(LANG==='ur'&&!micLangFallback)?'ur-PK':'en-US';
   let triedFallback=micLangFallback||lang==='en-US';
+  /* Controller: submit() = jo suna hai usi par jawab do (Ho gaya button /
+     mic dobara dabana), abort() = baghair jawab band (bolte hue, screen band).
+     Language fallback par naya rec banta hai, controller usi ko follow karta hai. */
+  const ctl={submit:()=>false,abort:()=>{},heard:()=>'',rec:null};
   const attempt=()=>{
     let rec;try{rec=new SR()}catch(e){opts.onError&&opts.onError('micGeneric');return null}
     rec.lang=lang;rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
-    let started=false,finished=false;
+    let started=false,finished=false,heard='',silenceT=null,capT=null;
     /* halat foran wazeh: khul raha hai (peela ghoomta ishara) */
     if(opts.onState)opts.onState('opening');
     opts.onStatus&&opts.onStatus(t('micOpening'));
@@ -4032,35 +4050,69 @@ function startMic(opts){
       try{rec.abort()}catch(e){}
       if(opts.onState)opts.onState('error');
       opts.onError&&opts.onError('micTimeout')}},3000);
-    const finish=()=>{finished=true;clearTimeout(watchdog);clearTimeout(allowHint)};
+    const finish=()=>{finished=true;clearTimeout(watchdog);clearTimeout(allowHint);
+      clearTimeout(silenceT);clearTimeout(capT)};
+    /* Jo suna hai usi ko sawal maan kar jawab do. Final result ka intezaar
+       nahi — kuch phones/ur-PK par final ata hi nahi aur app "Sun raha hun"
+       par atki rehti thi. Submit ke baad der se ane wala final ignore hoga
+       (finished=true), jawab dobara nahi ayega. */
+    const submitHeard=()=>{
+      if(finished)return false;
+      const said=heard.trim();
+      if(!said)return false;
+      finish();
+      try{rec.abort()}catch(e){}
+      opts.onStatus&&opts.onStatus(t('micGot'));
+      opts.onText&&opts.onText(said);
+      return true};
+    ctl.submit=submitHeard;
+    ctl.heard=()=>heard.trim();
+    ctl.abort=()=>{if(finished)return;finish();
+      try{rec.abort()}catch(e){}opts.onDone&&opts.onDone()};
+    ctl.rec=rec;
+    /* Khamoshi: alfaaz aa jayein aur 2s tak naya lafz na aye to khud jawab */
+    const armSilence=()=>{clearTimeout(silenceT);
+      if(heard.trim())silenceT=setTimeout(submitHeard,2000)};
     rec.onstart=()=>{if(finished)return;started=true;
       clearTimeout(watchdog);clearTimeout(allowHint);
       if(opts.onState)opts.onState('listening');
-      opts.onStatus&&opts.onStatus(t('listening'))};
+      opts.onStatus&&opts.onStatus(t('listening'));
+      /* Zyada se zyada 20s sunna — phir jo suna usi par jawab,
+         kuch na suna ho to asaan message */
+      clearTimeout(capT);capT=setTimeout(()=>{if(finished)return;
+        if(!submitHeard()){finish();try{rec.abort()}catch(e){}
+          if(opts.onState)opts.onState('error');
+          opts.onError&&opts.onError('micNoSpeech')}},20000)};
     rec.onresult=e=>{
       if(finished)return;
       let interim='',final='';
       const res=e.results||[];
-      for(let i=e.resultIndex||0;i<res.length;i++){
+      for(let i=0;i<res.length;i++){
         const tr=res[i]&&res[i][0]?res[i][0].transcript:'';
         if(res[i]&&res[i].isFinal)final+=tr;else interim+=tr}
-      if(interim&&opts.onInterim)opts.onInterim(interim);
-      if(final){finish();opts.onText&&opts.onText(final.trim())}};
+      const now=(final||interim).trim();
+      if(now&&now!==heard.trim()){heard=now;armSilence()}
+      if(interim&&opts.onInterim)opts.onInterim(interim.trim());
+      if(final.trim()){heard=final.trim();submitHeard()}};
     rec.onerror=e=>{
       if(finished)return;
       const code=e&&e.error?e.error:'';
       if(code==='aborted'){finish();opts.onDone&&opts.onDone();return}
-      if(code==='language-not-supported'&&!triedFallback){
+      if(code==='language-not-supported'&&!triedFallback&&!heard.trim()){
         triedFallback=true;micLangFallback=true;lang='en-US';finish();
         opts.onStatus&&opts.onStatus(t('micLang'));
         attempt();return}
+      /* Awaz aa chuki thi lekin final nahi aya — suna hua hi sawal hai */
+      if(heard.trim()&&submitHeard())return;
       finish();if(opts.onState)opts.onState('error');
       opts.onError&&opts.onError(micErrKey(code))};
-    rec.onend=()=>{if(!finished){finish();opts.onDone&&opts.onDone()}};
+    rec.onend=()=>{if(finished)return;
+      if(heard.trim()&&submitHeard())return;
+      finish();opts.onDone&&opts.onDone()};
     try{rec.start()}catch(e){finish();if(opts.onState)opts.onState('error');
       opts.onError&&opts.onError('micGeneric');return null}
-    if(opts.onRec)opts.onRec(rec);
-    return rec};
+    if(opts.onRec)opts.onRec(ctl);
+    return ctl};
   return attempt()}
 function copyPageLink(btn){
   const url=location.href;
@@ -4174,6 +4226,9 @@ function addMicButtons(){
       btn.setAttribute('aria-pressed','false')};
     btn.addEventListener('click',()=>{
       if(chipState==='opening'||chipState==='listening'){
+        /* Dobara dabana = "Ho gaya": jo suna hai usi ko sawal bana kar
+           hal kar do, sirf band mat karo. Kuch na suna ho to band. */
+        if(rec&&rec.submit&&rec.submit())return;
         try{if(rec)rec.abort()}catch(e){}reset();statusSet('','');return}
       /* foran feedback — peela 'khul raha hai', hara 'sun raha hun' */
       chipState='opening';
@@ -4188,6 +4243,7 @@ function addMicButtons(){
             btn.classList.add('opening');btn.classList.remove('listening')}
           else if(st==='listening'){chipState='listening';secs=0;
             btn.classList.remove('opening');btn.classList.add('listening');
+            btn.innerHTML=micBtnHTML(t('micDoneChip'));
             stopClock();clockT=setInterval(()=>{secs++;
               const ck=status.querySelector('.mic-clock');
               if(ck)ck.textContent=Math.floor(secs/60)+':'+
@@ -4196,9 +4252,10 @@ function addMicButtons(){
             btn.classList.remove('opening','listening');
             btn.classList.add('mic-error')}},
         onStatus:txt=>statusSet(chipState,txt),
-        onInterim:txt=>statusSet('listening',txt),
+        onInterim:txt=>statusSet('listening',txt+' — '+t('micGuide')),
         onText:said=>{
-          reset();statusSet('','');
+          reset();statusSet('',t('micGot'));
+          setTimeout(()=>statusSet('',''),3000);
           const math=spokenToMath(said);
           if(math){inp.value=math;inp.focus();run(panel.id.slice(6))}},
         onError:key=>{const lbl=t('speak');reset();
@@ -4245,9 +4302,11 @@ function vtSetState(state,txt){
   const def={opening:t('micOpening'),listening:t('listening'),
     speaking:t('vtSpeaking'),idle:t('vtTapMic'),error:''}[state];
   vtStatus(txt!==undefined?txt:def);
+  const doneBtn=$('#vtDone');
+  if(doneBtn){doneBtn.textContent=t('micDone');
+    doneBtn.hidden=state!=='listening'}
   if(hint)hint.textContent=state==='listening'
-    ?(LANG==='ur'?'Sun raha hun — boliye, rokne ke liye mic dabayein'
-                 :'Listening — speak, tap the mic to stop')
+    ?t('micGuide')
     :state==='opening'
     ?(LANG==='ur'?'Mic khul raha hai, zara intezaar…':'Opening the mic, please wait…')
     :t('vtTapMic')}
@@ -4433,7 +4492,7 @@ function vtListen(){
       vtStatus(txt)},
     onInterim:txt=>{vtSetState('listening');
       const live=$('#vtLive');if(live)live.textContent=txt},
-    onText:said=>{reset();vtSetState('idle');
+    onText:said=>{reset();vtSetState('idle',t('micGot'));
       if(said)vtHandle(said)},
     onError:key=>{reset();vtSetState('error',t(key));
       if(key==='micTimeout'||key==='micNoSR'||key==='micNotAllowed'||
@@ -4450,6 +4509,7 @@ function vtOpen(){
     $('#vtSend').textContent=t('vtSend');
     $('#vtClose').textContent=t('vtClose');
     const mh=$('#vtMicHint');if(mh)mh.textContent=t('vtTapMic');
+    const db=$('#vtDone');if(db){db.textContent=t('micDone');db.hidden=true}
     document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
       b.textContent=b.dataset['cmd'+(LANG==='ur'?'Ur':'En')]||b.textContent})}catch(e){}
   if(!SR_CTOR()){
@@ -4511,9 +4571,18 @@ function mount(){
   buildUI();
   $('#vtClose').addEventListener('click',vtClose);
   $('#vtMic').addEventListener('click',()=>{
-    if(VT.listening){try{if(VT.rec)VT.rec.abort()}catch(e){}
+    if(VT.listening){
+      /* Mic dobara dabana = "Ho gaya": suna hua sawal submit, jawab ayega.
+         Kuch na suna ho to sirf band. */
+      if(VT.rec&&VT.rec.submit&&VT.rec.submit())return;
+      try{if(VT.rec)VT.rec.abort()}catch(e){}
       VT.listening=false;vtSetState('idle');return}
     stopSpeak();vtListen()});
+  const vtDoneBtn=$('#vtDone');
+  if(vtDoneBtn)vtDoneBtn.addEventListener('click',()=>{
+    if(VT.rec&&VT.rec.submit&&VT.rec.submit())return;
+    /* Abhi kuch suna hi nahi — rehnumai do, sunte raho */
+    vtStatus(t('micGuide'))});
   document.querySelectorAll('[data-vt-cmd]').forEach(b=>
     b.addEventListener('click',()=>vtHandle(b.dataset.vtCmd)));
   const vtSendQ=()=>{const inp=$('#vtType');const v=inp.value.trim();
