@@ -407,6 +407,98 @@ body{background:
 .hist-item b,.hist-item span{overflow-wrap:anywhere}
 .ans,.ans-sub,.sm,.sl,.sa,.ck,.plan-q{max-width:100%}
 .err,.voice-msg,.mic-msg{overflow-wrap:anywhere}
+/* ===== Mic wali jagahen (Khan: mic theek kro) =====
+   Library rang: indigo/violet + orange/pink gradient (FT + ui_ux).
+   Fit: min-width:0 har jagah — 320/360/412px par kuch katay nahi. */
+.mic-svg{width:1.25em;height:1.25em;flex:0 0 auto;display:block}
+/* 1) Home voice button */
+.voice-ask{background:linear-gradient(100deg,#C2410C 0%,#DB2777 90%);display:flex;align-items:center;gap:11px;text-align:left;width:100%;
+  min-width:0;padding:9px 13px;position:relative;overflow:hidden}
+.voice-ask::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+  right:-40px;top:-64px;background:rgba(255,255,255,.20);pointer-events:none}
+.va-ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 16px -8px rgba(0,0,0,.45)}
+.va-ic .mic-svg{width:25px;height:25px;color:#fff}
+.va-txt{flex:1 1 auto;min-width:0;display:grid;gap:0;line-height:1.25;position:relative;z-index:1}
+.va-txt b{font-size:1.04rem;overflow-wrap:anywhere}
+.va-txt small{font-size:.76rem;font-weight:600;opacity:.93;overflow-wrap:anywhere}
+.va-chev{flex:0 0 auto;font-size:1.7rem;font-weight:700;opacity:.9;line-height:1;position:relative;z-index:1}
+.voice-ask:active{transform:scale(.985)}
+/* 2) Tool input ke sath mic chip */
+.mic-row{align-items:stretch;min-width:0}
+.mic-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;min-width:46px;padding:7px 12px;border-radius:13px;
+  border:2px solid #C7D2FE;background:linear-gradient(180deg,#fff,#EEF2FF);
+  color:#4338CA;box-shadow:0 7px 14px -11px rgba(79,70,229,.8);white-space:normal}
+.mic-btn .mic-svg{width:20px;height:20px}
+.mic-btn span{overflow-wrap:anywhere;line-height:1.2}
+.mic-btn:active{transform:scale(.97)}
+.mic-btn.listening{border-color:transparent;color:#fff;
+  background:linear-gradient(120deg,#C2410C,#BE185D);
+  animation:micRing 1.2s ease-out infinite}
+@keyframes micRing{0%{box-shadow:0 0 0 0 rgba(219,39,119,.45)}
+  70%{box-shadow:0 0 0 11px rgba(219,39,119,0)}
+  100%{box-shadow:0 0 0 0 rgba(219,39,119,0)}}
+.mic-status{display:inline-flex;align-items:center;gap:7px;max-width:100%;
+  background:#FFF7ED;border:1.5px solid #FED7AA;color:#9A3412;border-radius:999px;
+  padding:4px 12px 4px 9px;overflow-wrap:anywhere}
+.mic-status::before{content:"";width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+  background:#EA580C;animation:micDot 1s ease-in-out infinite}
+@keyframes micDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.mic-status:empty{display:none}
+/* mic support na ho to message box */
+.mic-msg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0;
+  background:linear-gradient(120deg,#FFF7ED,#FDF2F8);border:1.5px solid #FDBA74;
+  border-radius:14px;color:#7C2D12;box-shadow:0 8px 18px -14px rgba(234,88,12,.8)}
+.mic-msg-ic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#C2410C,#BE185D);color:#fff}
+.mic-msg-ic .mic-svg{width:19px;height:19px}
+.mic-msg-txt{flex:1 1 170px;min-width:0;overflow-wrap:anywhere}
+.mic-msg button{border:0;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;
+  background:linear-gradient(100deg,#4F46E5,#7C3AED);
+  box-shadow:0 9px 18px -11px rgba(124,58,237,.9)}
+/* 3) Voice Tutor screen */
+#voiceTutor{background:
+  radial-gradient(380px 240px at 110% -40px,rgba(249,115,22,.22),transparent 65%),
+  radial-gradient(360px 260px at -70px 82%,rgba(129,140,248,.35),transparent 65%),
+  linear-gradient(180deg,#EEF2FF,#F5F3FF 60%,#FFF7ED)}
+.vt-head{background:linear-gradient(120deg,#3730A3,#4F46E5 50%,#7C3AED);
+  box-shadow:0 10px 22px -14px rgba(67,56,202,.9);padding:9px 12px}
+.vt-head h2{font-size:1.04rem}
+.vt-close{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);
+  padding:7px 13px;flex:0 0 auto}
+.vt-bubble{box-shadow:0 7px 16px -13px rgba(30,27,75,.6)}
+.vt-sys{border-color:#E0E7FF}
+.vt-me{background:linear-gradient(120deg,#4F46E5,#7C3AED)}
+.vt-status{min-height:26px;color:#9A3412;overflow-wrap:anywhere}
+.vt-mic-wrap{padding:2px 12px 0;gap:5px}
+.vt-mic{position:relative;width:84px;height:84px;display:grid;place-items:center;
+  border:3px solid rgba(255,255,255,.75);
+  background:linear-gradient(145deg,#C2410C,#BE185D);
+  box-shadow:0 18px 34px -15px rgba(219,39,119,.95),inset 0 2px 0 rgba(255,255,255,.45)}
+.vt-mic .mic-svg{width:40px;height:40px;color:#fff}
+.vt-mic:active{transform:scale(.96)}
+.vt-mic.listening{animation:micRing 1.2s ease-out infinite}
+.vt-mic.speaking{background:linear-gradient(145deg,#4F46E5,#7C3AED);
+  box-shadow:0 18px 34px -15px rgba(124,58,237,.95),inset 0 2px 0 rgba(255,255,255,.45);
+  animation:micSpeak 1s ease-in-out infinite}
+@keyframes micSpeak{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.vt-mic-hint{text-align:center;font-size:.83rem;font-weight:700;color:var(--muted);
+  padding:0 10px;overflow-wrap:anywhere}
+.vt-chips{gap:7px;padding:8px 10px 6px}
+.vt-chips button{border:1.5px solid #C7D2FE;color:#4338CA;padding:7px 13px;
+  background:linear-gradient(180deg,#fff,#EEF2FF);
+  box-shadow:0 6px 13px -11px rgba(79,70,229,.8)}
+.vt-chips button:active{background:#E0E7FF;transform:scale(.96)}
+.vt-type input{border-color:#C7D2FE;border-radius:14px}
+.vt-type input:focus{box-shadow:0 0 0 4px rgba(129,140,248,.35);outline:none}
+.vt-type button{flex:0 0 auto;border-radius:14px;padding:0 17px;
+  background:linear-gradient(100deg,#C2410C,#BE185D);
+  box-shadow:0 11px 22px -13px rgba(219,39,119,.9)}
+@media (prefers-reduced-motion:reduce){
+  .mic-btn.listening,.vt-mic.listening,.vt-mic.speaking,.mic-status::before{animation:none!important}}
+
 }
 </style>
 
@@ -427,7 +519,8 @@ body{background:
 <button type="button" class="vt-close" id="vtClose">✕ Band karo</button></div>
 <div class="vt-log" id="vtLog" aria-live="polite"></div>
 <div class="vt-status" id="vtStatus"></div>
-<div class="vt-mic-wrap"><button type="button" class="vt-mic" id="vtMic" aria-label="Boliye / Speak">🎤</button></div>
+<div class="vt-mic-wrap"><button type="button" class="vt-mic" id="vtMic" aria-label="Boliye / Speak" aria-pressed="false"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></button>
+<div class="vt-mic-hint" id="vtMicHint">Mic dabao aur boliye</div></div>
 <div class="vt-chips">
 <button type="button" data-vt-cmd="agla" data-cmd-ur="Agla step" data-cmd-en="Next step">Agla step</button>
 <button type="button" data-vt-cmd="dobara" data-cmd-ur="Dobara" data-cmd-en="Repeat">Dobara</button>
@@ -2659,7 +2752,9 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  check:'Check',meaning:'What the answer means:',now:'Now:',
  errHead:'Please check the question',errGeneric:'This question could not be solved with this tool. Check it or write it another way.',
  liveHint:'Keep typing — the answer updates by itself',
- listen:'🔊 Listen',stop:'⏹ Stop',speak:'🎤 Speak',listening:'🎤 Listening… speak now',
+ listen:'🔊 Listen',stop:'⏹ Stop',speak:'Speak',listening:'Listening… speak now',
+ micStop:'Tap to stop',vtSpeaking:'Speaking… listen',vtTapMic:'Tap the mic and speak',
+ voiceAskHint:'Say your question — hear the answer step by step',
  voiceNo:'Voice is not available on this phone/browser.',
  micNoSR:'The microphone does not work in this browser. Please open this page in Chrome — tap below to copy the link.',
  micNotAllowed:'Microphone permission was not given. Tap the lock icon in the address bar, allow the microphone, then try again. Or type the question.',
@@ -2670,7 +2765,7 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  micGeneric:'The microphone stopped. Tap it and try again, or type the question.',
  micOpening:'Opening the microphone…',copyLink:'Copy link',linkCopied:'Link copied ✓ — paste it in Chrome',
  urVoiceNo:'No Urdu voice on this phone, so the explanation will be read in the available voice.',
- voiceAsk:'🎤 Ask by voice',vtTitle:'Math Voice Tutor',vtTypeHere:'Type your question here…',vtSend:'Send',vtClose:'✕ Close',
+ voiceAsk:'Ask by voice',vtTitle:'Math Voice Tutor',vtTypeHere:'Type your question here…',vtSend:'Send',vtClose:'✕ Close',
  foot:'Every answer is checked by putting it back into the question. For word problems, first write them as an equation.'},
 ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClass:'Apni class chuno',
  all:'Sab',allSmall:'saare tools',classSmall:'class',searchPh:'Tool dhoondo — masalan probability, graph…',
@@ -2681,7 +2776,9 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  check:'Check — tasdeeq',meaning:'Jawab ka matlab:',now:'Ab:',
  errHead:'Sawal check karo',errGeneric:'Ye sawal is tool se hal nahi hua. Sawal check karo ya doosre tareeqe se likho.',
  liveHint:'Type karte raho — jawab khud update hoga',
- listen:'🔊 Sunao',stop:'⏹ Roko',speak:'🎤 Bol kar likho',listening:'🎤 Sun raha hun… boliye',
+ listen:'🔊 Sunao',stop:'⏹ Roko',speak:'Bol kar likho',listening:'Sun raha hun… boliye',
+ micStop:'Rokne ke liye tap karo',vtSpeaking:'Bol raha hun… suniye',vtTapMic:'Mic dabao aur boliye',
+ voiceAskHint:'Sawal bolo — jawab awaz mein step by step milega',
  voiceNo:'Is phone/browser par voice nahi chalti.',
  micNoSR:'Is browser mein mic nahi chalta. Ye page Chrome mein kholein — neeche tap karke link copy kar lein.',
  micNotAllowed:'Mic ki ijazat nahi mili. Address bar mein lock wale nishan par tap karke mic allow karein, phir dobara try karein. Ya sawal likh dein.',
@@ -2692,9 +2789,12 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  micGeneric:'Mic ruk gaya. Dobara dabakar try karein, ya sawal likh dein.',
  micOpening:'Mic khul raha hai…',copyLink:'Link copy karo',linkCopied:'Link copy ho gaya ✓ — Chrome mein paste kar dein',
  urVoiceNo:'Is phone par Urdu awaz nahi mili, is liye wazahat mojooda awaz mein parhi jayegi.',
- voiceAsk:'🎤 Bol kar sawal poochho',vtTitle:'Math Voice Tutor',vtTypeHere:'Sawal yahan likho…',vtSend:'Bhejo',vtClose:'✕ Band karo',
+ voiceAsk:'Bol kar sawal poochho',vtTitle:'Math Voice Tutor',vtTypeHere:'Sawal yahan likho…',vtSend:'Bhejo',vtClose:'✕ Band karo',
  foot:'Har jawab ko wapas sawal mein rakh kar check kiya jata hai. Lafzi sawal (word problem) ko pehle equation ki shakal mein likho.'}};
 const t=k=>(STR[LANG]&&STR[LANG][k])||STR.en[k]||k;
+/* Saaf SVG mic icon (emoji nahi) — teeno mic jagahon par yahi */
+const MIC_SVG='<svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>';
+const micBtnHTML=label=>MIC_SVG+'<span>'+label+'</span>';
 function trHTML(html){if(LANG!=='ur')return html;
   for(const pair of TR_UR)html=html.split(pair[0]).join(pair[1]);return html}
 function trText(s){if(LANG!=='ur')return s;
@@ -3866,7 +3966,10 @@ function micMsgBox(parent,msgKey){
   let box=parent.querySelector('.mic-msg');
   if(!box){box=document.createElement('div');box.className='mic-msg';parent.appendChild(box)}
   box.innerHTML='';
-  const span=document.createElement('span');span.textContent=t(msgKey);box.appendChild(span);
+  const ic=document.createElement('span');ic.className='mic-msg-ic';
+  ic.innerHTML=MIC_SVG;box.appendChild(ic);
+  const span=document.createElement('span');span.className='mic-msg-txt';
+  span.textContent=t(msgKey);box.appendChild(span);
   if(msgKey==='micNoSR'){
     const b=document.createElement('button');b.type='button';b.textContent=t('copyLink');
     b.addEventListener('click',()=>copyPageLink(b));box.appendChild(b)}
@@ -3936,25 +4039,28 @@ function addMicButtons(){
     const row=document.createElement('div');row.className='mic-row';
     inp.parentNode.insertBefore(row,inp);row.appendChild(inp);
     const btn=document.createElement('button');
-    btn.type='button';btn.className='mic-btn';btn.textContent=t('speak');
+    btn.type='button';btn.className='mic-btn';btn.innerHTML=micBtnHTML(t('speak'));
+    btn.setAttribute('aria-pressed','false');
     btn.setAttribute('aria-label',t('speak'));
     row.appendChild(btn);
     const status=document.createElement('div');status.className='mic-status';
     status.setAttribute('aria-live','polite');
     row.parentNode.insertBefore(status,row.nextSibling);
     let rec=null;
-    const reset=()=>{btn.classList.remove('listening');btn.textContent=t('speak')};
+    const reset=()=>{btn.classList.remove('listening');btn.innerHTML=micBtnHTML(t('speak'));
+      btn.setAttribute('aria-pressed','false')};
     btn.addEventListener('click',()=>{
       if(btn.classList.contains('listening')){
         try{if(rec)rec.abort()}catch(e){}reset();status.textContent='';return}
       /* foran feedback — mic khulne ka intezaar khamoshi mein nahi */
-      btn.classList.add('listening');btn.textContent=t('listening');
+      btn.classList.add('listening');btn.innerHTML=micBtnHTML(t('micStop'));
+      btn.setAttribute('aria-pressed','true');
       status.textContent=t('micOpening');
       const old=row.parentNode.querySelector('.mic-msg');if(old)old.remove();
       rec=startMic({
         onRec:r=>{rec=r},
         onStatus:txt=>{status.textContent=txt},
-        onInterim:txt=>{status.textContent='🎤 '+txt},
+        onInterim:txt=>{status.textContent=txt},
         onText:said=>{
           reset();status.textContent='';
           const math=spokenToMath(said);
@@ -3984,10 +4090,15 @@ function vtSay(text,thenListen){
   /* bolte hue mic band — apni awaz khud na sune */
   try{if(VT.rec)VT.rec.abort()}catch(e){}
   VT.listening=false;
-  const micBtn=$('#vtMic');if(micBtn)micBtn.classList.remove('listening');
+  const micBtn=$('#vtMic');
+  if(micBtn){micBtn.classList.remove('listening');micBtn.classList.add('speaking');
+    micBtn.setAttribute('aria-pressed','false')}
+  vtStatus(t('vtSpeaking'));
   let doneFired=false;
   const done=()=>{if(doneFired)return;doneFired=true;
-    if(thenListen&&VT.open)vtListen()};
+    if(micBtn)micBtn.classList.remove('speaking');
+    if(thenListen&&VT.open)vtListen();
+    else if(VT.open)vtStatus(t('vtTapMic'))};
   if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){done();return}
   if(LANG==='ur'&&!hasUrVoice()&&!urVoiceWarned){urVoiceWarned=true;
     vtBubble('sys',t('urVoiceNo'))}
@@ -4147,14 +4258,16 @@ function vtListen(){
     if(log&&!log.querySelector('.mic-msg'))micMsgBox(log,'micNoSR');
     return}
   VT.listening=true;
-  if(btn)btn.classList.add('listening');
+  if(btn){btn.classList.add('listening');btn.classList.remove('speaking');
+    btn.setAttribute('aria-pressed','true')}
   vtStatus(t('micOpening'));
   const reset=()=>{VT.listening=false;
-    if(btn)btn.classList.remove('listening')};
+    if(btn){btn.classList.remove('listening');
+      btn.setAttribute('aria-pressed','false')}};
   startMic({
     onRec:r=>{VT.rec=r},
     onStatus:txt=>vtStatus(txt),
-    onInterim:txt=>vtStatus('🎤 '+txt),
+    onInterim:txt=>vtStatus(txt),
     onText:said=>{reset();vtStatus('');if(said)vtHandle(said)},
     onError:key=>{reset();vtStatus(t(key));
       if(key==='micNoSR'||key==='micNotAllowed'||key==='micNetwork'){
@@ -4170,6 +4283,7 @@ function vtOpen(){
     $('#vtType').placeholder=t('vtTypeHere');
     $('#vtSend').textContent=t('vtSend');
     $('#vtClose').textContent=t('vtClose');
+    const mh=$('#vtMicHint');if(mh)mh.textContent=t('vtTapMic');
     document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
       b.textContent=b.dataset['cmd'+(LANG==='ur'?'Ur':'En')]||b.textContent})}catch(e){}
   if(!SR_CTOR()){
@@ -4185,6 +4299,8 @@ function vtClose(){
   VT.open=false;VT.state='idle';
   try{if(VT.rec)VT.rec.abort()}catch(e){}
   VT.listening=false;stopSpeak();
+  const mb=$('#vtMic');if(mb){mb.classList.remove('listening','speaking');
+    mb.setAttribute('aria-pressed','false')}
   const ov=$('#voiceTutor');if(ov)ov.hidden=true}
 
 /* ===== Home + panels banana (language badle to dobara) ===== */
@@ -4203,7 +4319,10 @@ function buildUI(){
   </div>
   <div class="searchbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="toolSearch" type="search" placeholder="${t('searchPh')}" aria-label="${t('searchPh')}" autocomplete="off" value="${escH(searchText)}"></div>
-  <button type="button" class="voice-ask" data-voice-open>${t('voiceAsk')}</button>
+  <button type="button" class="voice-ask" data-voice-open aria-label="${t('voiceAsk')}">
+    <span class="va-ic">${MIC_SVG}</span>
+    <span class="va-txt"><b>${t('voiceAsk')}</b><small>${t('voiceAskHint')}</small></span>
+    <span class="va-chev" aria-hidden="true">›</span></button>
   <div id="toolGroups">${GROUPS.map((g,gi)=>`<section class="grp g${gi}"><h3>${escH(groupName(g))}</h3><div class="tgrid">${g.tools.map(tool=>`<button type="button" class="tcard" data-open="${tool.id}"><span class="ti">${tool.ic}</span><b>${escH(toolName(tool))}</b></button>`).join('')}</div></section>`).join('')}</div>
   <p class="no-match" id="noMatch" hidden>${t('noMatch')}</p>
   <section class="recent" id="recent" hidden></section>`;
@@ -4224,7 +4343,12 @@ function setLang(l){
 function mount(){
   buildUI();
   $('#vtClose').addEventListener('click',vtClose);
-  $('#vtMic').addEventListener('click',()=>{stopSpeak();vtListen()});
+  $('#vtMic').addEventListener('click',()=>{
+    if(VT.listening){try{if(VT.rec)VT.rec.abort()}catch(e){}
+      VT.listening=false;const b=$('#vtMic');
+      if(b){b.classList.remove('listening');b.setAttribute('aria-pressed','false')}
+      vtStatus(t('vtTapMic'));return}
+    stopSpeak();vtListen()});
   document.querySelectorAll('[data-vt-cmd]').forEach(b=>
     b.addEventListener('click',()=>vtHandle(b.dataset.vtCmd)));
   const vtSendQ=()=>{const inp=$('#vtType');const v=inp.value.trim();
