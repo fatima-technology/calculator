@@ -1,292 +1,320 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Multiple Calculator — Live Math Solver for Class 9–12 (Board)</title>
-<meta name="description" content="Free live math calculator for 9th, 10th, 11th and 12th class (Pakistan board): equations, graphs, calculus, matrices, complex numbers, probability, conics and more — every answer step by step, updating live as you type.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4gPGRlZnM+IDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPiA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNkNDQ3N2EiLz4gPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmY1MmM0Ii8+IDwvbGluZWFyR3JhZGllbnQ+IDxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPiA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iLjIyIi8+IDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+IDwvbGluZWFyR3JhZGllbnQ+IDwvZGVmcz4gPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4gPGcgZmlsbD0iI2ZmZiI+IDxyZWN0IHg9Ijk2IiB5PSI5NiIgd2lkdGg9IjE0OCIgaGVpZ2h0PSIxNDgiIHJ4PSIzNiIgZmlsbC1vcGFjaXR5PSIuMTYiLz4gPHJlY3QgeD0iMjY4IiB5PSI5NiIgd2lkdGg9IjE0OCIgaGVpZ2h0PSIxNDgiIHJ4PSIzNiIgZmlsbC1vcGFjaXR5PSIuMTYiLz4gPHJlY3QgeD0iOTYiIHk9IjI2OCIgd2lkdGg9IjE0OCIgaGVpZ2h0PSIxNDgiIHJ4PSIzNiIgZmlsbC1vcGFjaXR5PSIuMTYiLz4gPHJlY3QgeD0iMjY4IiB5PSIyNjgiIHdpZHRoPSIxNDgiIGhlaWdodD0iMTQ4IiByeD0iMzYiIGZpbGw9IiNmZmYiLz4gPHJlY3QgeD0iMTQyIiB5PSIxNjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSIxNiIgcng9IjgiLz48cmVjdCB4PSIxNjIiIHk9IjE0MiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjU2IiByeD0iOCIvPiA8cmVjdCB4PSIzMTQiIHk9IjE2MiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjE2IiByeD0iOCIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSg0NSAxNzAgMzQyKSI+PHJlY3QgeD0iMTQyIiB5PSIzMzQiIHdpZHRoPSI1NiIgaGVpZ2h0PSIxNiIgcng9IjgiLz48cmVjdCB4PSIxNjIiIHk9IjMxNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjU2IiByeD0iOCIvPjwvZz4gPGcgZmlsbD0iIzlhNGFhNiI+PHJlY3QgeD0iMzE0IiB5PSIzMjYiIHdpZHRoPSI1NiIgaGVpZ2h0PSIxNSIgcng9IjcuNSIvPjxyZWN0IHg9IjMxNCIgeT0iMzQ5IiB3aWR0aD0iNTYiIGhlaWdodD0iMTUiIHJ4PSI3LjUiLz48L2c+IDwvZz4gPC9zdmc+">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<meta name="theme-color" content="#b8467f">
-<meta name="application-name" content="Multiple Calculator">
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asaan Calculator — Class 9–12 Math, Step by Step (English / Roman Urdu)</title>
+<meta name="description" content="Class 9, 10, 11 aur 12 ke math sawal asaan tareeqe se hal karo — step by step wazahat English aur Roman Urdu dono mein, voice ke sath.">
+<meta name="theme-color" content="#0d5c56">
+<meta name="application-name" content="Asaan Calculator">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230d5c56'/%3E%3Crect x='128' y='84' width='256' height='344' rx='44' fill='white'/%3E%3Crect x='164' y='122' width='184' height='74' rx='20' fill='%230d5c56'/%3E%3Cg fill='%23bedcd6'%3E%3Crect x='164' y='226' width='44' height='34' rx='12'/%3E%3Crect x='228' y='226' width='44' height='34' rx='12'/%3E%3Crect x='292' y='226' width='44' height='34' rx='12'/%3E%3Crect x='164' y='278' width='44' height='34' rx='12'/%3E%3Crect x='228' y='278' width='44' height='34' rx='12'/%3E%3Crect x='292' y='278' width='44' height='34' rx='12'/%3E%3Crect x='164' y='330' width='44' height='34' rx='12'/%3E%3Crect x='228' y='330' width='44' height='34' rx='12'/%3E%3Crect x='292' y='330' width='44' height='34' rx='12'/%3E%3C/g%3E%3Crect x='164' y='382' width='184' height='16' rx='8' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,700&family=Nunito:wght@400;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-/* Light-only palette on purpose: the app always shows its bright theme, even on phones set to dark mode. */
-/* Layout: soft blush hero with a 3-step guide, rounded tool pills, then a question card with numbered fields, a rose-to-lilac answer slip and a notebook sheet with a rose margin for the worked solution. */
+/* Asaan theme: gehra teal + garam orange, safed cards, bare buttons.
+   Student phone par hai — har screen par aik hi aham kaam. */
 :root{
-  --bg:#fffbfd; --bg2:#fbf8ff; --paper:#ffffff; --ink:#3a1d33; --muted:#86627a; --line:#f3e1ea; --rule:#faf0f5;
-  --accent:#c2406f; --accent-2:#7a5ac8; --accent-ink:#ffffff; --accent-soft:#fde6ef; --lilac-soft:#efe8fb; --margin:#e37aa0;
-  --ok:#2b8a66; --ok-soft:#e9f7f0; --ok-line:#bfe5d2; --err:#b3305a; --err-soft:#fdecf2; --err-line:#f3c3d4;
-  --shadow:0 8px 24px -18px rgba(150,40,90,.35); color-scheme:light;
-  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
-  --f-ui:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#eef5f3; --paper:#ffffff; --ink:#12312d; --muted:#4c6a64; --line:#d7e6e1;
+  --teal:#0d5c56; --teal-2:#0f766e; --teal-soft:#e0f0ec;
+  --orange:#ea580c; --orange-soft:#ffedd5;
+  --ok:#15803d; --ok-soft:#e7f6ec; --ok-line:#bfe6cc;
+  --err:#b91c1c; --err-soft:#fdecec; --err-line:#f5c6c6;
+  --shadow:0 6px 20px -12px rgba(13,92,86,.35); color-scheme:light;
+  --f-ui:"Poppins","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
 }
-
+*{box-sizing:border-box}
 [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* ===== oopar wali patti: naam + language ===== */
+.topbar{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;box-shadow:0 4px 16px -8px rgba(13,92,86,.7)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
+.brand .mark{flex:0 0 auto;width:46px;height:46px;border-radius:13px;overflow:hidden;background:#fff}
+.brand .mark svg{width:46px;height:46px;display:block}
+.brand h1{font-size:1.28rem;font-weight:700;margin:0;line-height:1.15;white-space:nowrap}
+.brand p{margin:0;font-size:.8rem;opacity:.88;white-space:nowrap}
+.langtog{display:flex;flex:0 0 auto;background:rgba(255,255,255,.16);border-radius:999px;padding:4px}
+.langtog button{border:0;background:transparent;color:#fff;font-weight:700;font-size:.92rem;
+  padding:9px 16px;border-radius:999px;min-height:44px}
+.langtog button[aria-pressed="true"]{background:#fff;color:var(--teal)}
+
+/* tool page ki patti */
+.toolbar{position:sticky;top:66px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.back{flex:0 0 auto;border:2px solid var(--teal);background:#fff;color:var(--teal);
+  border-radius:999px;padding:10px 20px;font-weight:700;font-size:1rem;min-height:52px}
+.back:active{background:var(--teal-soft)}
+.cur{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.12rem;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cur .ti{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);font-family:var(--f-math);font-size:1rem}
+
+main.wrap{padding-block:18px 34px;display:grid;gap:18px}
 .home{display:grid;gap:18px}
-.home-h{font-family:var(--f-display);font-weight:600;font-size:1.45rem;margin:0;letter-spacing:-.01em}
+.panels{display:grid;gap:16px;min-width:0}
+.panel{display:grid;gap:16px;min-width:0}
+
+/* ===== home: class buttons, search, tools ===== */
+.home-q{font-size:1.45rem;font-weight:700;margin:2px 0 0}
+.classrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.classbtn{min-height:64px;border:2px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:18px;font-weight:700;font-size:1.12rem;padding:8px 2px}
+.classbtn small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.classbtn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.classbtn[aria-pressed="true"] small{color:#cde8e2}
+.searchbox{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);
+  border-radius:18px;padding:0 16px;min-height:60px}
+.searchbox:focus-within{border-color:var(--teal)}
+.searchbox svg{flex:0 0 auto;color:var(--teal)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.08rem;
+  color:var(--ink);outline:none;min-height:56px}
 .grp{display:grid;gap:10px}
-.grp h3{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-2);font-weight:800}
+.grp h3{margin:4px 0 0;font-size:.95rem;font-weight:700;color:var(--teal)}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:620px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tcard{display:grid;justify-items:start;gap:3px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;color:var(--ink);font:inherit;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
-.tcard:hover{border-color:var(--accent)}
-.tcard:active{transform:scale(.97)}
-.tcard .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-soft),var(--lilac-soft));color:var(--accent);font-family:var(--f-math);font-weight:600;font-size:1.05rem;margin-bottom:6px}
-.tcard b{font-size:1rem;line-height:1.2}
-.tcard small{font-size:.78rem;color:var(--muted);line-height:1.3}
-.toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.toolbar .wrap{display:flex;align-items:center;gap:12px;padding-block:9px}
-.back{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:999px;padding:8px 15px;font:inherit;font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
-.cur{display:flex;align-items:center;gap:8px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cur .ti{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-math);font-size:.9rem}
-.panels{display:grid;gap:16px;min-width:0}
-.sublab{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
-.mat{display:inline-block;vertical-align:middle;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:6px;padding:2px 3px;margin:2px}
-.mat table{border-collapse:collapse}.mat td{padding:1px 8px;text-align:center;font-size:.92em;white-space:nowrap}
-sub{font-size:.68em;line-height:0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-/* hero */
-.hero{background:radial-gradient(120% 90% at 0% 0%,var(--accent-soft) 0%,transparent 60%),radial-gradient(90% 80% at 100% 10%,var(--lilac-soft) 0%,transparent 65%),var(--bg)}
-.hero .wrap{padding-block:22px 16px;display:grid;gap:14px}
-.brand{display:flex;align-items:center;gap:14px}
-.mark{flex:0 0 auto;width:54px;height:54px;border-radius:12px;display:grid;place-items:center;box-shadow:var(--shadow)}
-.mark svg{width:54px;height:54px;display:block}
-h1{font-family:var(--f-display);font-weight:600;font-size:2.05rem;line-height:1;margin:0;letter-spacing:-.02em}
-h1 em{font-style:italic;font-weight:700;color:var(--accent)}
-.tag{margin:5px 0 0;color:var(--muted);font-size:.95rem}
-.guide{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.guide li{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:.88rem;font-weight:700}
-.dot{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.78rem;font-weight:800;font-family:var(--f-ui)}
-.dot.l{background:var(--accent-2)}
-/* tabs */
-.tabs-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px 5px 5px;font:inherit;cursor:pointer;text-align:left}
-.tab .ti{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-math);font-weight:600;font-size:1rem}
-.tab b{display:block;font-size:.9rem;line-height:1.1}
-.tab small{display:block;font-size:.7rem;color:var(--muted);line-height:1.2}
-.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:var(--accent-ink);box-shadow:var(--shadow)}
-.tab[aria-selected="true"] .ti{background:var(--paper);color:var(--accent)}
-.tab[aria-selected="true"] small{color:var(--accent-ink);opacity:.85}
-/* cards & fields */
-main.wrap{padding-block:18px 28px;display:grid;gap:16px}
-.panel{display:grid;gap:16px;min-width:0}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:16px;min-width:0;box-shadow:var(--shadow)}
-.card-h{display:flex;gap:12px;align-items:center}
-.card-h .ic{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--lilac-soft);color:var(--accent-2);font-family:var(--f-math);font-size:1.3rem;font-weight:600}
-.card h2{font-family:var(--f-display);font-size:1.4rem;margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.15}
-.hint{margin:2px 0 0;color:var(--muted);font-size:.9rem}
-label,.lab{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;margin-bottom:7px}
+.tcard{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;
+  border:2px solid var(--line);border-radius:18px;padding:14px;min-height:76px;color:var(--ink)}
+.tcard:active{border-color:var(--teal);background:var(--teal-soft)}
+.tcard .ti{flex:0 0 auto;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);font-family:var(--f-math);font-weight:700;font-size:1.12rem}
+.tcard b{font-size:1.04rem;line-height:1.25}
+.no-match{color:var(--muted);font-weight:600;text-align:center;padding:20px 8px;font-size:1.05rem}
+
+/* history — neeche chhoti list */
+.recent{display:grid;gap:9px}
+.recent-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.recent-h h3{margin:0;font-size:.95rem;font-weight:700;color:var(--teal)}
+.clear-hist{border:1.5px solid var(--line);background:#fff;color:var(--err);border-radius:999px;
+  padding:8px 15px;font-weight:700;font-size:.88rem;min-height:44px}
+.hist-list{display:grid;gap:8px}
+.hist-item{display:grid;gap:1px;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-radius:16px;padding:11px 16px;color:var(--ink);min-height:56px}
+.hist-item b{font-size:.98rem}
+.hist-item span{font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-item time{font-size:.76rem;color:var(--muted)}
+
+/* ===== tool card ===== */
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px;
+  display:grid;gap:16px;min-width:0;box-shadow:var(--shadow)}
+.card-h{display:flex;gap:13px;align-items:center}
+.card-h .ic{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+  background:var(--orange-soft);color:var(--orange);font-family:var(--f-math);font-size:1.35rem;font-weight:700}
+.card h2{font-size:1.42rem;margin:0;font-weight:700;line-height:1.2}
+.hint{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+label,.lab{display:block;font-weight:700;font-size:1.02rem;margin-bottom:8px}
+.sublab{display:block;font-weight:600;font-size:.95rem;margin-bottom:7px;color:var(--muted)}
 .field{min-width:0}
-.help{margin:6px 2px 0;color:var(--muted);font-size:.85rem}
-.help b{color:var(--accent);font-family:var(--f-math);font-weight:600;font-size:1.05em}
+.help{margin:7px 2px 0;color:var(--muted);font-size:.9rem}
+.help b{color:var(--teal);font-family:var(--f-math);font-size:1.05em}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.tin,select,textarea{width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);transition:border-color .15s,box-shadow .15s}
-.tin:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-textarea{min-height:90px;resize:vertical}
-.math-in{font-family:var(--f-math);font-size:1.3rem;padding-block:11px}
-.tin::placeholder{color:var(--muted);opacity:.7}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kbd{display:flex;flex-wrap:wrap;gap:7px}
-.kbd button{min-width:46px;height:44px;padding:0 9px;border-radius:13px;border:1px solid var(--line);background:var(--lilac-soft);color:var(--ink);font-family:var(--f-math);font-size:1.15rem;cursor:pointer;touch-action:manipulation}
-.kbd button:active{transform:scale(.95);background:var(--accent-soft)}
-.ex{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.ex>span{width:100%;font-size:.85rem;color:var(--muted);font-weight:700}
-.ex button{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 12px;font-family:var(--f-math);font-size:1rem;cursor:pointer}
-.how{border:1px dashed var(--line);border-radius:16px;background:var(--bg)}
-.how summary{cursor:pointer;padding:10px 14px;font-weight:800;color:var(--accent-2);list-style:none;display:flex;align-items:center;gap:8px}
+.tin,select,textarea{width:100%;font:inherit;font-size:1.1rem;padding:14px 16px;min-height:58px;
+  border:2px solid var(--line);border-radius:16px;background:#fbfdfc;color:var(--ink)}
+.tin:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
+  box-shadow:0 0 0 4px var(--teal-soft)}
+textarea{min-height:96px;resize:vertical}
+.math-in{font-family:var(--f-math);font-size:1.38rem}
+.tin::placeholder{color:var(--muted);opacity:.75}
+
+/* symbol buttons + keypad */
+.kbd{display:flex;flex-wrap:wrap;gap:8px}
+.kbd button{min-width:54px;min-height:52px;padding:0 12px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--teal-soft);color:var(--teal);
+  font-family:var(--f-math);font-size:1.2rem;font-weight:600}
+.kbd button:active{background:#cde8e2}
+.numpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.numpad button{min-height:60px;border-radius:16px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink);font-family:var(--f-math);font-size:1.4rem;font-weight:600}
+.numpad button:active{background:var(--teal-soft)}
+.numpad .op{background:var(--teal-soft);color:var(--teal)}
+.numpad .eq{background:var(--orange);color:#fff;border-color:var(--orange);font-size:1.6rem}
+.numpad .danger{background:var(--err-soft);color:var(--err)}
+.numpad .wide{grid-column:span 2}
+
+/* misal chips */
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex>span{width:100%;font-size:.92rem;color:var(--muted);font-weight:600}
+.ex button{border:1.5px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;
+  padding:10px 16px;min-height:48px;font-family:var(--f-math);font-size:1.05rem}
+.ex button:active{background:var(--teal-soft)}
+.how{border:1.5px dashed var(--line);border-radius:16px;background:#fbfdfc}
+.how summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--teal);list-style:none;
+  display:flex;align-items:center;gap:8px;min-height:52px}
 .how summary::-webkit-details-marker{display:none}
-.how summary::after{content:"+";margin-left:auto;font-size:1.2rem;line-height:1}
+.how summary::after{content:"+";margin-left:auto;font-size:1.3rem;line-height:1}
 .how[open] summary::after{content:"−"}
 .how-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:0 14px 14px}
-.how-g div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:1px}
-.how-g b{font-family:var(--f-math);font-size:1.15rem;color:var(--accent);font-weight:600}
-.how-g span{font-size:.82rem;color:var(--muted)}
-.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);border:0;border-radius:16px;padding:15px 22px;font:inherit;font-weight:800;font-size:1.08rem;cursor:pointer;box-shadow:var(--shadow)}
-.go .dot{background:var(--paper);color:var(--accent)}
+.how-g div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;gap:1px}
+.how-g b{font-family:var(--f-math);font-size:1.15rem;color:var(--teal)}
+.how-g span{font-size:.85rem;color:var(--muted)}
+
+/* bara Hal Karo button */
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:var(--orange);color:#fff;border:0;border-radius:18px;padding:18px 22px;
+  min-height:66px;font-weight:700;font-size:1.3rem;box-shadow:0 10px 22px -12px rgba(234,88,12,.8)}
 .go:active{transform:translateY(1px)}
-/* results */
+
+/* ===== jawab + solution ===== */
 .out{display:grid;gap:14px;min-width:0}
-.answer{background:linear-gradient(135deg,var(--accent-soft),var(--lilac-soft));border:1px solid var(--line);border-radius:22px;padding:16px 18px;min-width:0;box-shadow:var(--shadow)}
-.answer .lbl{display:flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:800}
-.ans{font-family:var(--f-math);font-size:1.6rem;line-height:1.55;overflow-x:auto;color:var(--ink);margin-top:4px}
-.ans-sub{font-family:var(--f-math);color:var(--muted);font-size:1.05rem;margin-top:4px;overflow-x:auto}
-.sheet{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
-.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
-.sheet-h h3{margin:0;font-family:var(--f-display);font-size:1.15rem;font-weight:600}
-.copy{border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:999px;padding:6px 13px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
-.steps{list-style:none;margin:0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:48px;top:0;bottom:0;width:2px;background:var(--margin);opacity:.45}
-.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;padding:13px 18px 13px 0;border-bottom:1px solid var(--rule)}
-.no{justify-self:end;margin-right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.8rem;font-variant-numeric:tabular-nums}
-.sb{min-width:0;display:grid;gap:5px}
-.st{font-weight:800}
-.sm{font-family:var(--f-math);font-size:1.18rem;overflow-x:auto;padding-block:3px}
-.sl{font-size:.97rem;overflow-x:auto}
-.sn{font-size:.88rem;color:var(--muted)}
-.sa{font-size:.92rem;color:var(--muted);overflow-x:auto}
+.out.stale .answer,.out.stale .sheet{opacity:.45}
+.out .answer,.out .sheet{transition:opacity .2s ease}
+.live-hint{display:flex;align-items:center;gap:9px;background:var(--teal-soft);color:var(--teal);
+  border:1.5px dashed var(--teal-2);border-radius:14px;padding:11px 15px;font-weight:600;font-size:.96rem}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--orange);flex:0 0 auto;
+  animation:livePulse 1s ease-in-out infinite}
+@keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.answer{background:var(--teal);border-radius:22px;padding:20px;color:#fff;min-width:0;box-shadow:var(--shadow)}
+.answer .lbl{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:700;color:#a7d8cf}
+.ans{font-family:var(--f-math);font-size:1.95rem;line-height:1.5;overflow-x:auto;margin-top:4px;font-weight:600}
+.ans-sub{font-family:var(--f-math);color:#cde8e2;font-size:1.12rem;margin-top:4px;overflow-x:auto}
+.sheet{background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1.5px solid var(--line);background:#fbfdfc}
+.sheet-h h3{margin:0;font-size:1.18rem;font-weight:700}
+.sheet-actions{display:flex;gap:7px;flex-wrap:wrap}
+.copy{border:1.5px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;
+  padding:9px 15px;font-weight:700;font-size:.9rem;min-height:46px;white-space:nowrap}
+.wz-btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.plan{margin:16px 18px 4px;background:var(--orange-soft);border:1.5px solid #fed7aa;
+  border-radius:16px;padding:14px 17px}
+.plan-h{font-weight:700;color:var(--orange);margin-bottom:4px;font-size:1.02rem}
+.plan-q{font-family:var(--f-math);font-size:1.05rem;overflow-x:auto;margin-bottom:4px}
+.plan p{margin:0;font-size:1rem;line-height:1.65}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;
+  padding:15px 18px 15px 14px;border-bottom:1px solid var(--line)}
+.no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal);color:#fff;font-weight:700;font-size:.95rem}
+.sb{min-width:0;display:grid;gap:6px}
+.st{font-weight:700;font-size:1.04rem}
+.sm{font-family:var(--f-math);font-size:1.28rem;overflow-x:auto;padding-block:3px}
+.sl{font-size:1rem;overflow-x:auto}
+.sn{font-size:.94rem;color:var(--muted)}
+.sa{font-size:.96rem;color:var(--muted);overflow-x:auto}
 .sa .math{color:var(--ink)}
-.check{padding:14px 18px 16px 62px;display:grid;gap:4px;background:var(--ok-soft);border-top:1px solid var(--ok-line)}
-.ck-h{font-weight:800;color:var(--ok)}
-.ck{font-size:.97rem;overflow-x:auto}
+.waz{background:var(--teal-soft);border-left:5px solid var(--teal-2);border-radius:12px;
+  padding:11px 14px;font-size:1rem;line-height:1.65}
+.waz b{color:var(--teal)}
+.sheet.no-waz .waz,.sheet.no-waz .plan,.sheet.no-waz .ck-waz{display:none}
+.check{padding:16px 18px;display:grid;gap:6px;background:var(--ok-soft);border-top:1.5px solid var(--ok-line)}
+.ck-h{font-weight:700;color:var(--ok);font-size:1.04rem}
+.ck{font-size:1rem;overflow-x:auto}
+.ck-waz{font-size:1rem;line-height:1.65;background:rgba(255,255,255,.65);border-radius:12px;padding:11px 14px}
 .ap{color:var(--muted)}
+.err{background:var(--err-soft);color:var(--err);border:1.5px solid var(--err-line);border-radius:18px;padding:16px 18px}
+.err b{display:block;margin-bottom:3px;font-size:1.05rem}
+.err p{margin:0;color:var(--ink)}
+.graph-cv{width:100%;height:360px;display:block;border-radius:14px;background:#fbfdfc}
+
+/* math likhai */
 .math{font-family:var(--f-math);font-size:1.08em}
 .math i,.ans i,.sm i{font-style:italic}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.18;margin:0 .12em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+  font-size:.86em;line-height:1.18;margin:0 .12em}
 .frac>.n{border-bottom:1.5px solid currentColor;padding:0 .22em .04em}
 .frac>.d{padding:.04em .22em 0}
 sup{font-size:.68em;line-height:0}
+sub{font-size:.68em;line-height:0}
 .rep{text-decoration:overline}
 .rad{border-top:1.5px solid currentColor;padding-left:1px}
-.det{display:inline-block;vertical-align:middle;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:2px;padding:0 3px;margin:0 2px}
-.det table{border-collapse:collapse}.det td{padding:0 6px;text-align:center;font-size:.92em}
+.mat,.det{display:inline-block;vertical-align:middle;border-left:1.5px solid currentColor;
+  border-right:1.5px solid currentColor;border-radius:6px;padding:2px 3px;margin:2px}
+.mat table,.det table{border-collapse:collapse}
+.mat td,.det td{padding:1px 8px;text-align:center;font-size:.92em;white-space:nowrap}
 .tblw{overflow-x:auto;max-width:100%}
-.tbl{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem;font-family:var(--f-ui)}
-.tbl th,.tbl td{border:1px solid var(--line);padding:5px 10px;text-align:right;white-space:nowrap}
-.tbl th{background:var(--accent-soft);font-weight:800}
-.err{background:var(--err-soft);color:var(--err);border:1px solid var(--err-line);border-radius:18px;padding:14px 18px}
-.err b{display:block;margin-bottom:2px}
-.err p{margin:0;color:var(--ink)}
-footer .wrap{padding-block:4px 34px;color:var(--muted);font-size:.86rem;text-align:center}
-footer p{margin:0 auto 6px;max-width:58ch}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.tbl{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 11px;text-align:right;white-space:nowrap}
+.tbl th{background:var(--teal-soft);font-weight:700}
 
-/* ===== Upgrade layer (UI/UX Pro Max clay-soft + FT polish, screen only) =====
-   Rose/lilac identity kept; amber + teal join as group accents.
-   Print rules live at the very end and are untouched by the polish. */
-:root{--muted:#7a5468;--amber:#b45309;--amber-soft:#fef3c7;--teal:#0f766e;--teal-soft:#ccfbf1;
-  --blue:#1d4ed8;--blue-soft:#dbeafe;--gc:var(--accent);--gc-soft:var(--accent-soft)}
-@media screen{
-  ::selection{background:var(--accent-soft)}
-  html{scroll-behavior:smooth}
-  .tcard,.card,.answer,.sheet{border-radius:24px}
-  .tcard{min-height:118px;padding:16px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-  .tcard:hover{transform:translateY(-3px);border-color:var(--gc);box-shadow:0 14px 28px -18px rgba(120,40,90,.45)}
-  .tcard .ti{width:48px;height:48px;border-radius:16px;background:var(--gc-soft);color:var(--gc);font-size:1.15rem;
-    box-shadow:inset 0 -3px 0 rgba(0,0,0,.06),inset 0 2px 0 rgba(255,255,255,.7)}
-  .tcard b{font-size:1.05rem}
-  .tcard small{font-size:.84rem}
-  .cls-badge{display:inline-block;margin-top:4px;font-size:.7rem;font-weight:800;letter-spacing:.04em;
-    color:var(--gc);background:var(--gc-soft);border-radius:999px;padding:2px 9px}
-  .grp h3{color:var(--gc);font-size:.86rem}
-  .card{padding:20px}
-  .tin,select,textarea{min-height:52px;border-radius:16px}
-  .kbd button{min-width:48px;height:48px;border-radius:14px}
-  .ex button{min-height:40px;padding:8px 14px}
-  .go{min-height:56px;border-radius:18px;transition:transform .15s ease,box-shadow .15s ease}
-  .go:hover{transform:translateY(-2px)}
-  .back{min-height:44px}
-  .copy{min-height:40px}
-  .ans{font-size:1.7rem}
-  /* search + class chips */
-  .finder{display:grid;gap:12px;background:var(--paper);border:1px solid var(--line);
-    border-radius:24px;padding:16px;box-shadow:var(--shadow)}
-  .searchbox{display:flex;align-items:center;gap:10px;background:var(--bg);
-    border:1.5px solid var(--line);border-radius:16px;padding:0 14px;min-height:54px}
-  .searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-  .searchbox svg{flex:0 0 auto;color:var(--accent)}
-  .searchbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.05rem;
-    color:var(--ink);outline:none;min-height:50px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{min-height:46px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);
-    background:var(--paper);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;
-    transition:transform .15s ease,background .15s ease,color .15s ease}
-  .chip:active{transform:scale(.96)}
-  .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#fff;border-color:transparent;box-shadow:var(--shadow)}
-  .no-match{color:var(--muted);font-weight:700;text-align:center;padding:18px 8px}
-  /* history */
-  .recent{display:grid;gap:10px}
-  .recent-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .recent-h h3{margin:0;font-size:.86rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-2);font-weight:800}
-  .clear-hist{border:1px solid var(--line);background:var(--paper);color:var(--err);
-    border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:.84rem;cursor:pointer;min-height:38px}
-  .hist-list{display:grid;gap:8px}
-  .hist-item{display:grid;gap:2px;text-align:left;background:var(--paper);border:1px solid var(--line);
-    border-radius:18px;padding:12px 16px;cursor:pointer;color:var(--ink);font:inherit;min-height:56px;
-    transition:transform .15s ease,border-color .15s ease}
-  .hist-item:hover{border-color:var(--accent);transform:translateY(-1px)}
-  .hist-item b{font-size:.98rem}
-  .hist-item span{font-size:.86rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .hist-item time{font-size:.76rem;color:var(--muted)}
-  /* live solve state */
-  .out.stale .answer,.out.stale .sheet{opacity:.45;filter:saturate(.6)}
-  .out .answer,.out .sheet{transition:opacity .2s ease}
-  .live-hint{display:flex;align-items:center;gap:8px;background:var(--lilac-soft);color:var(--accent-2);
-    border:1px dashed var(--accent-2);border-radius:14px;padding:9px 14px;font-weight:700;font-size:.9rem}
-  .live-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:0 0 auto;
-    animation:livePulse 1s ease-in-out infinite}
-  @keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
-  /* number keypad */
-  .numpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .numpad button{min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--paper);
-    color:var(--ink);font-family:var(--f-math);font-size:1.3rem;font-weight:600;cursor:pointer;
-    touch-action:manipulation;box-shadow:inset 0 -3px 0 rgba(0,0,0,.05);
-    transition:transform .1s ease,background .1s ease}
-  .numpad button:active{transform:scale(.95);background:var(--accent-soft)}
-  .numpad .op{background:var(--lilac-soft);color:var(--accent-2)}
-  .numpad .eq{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
-  .numpad .danger{background:var(--err-soft);color:var(--err)}
-  .numpad .wide{grid-column:span 2}
-  /* graph */
-  .graph-cv{width:100%;height:360px;display:block;border-radius:16px;background:#fffbfd}
-  .sheet-actions{display:flex;gap:8px;flex-wrap:wrap}
-  /* wazahat (Roman Urdu explanation) */
-  .plan{margin:14px 18px 4px;background:linear-gradient(135deg,var(--amber-soft),var(--lilac-soft));
-    border:1px solid var(--line);border-radius:18px;padding:13px 16px}
-  .plan-h{font-weight:800;color:var(--amber);margin-bottom:4px}
-  .plan-q{font-family:var(--f-math);font-size:1.02rem;overflow-x:auto;margin-bottom:4px}
-  .plan p{margin:0;font-size:.98rem;line-height:1.65}
-  .waz{background:var(--lilac-soft);border-left:4px solid var(--accent-2);border-radius:12px;
-    padding:9px 13px;font-size:.97rem;line-height:1.65;color:var(--ink)}
-  .waz b{color:var(--accent-2)}
-  .ck-waz{font-size:.97rem;line-height:1.65;background:rgba(255,255,255,.55);
-    border-radius:12px;padding:9px 13px}
-  .sheet.no-waz .waz,.sheet.no-waz .plan,.sheet.no-waz .ck-waz{display:none}
-  .wz-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
-  /* back to top (FT polish) */
-  #toTop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
-    bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:9;width:50px;height:50px;
-    border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:0 12px 24px -12px rgba(120,40,90,.6);
-    opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
-  #toTop.show{opacity:1;pointer-events:auto;transform:none}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live-dot{animation:none}}
-}
-/* ===== Print: only the solution, bold and clean ===== */
+footer .wrap{padding-block:4px 36px;color:var(--muted);font-size:.9rem;text-align:center}
+footer p{margin:0 auto 6px;max-width:56ch}
+
+/* voice buttons */
+.voice-btn{background:var(--orange);color:#fff;border-color:var(--orange);font-size:1rem;padding:11px 18px;min-height:52px}
+.voice-btn.speaking{background:var(--err);border-color:var(--err)}
+.mic-row{display:flex;gap:9px;align-items:stretch}
+.mic-row>.tin,.mic-row>textarea{flex:1;min-width:0}
+.mic-btn{flex:0 0 auto;border:2px solid var(--teal);background:#fff;color:var(--teal);
+  border-radius:16px;padding:10px 16px;font-weight:700;font-size:.98rem;min-height:58px}
+.mic-btn.listening{background:var(--orange);border-color:var(--orange);color:#fff;
+  animation:livePulse 1s ease-in-out infinite}
+.voice-msg{background:var(--orange-soft);color:var(--orange);border:1.5px dashed var(--orange);
+  border-radius:14px;padding:11px 15px;font-weight:600}
+
+/* Math Voice Tutor full-screen */
+.voice-ask{width:100%;min-height:74px;border:0;border-radius:20px;background:var(--orange);
+  color:#fff;font-weight:700;font-size:1.35rem;box-shadow:0 12px 26px -14px rgba(234,88,12,.9)}
+.voice-ask:active{transform:translateY(1px)}
+#voiceTutor{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#voiceTutor[hidden]{display:none!important}
+.vt-head{display:flex;align-items:center;gap:12px;background:var(--teal);color:#fff;padding:14px 18px}
+.vt-head h2{margin:0;font-size:1.3rem;margin-right:auto}
+.vt-close{border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;
+  padding:10px 18px;font-weight:700;min-height:52px}
+.vt-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.vt-bubble{max-width:88%;padding:13px 17px;border-radius:20px;font-size:1.08rem;line-height:1.6}
+.vt-sys{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.vt-me{background:var(--teal);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.vt-status{text-align:center;color:var(--orange);font-weight:700;min-height:28px;padding:0 16px}
+.vt-mic-wrap{display:grid;justify-items:center;gap:10px;padding:8px 16px 4px}
+.vt-mic{width:104px;height:104px;border-radius:50%;border:0;background:var(--orange);color:#fff;
+  font-size:2.6rem;box-shadow:0 16px 34px -14px rgba(234,88,12,.9)}
+.vt-mic.listening{background:var(--err);animation:livePulse 1s ease-in-out infinite}
+.vt-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px}
+.vt-chips button{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;
+  padding:11px 18px;font-weight:700;min-height:52px;font-size:1rem}
+.vt-type{display:flex;gap:9px;padding:6px 16px calc(18px + env(safe-area-inset-bottom,0px));max-width:760px;width:100%;margin:0 auto}
+.vt-type input{flex:1;min-width:0;font:inherit;font-size:1.08rem;padding:14px 16px;min-height:58px;
+  border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink)}
+.vt-type button{border:0;background:var(--teal);color:#fff;border-radius:16px;padding:0 24px;
+  font-weight:700;font-size:1.05rem;min-height:58px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  .hero,.toolbar,footer,.home,.card,#toTop,.copy{display:none!important}
+  .topbar,.toolbar,footer,.home,.card,.copy,.mic-btn,.voice-msg,#voiceTutor{display:none!important}
   body{background:#fff}
   main.wrap{padding:0;max-width:none}
   .panel{gap:0}
-  .answer,.sheet{box-shadow:none;border:1.5px solid #999;break-inside:avoid}
-  .ans{font-size:1.5rem;font-weight:700}
+  .answer{background:#fff;color:#000;border:2px solid #333;box-shadow:none}
+  .answer .lbl,.ans-sub{color:#333}
+  .sheet{box-shadow:none;border:1.5px solid #999}
+  .ans{font-size:1.6rem;font-weight:700}
   .steps li{break-inside:avoid}
   .graph-cv{max-width:100%}
   .plan,.waz,.ck-waz{border:1px solid #bbb;background:#fff;break-inside:avoid}
   .sheet.no-waz .waz,.sheet.no-waz .plan,.sheet.no-waz .ck-waz{display:none!important}
 }
 </style>
+
 </head><body>
-
-
-<header class="hero"><div class="wrap">
-<div class="brand"><div class="mark" aria-hidden="true"><svg width="54" height="54" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#d4477a"/> <stop offset="1" stop-color="#6f52c4"/> </linearGradient> <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/> <stop offset="1" stop-color="#ffffff" stop-opacity="0"/> </linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#g)"/> <g fill="#fff"> <rect x="96" y="96" width="148" height="148" rx="36" fill-opacity=".16"/> <rect x="268" y="96" width="148" height="148" rx="36" fill-opacity=".16"/> <rect x="96" y="268" width="148" height="148" rx="36" fill-opacity=".16"/> <rect x="268" y="268" width="148" height="148" rx="36" fill="#fff"/> <rect x="142" y="162" width="56" height="16" rx="8"/><rect x="162" y="142" width="16" height="56" rx="8"/> <rect x="314" y="162" width="56" height="16" rx="8"/> <g transform="rotate(45 170 342)"><rect x="142" y="334" width="56" height="16" rx="8"/><rect x="162" y="314" width="16" height="56" rx="8"/></g> <g fill="#9a4aa6"><rect x="314" y="326" width="56" height="15" rx="7.5"/><rect x="314" y="349" width="56" height="15" rx="7.5"/></g> </g> </svg></div>
-<div><h1>Multiple <em>Calculator</em></h1><p class="tag">Class 9–12 board math, solved step by step — type karo, jawab khud ayega (live)</p></div></div>
-<ol class="guide" id="guide" aria-label="How to use"><li><span class="dot">1</span>Apni class chuno (9th–12th)</li><li><span class="dot">2</span>Type karo — jawab khud ayega (live)</li><li><span class="dot">3</span>Step-by-step solution dekho</li></ol>
+<header class="topbar"><div class="wrap">
+<div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" rx="110" fill="#0d5c56"/><rect x="128" y="84" width="256" height="344" rx="44" fill="#fff"/><rect x="164" y="122" width="184" height="74" rx="20" fill="#0d5c56"/><g fill="#bedcd6"><rect x="164" y="226" width="44" height="34" rx="12"/><rect x="228" y="226" width="44" height="34" rx="12"/><rect x="292" y="226" width="44" height="34" rx="12"/><rect x="164" y="278" width="44" height="34" rx="12"/><rect x="228" y="278" width="44" height="34" rx="12"/><rect x="292" y="278" width="44" height="34" rx="12"/><rect x="164" y="330" width="44" height="34" rx="12"/><rect x="228" y="330" width="44" height="34" rx="12"/><rect x="292" y="330" width="44" height="34" rx="12"/></g><rect x="164" y="382" width="184" height="16" rx="8" fill="#f97316"/></svg></span>
+<div><h1>Asaan Calculator</h1><p id="tagline">Class 9–12 math — step by step</p></div></div>
+<div class="langtog" role="group" aria-label="Language / Zuban">
+<button type="button" data-lang="en" aria-pressed="false">English</button>
+<button type="button" data-lang="ur" aria-pressed="true">Roman Urdu</button>
+</div>
 </div></header>
-<div class="toolbar" id="toolbar" hidden><div class="wrap"><button type="button" id="back" class="back">‹ All tools</button><span id="cur" class="cur"></span></div></div>
+<div class="toolbar" id="toolbar" hidden><div class="wrap"><button type="button" id="back" class="back">‹ Wapas</button><span id="cur" class="cur"></span></div></div>
 <main class="wrap" id="app"><div id="home" class="home"></div><div id="panels" class="panels"></div></main>
-<button type="button" id="toTop" aria-label="Back to top">↑</button>
-<footer><div class="wrap">
-<p>Every answer is worked out in exact fractions and checked by putting it back into the question. If the app cannot understand a question, it tells you instead of giving a wrong answer.</p>
-<p>For word problems, write them as an equation first.</p>
-</div></footer>
-
+<footer><div class="wrap"><p id="footNote"></p></div></footer>
+<div id="voiceTutor" hidden role="dialog" aria-label="Math Voice Tutor">
+<div class="vt-head"><h2 id="vtTitle">Math Voice Tutor</h2>
+<button type="button" class="vt-close" id="vtClose">✕ Band karo</button></div>
+<div class="vt-log" id="vtLog" aria-live="polite"></div>
+<div class="vt-status" id="vtStatus"></div>
+<div class="vt-mic-wrap"><button type="button" class="vt-mic" id="vtMic" aria-label="Boliye / Speak">🎤</button></div>
+<div class="vt-chips">
+<button type="button" data-vt-cmd="agla" data-cmd-ur="Agla step" data-cmd-en="Next step">Agla step</button>
+<button type="button" data-vt-cmd="dobara" data-cmd-ur="Dobara" data-cmd-en="Repeat">Dobara</button>
+<button type="button" data-vt-cmd="samjhao" data-cmd-ur="Samjhao" data-cmd-en="Explain">Samjhao</button>
+<button type="button" data-vt-cmd="misal do" data-cmd-ur="Misal do" data-cmd-en="Give an example">Misal do</button>
+<button type="button" data-vt-cmd="naya sawal" data-cmd-ur="Naya sawal" data-cmd-en="New question">Naya sawal</button>
+</div>
+<div class="vt-type"><input id="vtType" type="text" autocomplete="off" placeholder="Sawal yahan likho…">
+<button type="button" id="vtSend">Bhejo</button></div>
+</div>
 
 <script>
 'use strict';
@@ -1648,14 +1676,14 @@ function drawGraph(cv,d){
   const fmtTick=v=>{const s=Math.abs(v)<1e-12?'0':String(Math.round(v*1e6)/1e6);return s.replace('-','−')};
   c.font='11px Nunito, sans-serif';c.lineWidth=1;
   for(let x=Math.ceil(d.a/sx)*sx;x<=d.b+1e-9;x+=sx){
-    c.strokeStyle=Math.abs(x)<1e-12?'#3a1d33':'#f3e1ea';
+    c.strokeStyle=Math.abs(x)<1e-12?'#12312d':'#d7e6e1';
     c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+ph);c.stroke();
-    c.fillStyle='#7a5468';c.textAlign='center';c.fillText(fmtTick(x),X(x),H-18)}
+    c.fillStyle='#4c6a64';c.textAlign='center';c.fillText(fmtTick(x),X(x),H-18)}
   for(let y=Math.ceil(d.lo/sy)*sy;y<=d.hi+1e-9;y+=sy){
-    c.strokeStyle=Math.abs(y)<1e-12?'#3a1d33':'#f3e1ea';
+    c.strokeStyle=Math.abs(y)<1e-12?'#12312d':'#d7e6e1';
     c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+pw,Y(y));c.stroke();
-    c.fillStyle='#7a5468';c.textAlign='right';c.fillText(fmtTick(y),L-6,Y(y)+4)}
-  c.fillStyle='#3a1d33';c.textAlign='right';c.font='italic 13px Georgia, serif';
+    c.fillStyle='#4c6a64';c.textAlign='right';c.fillText(fmtTick(y),L-6,Y(y)+4)}
+  c.fillStyle='#12312d';c.textAlign='right';c.font='italic 13px Georgia, serif';
   c.fillText('x',L+pw,H-4);c.textAlign='left';c.fillText('y',8,T+4);
   c.save();c.beginPath();c.rect(L,T,pw,ph);c.clip();
   const plot=(fn,color)=>{c.strokeStyle=color;c.lineWidth=2.6;c.lineJoin='round';
@@ -1666,22 +1694,22 @@ function drawGraph(cv,d){
       if(!pen){c.moveTo(X(x),Y(y));pen=true}else c.lineTo(X(x),Y(y));
       prevY=y}
     c.stroke()};
-  plot(d.f,'#c2406f');if(d.g)plot(d.g,'#7a5ac8');
-  c.fillStyle='#2b8a66';
+  plot(d.f,'#0d5c56');if(d.g)plot(d.g,'#ea580c');
+  c.fillStyle='#15803d';
   for(const r of d.roots){c.beginPath();c.arc(X(r),Y(0),4.5,0,7);c.fill();
     c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke()}
   if(d.yInt!==null&&d.yInt>=d.lo&&d.yInt<=d.hi){
     c.beginPath();c.arc(X(0),Y(d.yInt),4.5,0,7);c.fill();
     c.strokeStyle='#fff';c.stroke()}
   c.restore();
-  c.strokeStyle='#e5c9d8';c.strokeRect(L,T,pw,ph);
+  c.strokeStyle='#bcd8d2';c.strokeRect(L,T,pw,ph);
   ANG=keep}
 function solveGraph(src1,src2,xa,xb,ang){
   const d=graphData(src1,src2,xa,xb,ang);
   const keep=ANG;ANG=d.ang;
   const fH=`<i>y</i> = ${R(d.t1)}`,gH=d.t2?`<i>y</i> = ${R(d.t2)}`:null;
   const num=v=>fmtD(v,4);
-  const steps=[{t:'Graph',m:`<span style="color:#c2406f">━</span> ${fH}`+(gH?` &nbsp;&nbsp;<span style="color:#7a5ac8">━</span> ${gH}`:''),
+  const steps=[{t:'Graph',m:`<span style="color:#0d5c56">━</span> ${fH}`+(gH?` &nbsp;&nbsp;<span style="color:#ea580c">━</span> ${gH}`:''),
     lines:[`<canvas id="gr-canvas" class="graph-cv" role="img" aria-label="Graph of the function"></canvas>`],
     n:`x from ${num(d.a)} to ${num(d.b)} · angles in ${d.ang==='deg'?'degrees':'radians'}`+(d.clipped?' · the curve shoots off the top/bottom of the picture (y range is clipped so the shape stays visible)':'')}];
   steps.push({t:'Roots — where the graph cuts the x-axis (y = 0)',
@@ -2494,8 +2522,465 @@ function solveVariation(mode,sx1,sy1,sz1,sx2,sz2){
 
 /* ================= UI ================= */
 const $=s=>document.querySelector(s);
+
+/* ===== Language: English / Roman Urdu ===== */
+let LANG='ur';
+try{const v=localStorage.getItem('asaan-calculator-lang');if(v==='en'||v==='ur')LANG=v}catch(e){}
+const STR={
+en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Choose your class',
+ all:'All',allSmall:'every tool',classSmall:'class',searchPh:'Search a tool — e.g. probability, graph…',
+ noMatch:'No tool found. Try another class or word.',recent:'Recent questions',clearHist:'Clear',
+ solve:'Solve ✓',example:'Tap an example:',howType:'How to type it (help)',
+ answer:'Your answer',solution:'Step-by-step solution',copy:'Copy',copied:'Copied ✓',copyFail:'Copy failed',
+ print:'Print',explain:'Explanation',why:'Why:',plan:'Plan — how this will be solved',question:'Question',
+ check:'Check',meaning:'What the answer means:',now:'Now:',
+ errHead:'Please check the question',errGeneric:'This question could not be solved with this tool. Check it or write it another way.',
+ liveHint:'Keep typing — the answer updates by itself',
+ listen:'🔊 Listen',stop:'⏹ Stop',speak:'🎤 Speak',listening:'🎤 Listening… speak now',
+ voiceNo:'Voice is not available on this phone/browser.',
+ voiceAsk:'🎤 Ask by voice',vtTitle:'Math Voice Tutor',vtTypeHere:'Type your question here…',vtSend:'Send',vtClose:'✕ Close',
+ foot:'Every answer is checked by putting it back into the question. For word problems, first write them as an equation.'},
+ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClass:'Apni class chuno',
+ all:'Sab',allSmall:'saare tools',classSmall:'class',searchPh:'Tool dhoondo — masalan probability, graph…',
+ noMatch:'Koi tool nahi mila. Doosri class ya lafz try karo.',recent:'Pichle sawal',clearHist:'Saaf karo',
+ solve:'Hal Karo ✓',example:'Misal par tap karo:',howType:'Sawal kesy likhen (madad)',
+ answer:'Jawab',solution:'Step-by-step hal',copy:'Copy',copied:'Copy ho gaya ✓',copyFail:'Copy nahi hua',
+ print:'Print',explain:'Wazahat',why:'Wazahat:',plan:'Plan — sawal kesy solve hoga',question:'Sawal',
+ check:'Check — tasdeeq',meaning:'Jawab ka matlab:',now:'Ab:',
+ errHead:'Sawal check karo',errGeneric:'Ye sawal is tool se hal nahi hua. Sawal check karo ya doosre tareeqe se likho.',
+ liveHint:'Type karte raho — jawab khud update hoga',
+ listen:'🔊 Sunao',stop:'⏹ Roko',speak:'🎤 Bol kar likho',listening:'🎤 Sun raha hun… boliye',
+ voiceNo:'Is phone/browser par voice nahi chalti.',
+ voiceAsk:'🎤 Bol kar sawal poochho',vtTitle:'Math Voice Tutor',vtTypeHere:'Sawal yahan likho…',vtSend:'Bhejo',vtClose:'✕ Band karo',
+ foot:'Har jawab ko wapas sawal mein rakh kar check kiya jata hai. Lafzi sawal (word problem) ko pehle equation ki shakal mein likho.'}};
+const t=k=>(STR[LANG]&&STR[LANG][k])||STR.en[k]||k;
+function trHTML(html){if(LANG!=='ur')return html;
+  for(const pair of TR_UR)html=html.split(pair[0]).join(pair[1]);return html}
+function trText(s){if(LANG!=='ur')return s;
+  const p=TR_UR.find(pair=>pair[0]===s);return p?p[1]:s}
+const toolName=tool=>LANG==='ur'?(TOOL_UR[tool.id]||tool.name):tool.name;
+const groupName=g=>LANG==='ur'?(GROUP_UR[g.name]||g.name):g.name;
+const WAZ_EN=[
+"First, the question is written exactly as the app understood it, so any mistake can be spotted at once. The order of calculation is BODMAS: first brackets, then powers, then ÷ and ×, and finally + and −.",
+"First, the question is written out clearly so it is clear what has to be solved. If this looks different from the original question, check your typing.",
+"These are the values given in the question. Every question starts here: first write down the given things separately, then apply the formula.",
+"A quadratic equation is in the form ax² + bx + c = 0. Here the values of a, b and c have been identified, because these same three numbers will be used in every formula ahead.",
+"The question has been brought into standard form — that is, all the terms on one side and 0 on the other side. In this form a, b and c are clearly visible and applying the formula becomes easy.",
+"The discriminant D = b² − 4ac tells the type of roots: if D > 0 there are two different real roots, if D = 0 both roots are equal, and if D < 0 the roots are complex. That is why D is found first.",
+"By looking at the value of D, it is stated whether the roots are real or complex, and equal or different. In board questions, often only this is asked.",
+"The quadratic formula x = (−b ± √D) ÷ 2a works on every quadratic equation, whether it factorizes or not. The ± sign means: once taking + and once taking −, so two roots are obtained.",
+"√D has been brought into its simplest form (for example √50 = 5√2), so that the final answer comes out clean and simple.",
+"These are both roots — that is, the two values of x for which the equation becomes exactly 0.",
+"The sum of roots = −b/a and the product = c/a. This is a shortcut: the sum and product are obtained without finding the roots.",
+"The vertex is the lowest (or highest) point of the parabola. x = −b/2a gives the x of the vertex, then that same x is put into the equation to find y.",
+"All the terms have been brought to one side and the other side made 0. Until the equation is in the form = 0, factorization or the formula cannot be applied.",
+"The brackets have been opened: the thing outside the bracket multiplies every term inside. Then like terms have been added together to make the equation simple.",
+"Like terms (for example 3x and 5x) have been added together, so that the equation becomes shorter and clearer.",
+"Every term of the first bracket has been multiplied by every term of the second bracket — no term should be left out, that is the purpose of this step.",
+"Here the well-known identity (a + b)² = a² + 2ab + b² has been used. If you remember the identity, long multiplication is not needed.",
+"The identity a² − b² = (a − b)(a + b) has been used: when there is a minus between two squares, the factors are formed like this.",
+"Whatever was common in every term has been taken out of the bracket. This is the first and easiest step of factorization.",
+"The denominator has been broken into factors, because a separate partial fraction is formed for each factor.",
+"Putting in the value gave 0/0, which has no meaning — this is a sign that there is a common factor on top and bottom. Factorizing and cancelling that factor, then putting in the value, gives the limit.",
+"The expression has been written in factor form. Once the factors are found, solving the equation becomes easy, because each factor can separately be set equal to 0.",
+"Now no further factors can be made — this is the smallest form, so we stop here.",
+"The Rational Root Theorem says that if there is a fraction root, it will be in the form factor of c ÷ factor of a. This leaves only a few possible values to test instead of guessing.",
+"This value has been tested by putting it into the equation. If the answer is 0, it is a root, and from it a factor is formed which makes the equation smaller.",
+"After taking out one factor, the remaining smaller equation has been solved separately, so that the remaining roots are also found.",
+"The things on both sides have cancelled out, which means the equation is true for every x — it has infinitely many answers.",
+"Here it has become clear that the conditions of the question contradict each other, so no answer is possible. This too is a complete answer — not a mistake.",
+"These values have been rejected because the denominator becomes 0 at them, and dividing by 0 is not possible. This check is essential while solving an equation.",
+"Cross multiplication has been done: the denominator of one side multiplies the numerator of the other side. This removes the fractions and makes the equation easy.",
+"Each side has been made into a single fraction, so that cross multiplication can be done cleanly.",
+"Both sides have been multiplied by −1. Remember: in an inequality, multiplying or dividing by −1 reverses the direction of < and >.",
+"Both sides have been multiplied by the same thing so that the fractions (denominators) are removed. Multiplying both sides by an equal thing does not change the answer of the equation.",
+"Both sides have been divided by the same number so that x is left alone or the numbers become smaller. Dividing by an equal thing does not change the answer.",
+"Percent means 'out of 100'. That is why multiplying a fraction by 100 makes it a percent.",
+"The fractions have been removed and all the numbers made whole, so that the calculation ahead stays clean and easy.",
+"In the sign chart, the number line is divided into parts and a test value is put in from each part. Where the sign of the answer matches the condition of the question, that part is the answer.",
+"The determinant is a special number obtained from a matrix. In simultaneous equations it tells whether there is a single answer or not, and in Cramer rule it comes at the bottom (denominator).",
+"Cramer rule has been applied: for the variable whose value is needed, the constants (the numbers on the other side of the equals sign) are put in place of its column and the determinant is found, then it is divided by D.",
+"This is the final value of this variable — it is obtained by dividing the determinant by D.",
+"D = 0 means a single definite answer cannot be obtained from the equations: either both equations are saying the same thing, or they contradict each other.",
+"A cofactor is a small determinant for each entry, with a sign (+ − + − in order). To find the inverse, first the cofactor matrix is formed.",
+"The adjoint is the transpose of the cofactor matrix — that is, rows have been made into columns. Inverse = adjoint ÷ determinant, so this step is necessary.",
+"The inverse is the matrix which, when multiplied by the original matrix, gives the identity matrix. Formula: inverse = adjoint ÷ determinant.",
+"The determinant is 0, so the inverse is not possible — such a matrix is called singular.",
+"In a transpose, rows become columns and columns become rows. The first row becomes the first column, the second row the second column, and so on.",
+"When adding or subtracting matrices, only entries in the same place combine — the first entry of the first row with the first, the second with the second.",
+"The rule of matrix multiplication: the row of the first matrix is multiplied one by one with the column of the second matrix and added up. That is why this calculation looks long.",
+"By row operations the matrix has been brought into upper triangular form (all zeros below the diagonal). Then the determinant is simply the product of the diagonal numbers.",
+"These are the given matrices. First they have been written out clearly so that the place of every entry is clear.",
+"The derivative tells the slope, how fast the function is changing. Power rule: the derivative of xⁿ is n·xⁿ⁻¹ — the power comes down and 1 is subtracted from the power. This same rule has been applied to every term.",
+"The second derivative is the derivative of the first derivative. It tells how fast the slope itself is changing (the bending of the curve).",
+"The integral is the reverse work of the derivative. The power rule works in reverse: the integral of xⁿ is xⁿ⁺¹/(n+1) — add 1 to the power, and divide by that new power. At the end +C comes because the derivative of any constant is 0.",
+"The answer of a definite integral is F(b) − F(a): first put the upper limit b, then the lower limit a, and subtract. This also tells the area under the graph.",
+"This function does not have an easy antiderivative, so by Simpson rule the area has been divided into many thin strips and added up. The answer is approximate but very close.",
+"The tangent is the straight line that touches the curve at one point. Its slope is the derivative f′(a) at that same point, then the equation of the line is formed by y − y₁ = m(x − x₁).",
+"The given value has been put into the function and calculated — wherever there was x, this number has come in its place.",
+"Limit means: as x goes very close to that value, which value does the function go close to — whether x reaches there or not makes no difference.",
+"First, the value has been put in directly to check. The denominator did not become 0, so this itself is the limit — no special trick is needed.",
+"This well-known standard limit has been used, which must be remembered for the board, for example lim (sin x)/x = 1 when x → 0 (in radians).",
+"In a limit with a square root, the top and bottom are multiplied by the conjugate (rationalization), so that the root is removed and the 0/0 difficulty is solved.",
+"The denominator is going towards 0 but the numerator is not, so the answer goes very large (towards infinity) — the limit does not exist.",
+"For verification, numbers close on both sides of the value have been put in and checked. Going towards the same answer from both sides is the sign of a limit.",
+"The values of the function at both limits have been found, so that the calculation ahead is done with these.",
+"A prime number is one that divides only by 1 and itself. Here it has been checked by dividing by small prime numbers whether any factor is found or not.",
+"The number has been broken into prime factors — this is the 'real make-up' of the number. HCF, LCM and roots all become easy from this.",
+"For HCF, those prime factors are taken which are common in all the numbers, and their smallest power is taken.",
+"For LCM, every prime factor is taken which has appeared in any number, and its largest power is taken.",
+"Factors are all the numbers by which this number divides exactly. From prime factorization, counting and adding all the factors becomes easy.",
+"Whether a number is even or odd is known from its last digit: if it ends in 0, 2, 4, 6, 8 it is even, otherwise odd.",
+"Square means multiplying the number by itself, cube means three times. Square root and cube root are their reverses.",
+"The meaning of a power is multiplying the same number again and again. Writing it like this makes power questions clear.",
+"Ratio is a comparison of two things. In a proportion both ratios are kept equal, then the unknown is found by cross multiplication.",
+"The ratio has been brought into its smallest form, or the total amount has been divided according to the parts of the ratio: first the total of the parts, then each share = total × (its own ratio ÷ total).",
+"The n-th term formula gives any term of the sequence directly, without writing all the terms. In an AP a + (n−1)d is used and in a GP a·rⁿ⁻¹ is used.",
+"The first few terms have been written and shown so that the pattern of the sequence is clearly visible.",
+"The sum formula adds all the terms together at once. In a GP, if |r| < 1, the sum of infinite terms also stops at one definite value.",
+"The relation between the term number and r is that the first term starts from r = 0. That is why subtracting 1 from the term number gives r.",
+"For percent change, first the difference (new − old) is found, then it is divided by the old value and multiplied by 100. The old value always comes at the bottom.",
+"Profit or loss percent is always found on the cost price (CP), not on the selling price — this is a common board mistake.",
+"Discount is given on the marked price. First the amount of discount is found, then subtracting it from the marked price gives the sale price.",
+"The rule for finding percent: part ÷ whole × 100. That is what has been done here.",
+"The formula for simple interest is SI = P × R × T ÷ 100 (P is the principal amount, R the rate, T the time in years). Amount = principal amount + interest.",
+"In compound interest, after each period the interest is included in the principal amount, so the interest of the next period increases. The formula is A = P(1 + R/100)ⁿ, and compound interest = A − P.",
+"To change a unit, multiply or divide by the conversion factor. In temperature, it is first brought into Celsius because the formulas are made from Celsius: °F = °C × 9/5 + 32 and K = °C + 273.15.",
+"The area formula has been applied. For a triangle, Heron formula is used when all three sides are known: first s = (a+b+c)/2, then area = √(s(s−a)(s−b)(s−c)).",
+"In a triangle, the sine rule and cosine rule tell the relation between sides and angles. If two sides and the angle between them are known, the cosine rule is used, and if a side and its opposite angle are known, the sine rule is used. The sum of all three angles is always 180°.",
+"By looking at the sides or angles, the type of triangle has been stated — for example, if all three sides are equal it is equilateral, if two are equal it is isosceles.",
+"The formulas of coordinate geometry have been used: for distance the Pythagoras form √((x₂−x₁)² + (y₂−y₁)²), the midpoint is the average of both points, and slope m = (y₂−y₁)/(x₂−x₁). If slopes are equal the lines are parallel, and if their product is −1 they are perpendicular.",
+"Mean means average: the sum of all values ÷ total count.",
+"The median is the middle value. First the numbers have been arranged in order from smallest to largest, then the middle value has been taken. If the count is even, the average of the two middle values is taken.",
+"The mode is the value that has appeared the most times.",
+"Range is the difference between the largest and the smallest value — it tells how spread out the data is.",
+"Standard deviation tells how far the values usually are from the mean. The difference of each value from the mean, its square, then the average, and finally the square root — this is the order.",
+"The shape of the function is shown on the graph. Where the graph cuts the x-axis, y = 0 there — those are the roots.",
+"Roots are the x values where the graph cuts the x-axis (y = 0). Where the sign of the function changes, there is a root; in bisection the interval is halved again and again to reach very close to the root.",
+"The y-intercept is the point where the graph cuts the y-axis — there x = 0, so the value has been found by putting x = 0.",
+"The lowest and highest point of the graph in this range have been found. These are approximate values read from the graph.",
+"This is a table of y values at different values of x — this same table is used to make the graph and understand the behaviour of the function.",
+"When adding or subtracting complex numbers, real parts combine with real and imaginary parts with imaginary — the two are not mixed with each other.",
+"In complex multiplication, remembering i² = −1 is the most important thing. The powers of i repeat after every 4: i, −1, −i, 1, then the same order again.",
+"In the conjugate, only the sign of the imaginary part changes: the conjugate of a + bi is a − bi. When dividing, multiplying by the conjugate makes the bottom part a real number.",
+"To divide by a complex number, the top and bottom are multiplied by the conjugate of the denominator. This removes i from the bottom and the answer comes in the form a + bi.",
+"The modulus |z| = √(a² + b²) is the distance of the complex number from the origin — just like Pythagoras.",
+"In polar form, a complex number is written by distance (r) and angle (θ): z = r(cos θ + i sin θ). While finding θ, the quadrant has been kept in mind, otherwise the angle can be wrong.",
+"The square root of a negative number does not exist in real numbers — so the answer comes in imaginary form (with i), for example √−9 = 3i.",
+"The rule of probability: favourable outcomes ÷ total outcomes. First all possible results are counted, then those which match the question. The answer is always between 0 and 1.",
+"The ways of choosing are counted by nCr — order does not matter. Dividing the favourable ways by the total ways gives the probability.",
+"In conditional probability, it is known that one event has already happened, so the total outcomes become fewer. Formula: P(A|B) = P(A and B) ÷ P(B).",
+"In an 'at least one' question, the reverse calculation is easy: first find the probability of 'not even one', then subtract it from 1.",
+"When taking out without putting back, the total count decreases by 1 each time — so the denominator changes at every step.",
+"The binomial theorem is the formula for expanding (a + b)ⁿ. In every term nCr coefficients come and the powers increase on one side and decrease on the other.",
+"From the general term, any particular term can be found directly. First it is seen at which r the required power of x will come, then that same term is written.",
+"This power of x does not come in the expansion at all, so the coefficient of this term is 0.",
+"In partial fractions, one big fraction is made into a sum of small fractions. First the form is written, then by keeping the coefficients of both sides equal, the values of A and B are found.",
+"When the degree of the top (numerator) is greater than or equal to the bottom (denominator), first divide, then partial fractions are made of the remaining part.",
+"The magnitude (length) of a vector is found by Pythagoras: √(x² + y² + z²). A unit vector keeps the same direction but its length becomes 1 — the vector is divided by its magnitude.",
+"The dot product is a · b = a₁b₁ + a₂b₂ + a₃b₃. If this comes out 0, the vectors are perpendicular, and the angle between them is also found from this.",
+"The cross product a × b gives a new vector which is perpendicular to both vectors. Its magnitude is also the area of the parallelogram between the two.",
+"The angle between vectors is found from the dot product: cos θ = (a · b) ÷ (|a||b|).",
+"Projection tells how much of one vector lies in the direction of the other vector — like the length of a shadow.",
+"In sets, union (∪) means in either of the two, intersection (∩) means common in both, and complement means what is in the universal set but not in this set. The subsets of n elements are 2ⁿ.",
+"By looking at the form of the equation, the conic has been identified: if the coefficients of x² and y² are equal it is a circle, if there is only one square it is a parabola, if both squares have the same sign it is an ellipse, and if opposite signs it is a hyperbola. Completing the square makes the centre/vertex clearly visible.",
+"In variation, first the constant k is found from the given values, then that same k is applied to the new values. In direct variation, if one increases the other also increases; in inverse, if one increases the other decreases.",
+"k is that same old constant which was found earlier — in a variation question k does not change, only the values change.",
+"This is the final amount. The decimal form is shown to understand it in paisas.",
+"Here the answer has been found by an approximate (numerical) method because a direct formula does not apply. The answer is very close, but it is approximate.",
+"Here attention is drawn to a special point which, if not kept in mind, can make the answer wrong.",
+"In the BODMAS order, now it is the turn of this operation. Only this calculation has been done, the rest of the expression is as it was — doing one work at a time avoids mistakes.",
+"The same thing has been added or subtracted on both sides so that the x term is left alone on one side. Making an equal change on both sides does not change the answer of the equation — this is the basic rule of solving equations.",
+"All the parts of the ratio have been added. Dividing the total amount by this total gives the value of one part, then each share comes from that.",
+"The percent has been applied to the number: number × percent ÷ 100.",
+"The formula of the shape has been used: diameter = 2r, circumference = 2πr, perimeter is the sum of all sides, and volume is the space the shape occupies. The calculation has been done by putting in the values.",
+"This is the final answer which has come from the steps above.",
+"This is the rule or formula which applies to this question. Writing the rule first reduces mistakes in calculation.",
+"The linear part of the equation has been separated and solved, so that the value of x is found clearly.",
+"The degrees have been compared so that it is known whether division will be needed first or partial fractions will be made directly."
+];
+const PLANS_EN={
+calc:["This is a calculation (arithmetic) question.","It will be solved in BODMAS order: first brackets and functions, then powers, then ÷ ×, and finally + −. Fractions will be kept exact, the decimal will be shown only at the end.","The answer is the number which is the value of the whole expression."],
+eq:["This is an equation — the value of x has to be found for which both sides become equal.","By bringing the terms to one side, factorizing or applying the formula, x will be separated. Every root will also be checked by putting it back into the equation.","The meaning of a root: putting this value of x makes the equation exactly correct (both sides equal)."],
+ineq:["This is an inequality — not one value of x, but a range of values has to be found.","First the critical points will be found by solving the equal equation, then by the sign chart those parts will be chosen where the condition is fulfilled.","The answer is the range in which every value of x fulfils the condition."],
+alg:["This is an algebra question — the expression has to be expanded or factorized.","Identities and the common factor will be used, step by step, so that every change is clearly visible.","The new form is exactly equal to the old expression, only the way of writing it has changed."],
+sys:["These are simultaneous equations — the values of x, y (and z) which make all the equations correct at the same time.","Cramer rule will be used: first the determinant D, then a separate determinant for each variable, and finally division.","Putting these values into all the equations makes every equation correct."],
+calcu:["This is a calculus question — a derivative, integral or tangent has to be found.","The power rule and well-known derivatives (sin, cos, eˣ, ln) will be applied term by term. The answer will also be verified by a numerical method.","The derivative is the slope, the integral is the area/antiderivative — the answer is in the form of a function."],
+mat:["This is a matrix question.","The rules of matrices will be used: in addition/subtraction matching entries, in multiplication row × column, in inverse adjoint ÷ determinant. Fractions will remain exact.","The answer matrix is the result of the original question; if it is an inverse, multiplying it by the original gives the identity."],
+num:["This is a question of identifying a number — whether it is prime or not, and what its factors are.","It will start with prime factorization, then from that the factors, roots and other information will be found.","This is the complete identification of the number, which is useful in later questions."],
+hcf:["This is an HCF and LCM question.","First the prime factorization of each number will be done. For HCF the smaller power of the common primes, and for LCM the larger power of every prime will be taken.","HCF is the largest number which divides all; LCM is the smallest number which is divided by all."],
+ratio:["This is a ratio/proportion question.","By bringing the ratio into simple form or making a proportion, the unknown will be found by cross multiplication.","The answer is the division according to the parts of the ratio, or the required value."],
+seq:["This is a sequence (AP/GP) question.","First it will be identified whether the difference (d) is constant or the ratio (r), then the formulas for the n-th term and sum will be applied.","The answer is the required term or the total sum of the terms."],
+pct:["This is a percentage question — profit, loss, discount or percent change.","The real rule: part ÷ whole × 100. Profit/loss will always be found on the cost price, discount on the marked price.","Percent tells how much difference there is for every 100."],
+int:["This is an interest question.","In simple interest SI = PRT/100; in compound, after each period the interest is included in the principal, so A = P(1+R/100)ⁿ will be used.","The amount is the total money which will be received or will have to be paid at the end."],
+conv:["This is a unit conversion question.","Multiplication/division by the conversion factor will be done, and the answer will also be checked by converting it back.","Both values are the same quantity, only the unit has changed."],
+geo:["This is a geometry question — area, perimeter or volume has to be found.","The formula of the shape will be used, and the calculation will be done step by step by putting in the values. Units will be kept in mind: square unit for area, cubic for volume.","The answer is the quantity of the shape in the same unit which was given in the question."],
+stat:["This is a statistics question — a summary of the data has to be found.","Mean, median, mode, range and standard deviation will be found by their own formulas. First the data will be arranged in order.","These numbers tell where the centre of the data is and how spread out it is."],
+graph:["This is a graph question — the shape of the function has to be seen.","By making a table of the values of the function, the graph will be drawn; roots, y-intercept and min/max will be read from the graph and confirmed by calculation.","The graph tells how y changes when x changes; roots are the places where y = 0."],
+quad:["This is a quadratic theory question — discriminant and the nature of roots.","First a, b, c will be identified, then D = b² − 4ac. The sign of D will tell the type of roots, and the sum/product will be found by the shortcut.","D > 0: two different real roots. D = 0: equal roots. D < 0: complex roots."],
+sets:["This is a sets question — union, intersection and complement have to be found.","By writing the elements of each set, the common and total elements will be separated; it will also be verified by the formula for n(A∪B).","In union everything, in intersection only the common, in complement what is not in the set."],
+variation:["This is a variation question — how the other thing changes when one thing changes.","First the constant k will be found from the given values, then that same k will be applied to the new values.","The answer is the value of the other thing under the new condition; k remains constant in the whole question."],
+binom:["This is a binomial theorem question — the expansion of (a + b)ⁿ or a particular term.","The general term T(r+1) = nCr · aⁿ⁻ʳ · bʳ will be used; for a particular term, r will first be found.","Every term of the expansion is formed by this same pattern; the coefficients are those of Pascal triangle."],
+partial:["This is a partial fractions question — a big fraction has to be broken into small fractions.","First the denominator will be factorized, then by writing one fraction for each factor and comparing coefficients, A and B will be found.","The sum of the small fractions is exactly equal to the original fraction."],
+prob:["This is a probability question — the chance of an event happening.","First the total outcomes, then the favourable outcomes will be counted; probability = favourable ÷ total. If it is 'at least one', the complement method will be used.","Probability 0 means impossible, 1 means certain; a value in between tells the chance."],
+coord:["This is a coordinate geometry question — points, distance, slope and line.","The formulas for distance, midpoint and slope will be used; the equation of the line will come in the form y = mx + c.","The answer tells the relation between the points: how much distance, and in which direction the line is going."],
+tri:["This is a triangle solver question — the missing sides and angles have to be found.","According to the given information, the sine rule or cosine rule will be used. It will be checked by the sum of all three angles being 180°.","These sides and angles together form that same triangle which was given in the question."],
+vector:["This is a vectors question — magnitude, dot/cross product and angle.","Every calculation will be done component by component: magnitude by Pythagoras, angle by the dot product.","If the dot product is 0, the vectors are perpendicular; the cross product is a new vector perpendicular to both."],
+conic:["This is a conic sections question — a circle, parabola, ellipse or hyperbola has to be identified.","The type will be identified from the form of the equation, and by completing the square the centre/vertex, focus and eccentricity will be found.","This information completely describes the shape and position of the conic."],
+complex:["This is a complex numbers question — the a + bi form.","Real and imaginary parts will be handled separately; i² = −1 will be remembered everywhere. In division, the conjugate will be used.","The answer is in the form a + bi: a is the real part, b is the imaginary part."],
+limit:["This is a limits question — as x goes close to a value, where does the function go.","First the value will be put in directly to check. If 0/0 comes, after factorizing/cancelling or rationalizing the value will be put in. A numeric check from both sides will also be done.","The limit is the value which the function goes close to, whether it reaches there or not."]
+};
+
+const TR_UR=[
+['Side <b>a</b> is opposite angle <b>A</b>, side <b>b</b> opposite <b>B</b>, side <b>c</b> opposite <b>C</b>. Angles in degrees.','Side <b>a</b> angle <b>A</b> ke saamne hai, side <b>b</b> <b>B</b> ke saamne, side <b>c</b> <b>C</b> ke saamne. Angles degrees mein hain.'],
+['Derivatives and integrals of polynomials, sin, cos, tan, eˣ, ln, √ — with product, quotient and chain rules.','Polynomials, sin, cos, tan, eˣ, ln, √ ke derivatives aur integrals — product, quotient aur chain rules ke sath.'],
+['Linear, quadratic, cubic, fractions with x, powers like 2ˣ, log, √ and trig equations.','Linear, quadratic, cubic, x wali fractions, 2ˣ jaisi powers, log, √ aur trig equations.'],
+['Fractions, brackets, powers, √, sin/cos/tan, log, factorial, nCr — with every step.','Fractions, brackets, powers, √, sin/cos/tan, log, factorial, nCr — har step ke sath.'],
+['For (2x − 3)<sup>5</sup>: first term <b>2x</b>, second term <b>-3</b>, n = <b>5</b>','(2x − 3)<sup>5</sup> ke liye: pehli term <b>2x</b>, doosri term <b>-3</b>, n = <b>5</b>'],
+['Add, subtract, multiply, divide, conjugate, modulus, argument, polar form, powers.','Jama, minus, zarb, taqseem, conjugate, modulus, argument, polar form, powers.'],
+['Add, subtract, multiply, determinant, inverse and transpose — in exact fractions.','Jama, minus, zarb, determinant, inverse aur transpose — exact fractions mein.'],
+['Same number of equations as variables: 2 for <b>x, y</b> · 3 for <b>x, y, z</b>','Jitne variables, utni equations: <b>x, y</b> ke liye 2 · <b>x, y, z</b> ke liye 3'],
+['Split a rational function — linear, repeated and irreducible quadratic factors.','Rational function ko toro — linear, repeated aur irreducible quadratic factors.'],
+['Probability that every chosen item is special (e.g. all defective / all girls).','Probability ke chuni gayi har cheez khaas ho (masalan saari kharab / saari larkiyan).'],
+['For infinity type <b>inf</b> · trig limits use radians, so <b>sin(x)/x → 1</b>','Infinity ke liye <b>inf</b> likho · trig limits radians mein hoti hain, is liye <b>sin(x)/x → 1</b>'],
+['<b>3x</b> works as is &nbsp;·&nbsp; for x² type <b>x^2</b> or use the button','<b>3x</b> aisay hi chalega &nbsp;·&nbsp; x² ke liye <b>x^2</b> likho ya button dabao'],
+['Linear, quadratic, polynomial and fraction inequalities — with a sign chart.','Linear, quadratic, polynomial aur fraction inequalities — sign chart ke sath.'],
+['Direct substitution, 0/0 factorization, standard limits, limits at infinity.','Seedhi value rakhna, 0/0 factorization, standard limits, infinity par limits.'],
+['Circle, parabola, ellipse, hyperbola — centre/vertex, foci, eccentricity.','Circle, parabola, ellipse, hyperbola — centre/vertex, foci, eccentricity.'],
+['Simplify ratios, find x in a proportion, and share an amount in a ratio.','Ratio chhota karo, proportion mein x nikalo, aur raqam ratio mein baanto.'],
+['2 equations (x, y) or 3 equations (x, y, z), solved with Cramer\'s rule.','2 equations (x, y) ya 3 equations (x, y, z), Cramer rule se hal.'],
+['Length, weight, area (marla, kanal), volume, time, speed, temperature.','Lambai, wazan, area (marla, kanal), volume, waqt, raftaar, darja-e-hararat.'],
+['Dice, coins, cards, choosing, conditional probability, "at least one".','Dice, sikke, cards, chunna, conditional probability, "kam az kam aik".'],
+['Distance, midpoint, slope, line equation, triangle area and centroid.','Distance, midpoint, slope, line ki equation, triangle ka area aur centroid.'],
+['Sine rule and cosine rule — SSS, SAS, ASA and the ambiguous SSA case.','Sine rule aur cosine rule — SSS, SAS, ASA aur ambiguous SSA wala case.'],
+['Enter any two of the three values and leave the one you want empty.','Teen values mein se koi do likho, jo nikalni hai usay khaali chhor do.'],
+['Expansion, general term, middle term, term with a given power of x.','Expansion, general term, middle term, x ki di gayi power wali term.'],
+['One row per line, spaces between numbers: <b>1 2</b> ↵ <b>3 4</b>','Har line mein aik row, numbers ke darmiyan space: <b>1 2</b> ↵ <b>3 4</b>'],
+['Plot y = f(x) — roots, intercepts, min/max and a table of values.','y = f(x) ka graph — roots, intercepts, min/max aur values ki table.'],
+['Direct, inverse and joint variation — find k, then the new value.','Direct, inverse aur joint variation — pehle k nikalo, phir nayi value.'],
+['Separate numbers with <b>,</b> or spaces — like a list of marks','Numbers ko <b>,</b> ya space se alag karo — jaisay marks ki list'],
+['Magnitude, unit vector, dot & cross product, angle, projection.','Magnitude, unit vector, dot aur cross product, angle, projection.'],
+['2 components (2D) or 3 components (3D) — both vectors the same.','2 components (2D) ya 3 components (3D) — dono vectors aik jaisay.'],
+['Discriminant, nature of roots, sum & product of roots, vertex.','Discriminant, roots ki qisam, roots ka sum aur product, vertex.'],
+['Type probabilities as fractions or decimals, e.g. 1/6 and 1/2.','Probabilities fractions ya decimals mein likho, masalan 1/6 aur 1/2.'],
+['Two dice are thrown. Probability that the sum is this number?','Do dice phenke gaye. Sum yehi number aane ki probability?'],
+['Simple and compound interest, with a period-by-period table.','Simple aur compound munafa, har muddat ki table ke sath.'],
+['e.g. ace: 4 favourable out of 52. Face cards: 12. Red: 26.','Masalan ace: 52 mein se 4. Face cards: 12. Laal: 26.'],
+['Area, perimeter, volume and surface area — with formulas.','Area, perimeter, volume aur surface area — formulas ke sath.'],
+['Put a <b>,</b> (comma) between numbers — 2 to 10 numbers','Numbers ke darmiyan <b>,</b> (comma) lagao — 2 se 10 numbers'],
+['Percent, profit / loss, discount, increase / decrease.','Feesad, munafa / nuqsan, discount, zyada / kam.'],
+['Expand brackets or factorize — any number of letters.','Brackets kholo ya factorize karo — jitne bhi letters hon.'],
+['Drawn without replacement — probability all are red.','Wapas rakhe baghair nikali gayi — saari laal aane ki probability.'],
+['Prime or not, all factors, prime factors, √ and ∛.','Prime hai ya nahi, saaray factors, prime factors, √ aur ∛.'],
+['Mean, median, mode, range and standard deviation.','Mean, median, mode, range aur standard deviation.'],
+['The n-th term and the sum of the first n terms.','n-th term aur pehli n terms ka sum.'],
+['Full solution with the prime factor ladder.','Prime factor ladder ke sath poora hal.'],
+['Universal set U (optional, for complements)','Universal set U (marzi hai, complement ke liye)'],
+['GP — multiply by the same number each time','GP — har dafa wohi number se zarb'],
+['e.g. rolling a six at least once: p = 1/6.','Masalan kam az kam aik dafa 6 aana: p = 1/6.'],
+['Point a (optional — to also get a value)','Point a (marzi hai — value bhi mil jayegi)'],
+['e.g. 2x + 1 — leave empty for one graph','masalan 2x + 1 — aik graph ke liye khaali chhor do'],
+['Third equation (only if there is a z)','Teesri equation (sirf agar z ho)'],
+['Leave empty if there are only x and y','Agar sirf x aur y hain to khaali chhor do'],
+['aria-label="Compounding frequency"','aria-label="Munafa kitni dafa lagega"'],
+['c (first part of the second ratio)','c (doosre ratio ka pehla hissa)'],
+['AP — add the same number each time','AP — har dafa wohi number jama'],
+['SAS — two sides + included angle A','SAS — do sides + darmiyan wala angle A'],
+['Second function (optional, orange)','Doosra function (marzi hai, orange rang)'],
+['Bag of balls, without replacement','Balls wala bag, wapas rakhe baghair'],
+['Point C (optional — for triangle)','Point C (marzi hai — triangle ke liye)'],
+['Type the equation here (with =)','Equation yahan likho (= ke sath)'],
+['Definite integral (from a to b)','Definite integral (a se b tak)'],
+['A specific term (e.g. 4th term)','Koi khaas term (masalan 4th term)'],
+['ASA / AAS — two angles + side a','ASA / AAS — do angles + side a'],
+['Angle unit (for sin, cos, tan)','Angle ki unit (sin, cos, tan ke liye)'],
+['P% of N (percent of a number)','N ka P% (number ka feesad)'],
+['The two terms and the power n','Dono terms aur power n'],
+['Value of π (as in your book)','π ki value (jaisay kitaab mein hai)'],
+['Term with x to a given power','x ki di gayi power wali term'],
+['leave empty for just A and B','sirf A aur B ke liye khaali chhor do'],
+['Buttons for x, = and powers','x, = aur powers ke buttons'],
+['Total amount (to be shared)','Kul raqam (jo baantni hai)'],
+['Type a number in both boxes','Dono khaanon mein number likho'],
+['Enter amount, rate and time','Raqam, sharah aur waqt likho'],
+['Type the quadratic equation','Quadratic equation likho'],
+['Fair coins tossed together.','Sikke aik sath phenke gaye.'],
+['Buttons (if you need them)','Nishan walay button (agar chahiye hon)'],
+['>Buttons<','>Nishan walay button<'],
+['Share an amount in a ratio','Raqam ratio mein baanto'],
+['Type the rational function','Rational function likho'],
+['Cards — favourable / total','Cards — matlooba / kul'],
+['What do you want to find?','Kya nikalna hai?'],
+['Tangent line (at point a)','Tangent line (point a par)'],
+['From which unit to which?','Kis unit se kis unit mein?'],
+['Type all the numbers here','Saaray numbers yahan likho'],
+['Expand (remove brackets)','Expand karo (brackets kholo)'],
+['limits can use <b>pi</b>','limits mein <b>pi</b> chalega'],
+['Choose the question type','Sawal ki qisam chuno'],
+['What are you converting?','Kya badalna hai?'],
+['Direct as square: y ∝ x²','Direct square: y ∝ x²'],
+['Term number / power of x','Term ka number / x ki power'],
+['Coins — at least k heads','Sikke — kam az kam k heads'],
+['At least this many heads','Kam az kam itne heads'],
+['Type your question here','Apna sawal yahan likho'],
+['Trig (degrees, 0°–360°)','Trig (degrees mein, 0°–360°)'],
+['Do not type two = signs','Do = ke nishan mat likho'],
+['What do you want to do?','Kya karna hai?'],
+['Second derivative f″(x)','Doosra derivative f″(x)'],
+['Type the ratio (with :)','Ratio likho (: ke sath)'],
+['Coins — exactly k heads','Sikke — bilkul k heads'],
+['aria-label="Backspace"','aria-label="Peeche mitao"'],
+['Trigonometry (degrees)','Trigonometry (degrees mein)'],
+['Type the function f(x)','Function f(x) likho'],
+['Compound interest (CI)','Compound munafa (CI)'],
+['Enter the measurements','Naap likho'],
+['x range and angle unit','x ki range aur angle ki unit'],
+['Power n (whole number)','Power n (poora number)'],
+['How to type it (help)','Kesay likhna hai (madad)'],
+['Fraction with x below','Fraction, neechay x'],
+['Type the numbers here','Numbers yahan likho'],
+['Common difference (d)','Har term ka farq (d)'],
+['% increase / decrease','% zyada / kam'],
+['Angle unit (sin, cos)','Angle ki unit (sin, cos)'],
+['Ratio and proportion','Ratio aur proportion'],
+['Simple interest (SI)','Simple munafa (SI)'],
+['New values — find y₂','Nayi values — y₂ nikalo'],
+['Choosing items (nCr)','Cheezein chunna (nCr)'],
+['At least one success','Kam az kam aik kamyabi'],
+['P(success) each time','Har dafa P(kamyabi)'],
+['aria-label="Equals"','aria-label="Barabar"'],
+['aria-label="square"','aria-label="square (murabba)"'],
+['Type the inequality','Inequality likho'],
+['Type the expression','Expression likho'],
+['Number of terms (n)','Terms ki tadaad (n)'],
+['Or tap an example:','Ya misaal par tap karo:'],
+['aria-label="Clear"','aria-label="Saaf karo"'],
+['aria-label="power"','aria-label="power"'],
+['Point a (optional)','Point a (marzi hai)'],
+['aria-label="cube"','aria-label="cube (mukaab)"'],
+['Compounded yearly','Har saal munafa lage'],
+['Rate (% per year)','Sharah (% har saal)'],
+['What do you want?','Kya chahiye?'],
+['Power of x wanted','x ki konsi power chahiye'],
+['Enter the numbers','Numbers likho'],
+['Sum wanted (2–12)','Kitna sum chahiye (2–12)'],
+['SSS — three sides','SSS — teen sides'],
+['Type the equation','Equation likho'],
+['e.g. 2, 0, or inf','masalan 2, 0, ya inf'],
+['See the solution','Hal dekho'],
+['A × B (multiply)','A × B (zarb)'],
+['A − B (subtract)','A − B (minus)'],
+['Simplify a ratio','Ratio chhota karo'],
+['Enter the values','Values likho'],
+['Common ratio (r)','Har term ka ratio (r)'],
+['A is what % of B','A, B ka kitna % hai'],
+['Favourable cards','Matlooba cards'],
+['Angles (degrees)','Angles (degrees mein)'],
+['Polar form of z₁','z₁ ki polar form'],
+['Second equation','Doosri equation'],
+['Profit / Loss %','Munafa / Nuqsan %'],
+['Cost price (CP)','Khareed qeemat (CP)'],
+['Sale price (SP)','Farokht qeemat (SP)'],
+['Enter the value','Value likho'],
+['z₁ (joint only)','z₁ (sirf joint mein)'],
+['z₂ (joint only)','z₂ (sirf joint mein)'],
+['Second term (b)','Doosri term (b)'],
+['Triangle solver','Triangle hal karo'],
+['Conjugate of z₁','z₁ ka conjugate'],
+['z₂ (or power n)','z₂ (ya power n)'],
+['Absolute value','Absolute value (|x|)'],
+['x divided by 4','x taqseem 4'],
+['x in the power','x power mein'],
+['First equation','Pehli equation'],
+['With fractions','Fractions ke sath'],
+['First term (a)','Pehli term (a)'],
+['Every 6 months','Har 6 mahine'],
+['Every 3 months','Har 3 mahine'],
+['Principal (Rs)','Asal raqam (Rs)'],
+['Choose a shape','Shape chuno'],
+['Variation type','Variation ki qisam'],
+['Full expansion','Poori expansion'],
+['Two dice — sum','Do dice — sum'],
+['What is given?','Kya diya gaya hai?'],
+['Argument of z₁','z₁ ka argument'],
+['x approaches a','x, a ke qareeb jata hai'],
+['Number keypad','Number walay buttons'],
+['With brackets','Brackets ke sath'],
+['Lower limit a','Neeche wali limit a'],
+['Upper limit b','Oopar wali limit b'],
+['Type a number','Number likho'],
+['Question type','Sawal ki qisam'],
+['Sequence type','Sequence ki qisam'],
+['Interest type','Munafa ki qisam'],
+['Mass (weight)','Wazan'],
+['Heads exactly','Bilkul kitne heads'],
+['Special items','Khaas cheezein'],
+['Number check','Number check karo'],
+['Marked price','Likhi hui qeemat'],
+['Time (years)','Waqt (saal)'],
+['Unit convert','Unit badlo'],
+['e.g. 1 to 10','masalan 1 se 10 tak'],
+['Known values','Di gayi values'],
+['Coins tossed','Kitne sikke phenke'],
+['Items chosen','Kitni cheezein chunein'],
+['Square root','Square root (murabba jarr)'],
+['Inverse sin','Ulta sin'],
+['Natural log','Natural log (ln)'],
+['A + B (add)','A + B (jama)'],
+['Percent (%)','Feesad (%)'],
+['Temperature','Darja-e-hararat'],
+['>Rectangle<','>Rectangle (mustateel)<'],
+['Middle term','Darmiyan wali term'],
+['Term number','Term ka number'],
+['Total cards','Kul cards'],
+['Total items','Kul cheezein'],
+['Other balls','Doosri balls'],
+['Balls drawn','Kitni balls nikalein'],
+['>Operation<','>Kya karna hai?<'],
+['Only one =','Sirf aik ='],
+['Value f(a)','f(a) ki value'],
+['Percentage','Feesad'],
+['>Interest<','>Munafa (Interest)<'],
+['Length (l)','Lambai (l)'],
+['Height (h)','Oonchai (h)'],
+['P(A and B)','P(A aur B)'],
+['Cube root','Cube root (mukaab jarr)'],
+['π (exact)','π (exact wala)'],
+['Factorize','Factorize karo'],
+['B (whole)','B (kul)'],
+['Old value','Purani value'],
+['New value','Nayi value'],
+['Width (w)','Chaurai (w)'],
+['Red balls','Laal balls'],
+['Multiply','Zarb karo'],
+['A (part)','A (hissa)'],
+['>Square<','>Square (murabba)<'],
+['>Circle<','>Circle (daira)<'],
+['Percent','Feesad'],
+['x cubed','x ki power 3'],
+['Monthly','Har mahina'],
+['Divide','Taqseem karo'],
+['× or *','× ya *'],
+['÷ or /','÷ ya /'],
+['Signs:','Nishan:'],
+['>From<','>Purani unit<'],
+['Length','Lambai'],
+['>Time<','>Waqt<'],
+['>Area<','>Area (raqba)<'],
+['(none)','(koi nahi)'],
+['>Cube<','>Cube (mukaab)<'],
+['x from','x kahan se'],
+['Trials','Kitni dafa try'],
+['Speed','Raftaar'],
+['e.g.','masalan'],
+['>To<','>Nayi unit<'],
+['x to','x kahan tak'],
+];
+const TOOL_UR={calc:'Calculator',eq:'Equation',quad:'Quadratic theory',ineq:'Inequality',alg:'Algebra',sys:'Simultaneous equations',graph:'Graph',sets:'Sets',variation:'Variation',binom:'Binomial theorem',partial:'Partial fractions',num:'Number check karo',hcf:'HCF & LCM',ratio:'Ratio',seq:'Sequence (AP/GP)',prob:'Probability',pct:'Feesad',int:'Munafa (Interest)',conv:'Unit badlo',geo:'Geometry',coord:'Coordinate geometry',tri:'Triangle hal karo',vector:'Vectors',conic:'Conic sections',stat:'Statistics',complex:'Complex numbers',calcu:'Calculus',limit:'Limits',mat:'Matrix'};
+const GROUP_UR={'Arithmetic & Algebra':'Hisab aur Algebra','Numbers & Chance':'Numbers aur Imkaan','Everyday math':'Roz-marra ka hisab','Geometry, Trig & Statistics':'Geometry, Trig aur Statistics','Higher Math':'Higher Math'};
+
 const GROUPS=[
-  {name:'Arithmetic & Algebra',gc:'var(--accent)',gcs:'var(--accent-soft)',tools:[
+  {name:'Arithmetic & Algebra',tools:[
     {id:'calc',name:'Calculator',ur:'Fractions, sin, log, √',ic:'±',cls:[9,10,11,12],kw:'arithmetic bodmas fraction percent factorial ncr npr trig log sqrt power'},
     {id:'eq',name:'Equation',ur:'Any equation in x',ic:'x=',cls:[9,10,11],kw:'linear quadratic cubic solve x roots'},
     {id:'quad',name:'Quadratic theory',ur:'Discriminant, nature of roots',ic:'D',cls:[10,11],kw:'discriminant nature roots sum product vertex parabola'},
@@ -2507,42 +2992,42 @@ const GROUPS=[
     {id:'variation',name:'Variation',ur:'Direct, inverse, joint',ic:'∝',cls:[10],kw:'variation direct inverse joint proportion k'},
     {id:'binom',name:'Binomial theorem',ur:'(a+b)ⁿ expansion, middle term',ic:'(a+b)ⁿ',cls:[11],kw:'binomial theorem expansion general middle term coefficient'},
     {id:'partial',name:'Partial fractions',ur:'Split rational functions',ic:'A/(x−a)',cls:[11],kw:'partial fractions rational repeated irreducible quadratic'}]},
-  {name:'Numbers & Chance',gc:'var(--teal)',gcs:'var(--teal-soft)',tools:[
+  {name:'Numbers & Chance',tools:[
     {id:'num',name:'Number check',ur:'Prime, factors, roots',ic:'#',cls:[9],kw:'prime factors composite square cube root'},
     {id:'hcf',name:'HCF & LCM',ur:'Prime factor ladder',ic:'∣',cls:[9],kw:'hcf lcm gcd highest common factor multiple'},
     {id:'ratio',name:'Ratio',ur:'Ratios, proportions',ic:'a:b',cls:[9,10],kw:'ratio proportion share divide'},
     {id:'seq',name:'Sequence',ur:'AP and GP',ic:'…',cls:[10,11],kw:'sequence arithmetic geometric ap gp nth term sum series'},
     {id:'prob',name:'Probability',ur:'Dice, coins, cards, nCr',ic:'P(E)',cls:[10,11],kw:'probability dice coins cards conditional at least one chance'}]},
-  {name:'Everyday math',gc:'var(--amber)',gcs:'var(--amber-soft)',tools:[
+  {name:'Everyday math',tools:[
     {id:'pct',name:'Percentage',ur:'Profit, loss, discount',ic:'%',cls:[9,10],kw:'percentage percent profit loss discount increase decrease'},
     {id:'int',name:'Interest',ur:'Simple & compound',ic:'Rs',cls:[9,10],kw:'interest simple compound principal rate finance markup'},
     {id:'conv',name:'Unit convert',ur:'km, kg, marla, °C',ic:'⇄',cls:[9],kw:'unit convert length weight area marla kanal temperature'}]},
-  {name:'Geometry, Trig & Statistics',gc:'var(--blue)',gcs:'var(--blue-soft)',tools:[
+  {name:'Geometry, Trig & Statistics',tools:[
     {id:'geo',name:'Geometry',ur:'Area, volume',ic:'△',cls:[9,10],kw:'geometry area perimeter volume circle cylinder cone sphere heron pythagoras'},
     {id:'coord',name:'Coordinate geometry',ur:'Distance, midpoint, slope, line',ic:'(x,y)',cls:[9,10,11],kw:'coordinate distance midpoint slope line equation centroid triangle area'},
     {id:'tri',name:'Triangle solver',ur:'Sine & cosine rule',ic:'△∠',cls:[10,11],kw:'triangle sine cosine rule ambiguous sss sas asa area trigonometry'},
     {id:'vector',name:'Vectors',ur:'Dot, cross, angle, projection',ic:'a·b',cls:[11,12],kw:'vectors magnitude dot cross product angle projection unit'},
     {id:'conic',name:'Conic sections',ur:'Circle, parabola, ellipse, hyperbola',ic:'◯',cls:[12],kw:'conic circle parabola ellipse hyperbola focus eccentricity centre vertex'},
     {id:'stat',name:'Statistics',ur:'Mean, median, mode, SD',ic:'Σ',cls:[9,10,11],kw:'statistics mean median mode range variance standard deviation dispersion'}]},
-  {name:'Higher Math',gc:'var(--accent-2)',gcs:'var(--lilac-soft)',tools:[
+  {name:'Higher Math',tools:[
     {id:'complex',name:'Complex numbers',ur:'a + bi, modulus, polar form',ic:'a+bi',cls:[11],kw:'complex numbers conjugate modulus argument polar iota imaginary'},
     {id:'calcu',name:'Calculus',ur:'Derivatives, integrals',ic:'∫',cls:[11,12],kw:'calculus derivative integral differentiation integration tangent'},
     {id:'limit',name:'Limits',ur:'lim x→a, 0/0, standard limits',ic:'lim',cls:[11,12],kw:'limits limit infinity standard sin x over x rationalize'},
     {id:'mat',name:'Matrix',ur:'Add, multiply, inverse',ic:'[ ]',cls:[9,11],kw:'matrix matrices determinant inverse transpose multiply'}]}];
 const TOOLS=GROUPS.flatMap(g=>g.tools);
 const kbd=(target,keys)=>`<div class="kbd" data-for="${target}">${keys.map(k=>`<button type="button" data-ins="${k[1]}" aria-label="${k[2]||k[0]}">${k[0]}</button>`).join('')}</div>`;
-const exs=(target,list)=>`<div class="ex"><span>Or tap an example:</span>${list.map(e=>`<button type="button" data-fill="${target}" data-val="${e.replace(/"/g,'&quot;')}">${e}</button>`).join('')}</div>`;
+const exs=(target,list)=>`<div class="ex"><span>${t('example')}</span>${list.map(e=>`<button type="button" data-fill="${target}" data-val="${e.replace(/"/g,'&quot;')}">${e}</button>`).join('')}</div>`;
 const head=(ic,title,hint)=>`<div class="card-h"><span class="ic">${ic}</span><div><h2>${title}</h2><p class="hint">${hint}</p></div></div>`;
-const lab=(n,forId,txt,l)=>forId?`<label for="${forId}"><span class="dot${l?' l':''}">${n}</span>${txt}</label>`:`<div class="lab"><span class="dot${l?' l':''}">${n}</span>${txt}</div>`;
+const lab=(n,forId,txt)=>forId?`<label for="${forId}">${txt}</label>`:`<div class="lab">${txt}</div>`;
 const sl=(forId,txt)=>`<label class="sublab" for="${forId}">${txt}</label>`;
-const go=(id,n)=>`<button class="go" data-run="${id}"><span class="dot">${n}</span>See the solution</button>`;
-const how=items=>`<details class="how"><summary>How to type it (help)</summary><div class="how-g">${items.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></details>`;
+const go=id=>`<button class="go" data-run="${id}">${t('solve')}</button>`;
+const how=items=>`<details class="how"><summary>${t('howType')}</summary><div class="how-g">${items.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></details>`;
 const tin=(id,val,ph,cls='tin math-in',im='text')=>`<input id="${id}" class="${cls}" inputmode="${im}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${val}">`;
 const CK=[['(','('],[')',')'],['x²','^2','square'],['^','^','power'],['√','√('],['∛','∛('],['π','π'],['%','%'],['÷','÷'],['×','×'],['−','−']];
 const FK=[['sin','sin('],['cos','cos('],['tan','tan('],['sin⁻¹','asin('],['cos⁻¹','acos('],['tan⁻¹','atan('],['log','log('],['ln','ln('],['e','e'],['n!','!'],['nCr','ncr('],['nPr','npr('],['|x|','abs('],[',',',']];
 const EK=[['x','x'],['y','y'],['=','='],['x²','^2','square'],['x³','^3','cube'],['(','('],[')',')'],['÷','/'],['√','√(']];
 const opt=(list,sel)=>list.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
-const PANELS={
+function buildPanels(){return {
 calc:`<div class="card">${head('±','Calculator','Fractions, brackets, powers, √, sin/cos/tan, log, factorial, nCr — with every step.')}
 <div class="field">${lab(1,'calc-in','Type your question here')}${tin('calc-in','3/4 + 5/6 × 2 − (1 + 1/2)^2','e.g. 3/4 + 5/6')}<p class="help">Fraction: <b>3/4</b> &nbsp;·&nbsp; Power: <b>2^3</b> &nbsp;·&nbsp; sin: <b>sin(30)</b></p></div>
 <div class="field">${lab(2,'','Buttons (if you need them)',1)}${kbd('calc-in',CK)}<div style="height:7px"></div>${kbd('calc-in',FK)}</div>
@@ -2640,7 +3125,7 @@ ${go('stat',2)}</div><div class="out" id="stat-out" aria-live="polite"></div>`,
 graph:`<div class="card">${head('⌒','Graph','Plot y = f(x) — roots, intercepts, min/max and a table of values.')}
 <div class="field">${lab(1,'gr-f','Function y = f(x)')}${tin('gr-f','x^2 - 4','e.g. x^2 - 4')}<p class="help">e.g. <b>x^2 - 4</b> · <b>sin(x)</b> · <b>1/x</b> · <b>e^x</b></p></div>
 ${kbd('gr-f',[['x','x'],['x²','^2'],['^','^'],['(','('],[') ',')'],['/','/'],['sin','sin('],['cos','cos('],['e','e'],['√','√('],['π','π']])}
-<div class="field">${lab(2,'gr-g','Second function (optional, lilac)',1)}${tin('gr-g','','e.g. 2x + 1 — leave empty for one graph')}</div>
+<div class="field">${lab(2,'gr-g','Second function (optional, orange)',1)}${tin('gr-g','','e.g. 2x + 1 — leave empty for one graph')}</div>
 <div class="field">${lab(3,'','x range and angle unit',1)}<div class="grid2">
 <div class="field">${sl('gr-a','x from')}${tin('gr-a','-10','','tin','decimal')}</div>
 <div class="field">${sl('gr-b','x to')}${tin('gr-b','10','','tin','decimal')}</div>
@@ -2734,7 +3219,8 @@ ${kbd('lm-f',[['x','x'],['x²','^2'],['^','^'],['(','('],[') ',')'],['/','/'],['
 <button type="button" data-fillmany='{"lm-f":"sin(x)/x","lm-a":"0"}'>sin x / x, x→0</button>
 <button type="button" data-fillmany='{"lm-f":"(sqrt(x + 3) - 2)/(x - 1)","lm-a":"1"}'>(√(x+3)−2)/(x−1), x→1</button>
 <button type="button" data-fillmany='{"lm-f":"(3x^2 + 1)/(x^2 - 5)","lm-a":"inf"}'>(3x²+1)/(x²−5), x→∞</button></div>
-${go('limit',3)}</div><div class="out" id="limit-out" aria-live="polite"></div>`};
+${go('limit',3)}</div><div class="out" id="limit-out" aria-live="polite"></div>`}}
+let PANELS=buildPanels();
 const RUN={
   calc:()=>{ANG=$('#calc-ang').value;return solveCalc($('#calc-in').value)},
   eq:()=>solveEq($('#eq-in').value),
@@ -2908,9 +3394,12 @@ const WAZ=[
 [/compare degrees/i,'Degrees ka muqabla is liye kiya gaya hai taake pata chale pehle divide karna parega ya seedha partial fractions banenge.'],
 ];
 function wazFor(title){
-  const t=String(title||'').replace(/<[^>]+>/g,' ');
-  for(const[re,txt]of WAZ)if(re.test(t))return txt;
-  return 'Is step mein pichle step ke jawab ko aage barhaya gaya hai. Upar wali line ko ghaur se parho: jo cheez badli hai, wohi is step ka kaam hai — aur ye tabdeeli sawal ko jawab ke qareeb le jati hai.'}
+  const tt=String(title||'').replace(/<[^>]+>/g,' ');
+  for(let i=0;i<WAZ.length;i++)if(WAZ[i][0].test(tt))
+    return LANG==='ur'?WAZ[i][1]:(WAZ_EN[i]||WAZ[i][1]);
+  return LANG==='ur'
+    ?'Is step mein pichle step ke jawab ko aage barhaya gaya hai. Upar wali line ko ghaur se parho: jo cheez badli hai, wohi is step ka kaam hai — aur ye tabdeeli sawal ko jawab ke qareeb le jati hai.'
+    :'This step takes the previous step forward. Read the line above carefully: what changed is exactly the work of this step, and it brings the question closer to the answer.'}
 /* Har tool ka Plan (sawal ki qisam + tareeqa) aur jawab ka matlab */
 const PLANS={
 calc:['Ye hisab (arithmetic) ka sawal hai.','BODMAS ke order se hal hoga: pehle brackets aur functions, phir powers, phir ÷ ×, aakhir mein + −. Fractions exact rakhe jayenge, decimal sirf aakhir mein dikhega.','Jawab wohi number hai jo poori expression ki value hai.'],
@@ -2943,36 +3432,42 @@ conic:['Ye conic sections ka sawal hai — circle, parabola, ellipse ya hyperbol
 complex:['Ye complex numbers ka sawal hai — a + bi wali shakal.','Real aur imaginary hisse alag alag sambhale jayenge; i² = −1 har jagah yaad rakha jayega. Divide mein conjugate lagega.','Jawab a + bi ki shakal mein hai: a real hissa, b imaginary hissa.'],
 limit:['Ye limits ka sawal hai — x kisi value ke qareeb jaye to function kahan jata hai.','Pehle seedha value rakh kar dekha jayega. 0/0 aye to factorize/cancel ya rationalize kar ke phir value rakhi jayegi. Dono taraf se numeric check bhi hoga.','Limit woh value hai jis ke function qareeb jata hai, chahe wahan pohanchay ya na pohanchay.']};
 function planFor(id,inputs){
-  const p=PLANS[id];if(!p)return '';
+  const p=LANG==='ur'?PLANS[id]:(PLANS_EN[id]||PLANS[id]);if(!p)return '';
   const vals=Object.values(inputs||{}).map(v=>String(v).trim()).filter(Boolean).slice(0,3);
-  const q=vals.length?`<div class="plan-q">Sawal: <b>${escH(vals.join('  ·  '))}</b></div>`:'';
-  return `<div class="plan"><div class="plan-h">📋 Plan — sawal kesy solve hoga</div>${q}<p>${escH(p[0])} ${escH(p[1])}</p></div>`}
+  const q=vals.length?`<div class="plan-q">${t('question')}: <b>${escH(vals.join('  ·  '))}</b></div>`:'';
+  return `<div class="plan"><div class="plan-h">📋 ${t('plan')}</div>${q}<p>${escH(p[0])} ${escH(p[1])}</p></div>`}
 function checkWaz(id,res){
-  const p=PLANS[id],matlab=p?p[2]:'';
+  const p=LANG==='ur'?PLANS[id]:(PLANS_EN[id]||PLANS[id]),matlab=p?p[2]:'';
   const hasCheck=res.check&&res.check.length;
-  const tasdeeq=hasCheck
-    ?'Oopar wali tasdeeq mein jawab ko wapas asal sawal mein rakh kar dekha gaya hai — dono taraf barabar aya, is liye jawab pakka hai. Exam mein bhi aakhir mein ye check kar lene se ghalti pakri jati hai.'
-    :'Aakhir mein jawab ko asal sawal se mila kar parho: kya ye wohi cheez hai jo poochi gayi thi, aur unit/sign theek hai? Ye aadat exam mein number bachati hai.';
-  return `<div class="ck-waz"><b>Jawab ka matlab:</b> ${escH(matlab)} ${escH(tasdeeq)}</div>`}
+  const tasdeeq=LANG==='ur'
+    ?(hasCheck
+      ?'Oopar wali tasdeeq mein jawab ko wapas asal sawal mein rakh kar dekha gaya hai — dono taraf barabar aya, is liye jawab pakka hai. Exam mein bhi aakhir mein ye check kar lene se ghalti pakri jati hai.'
+      :'Aakhir mein jawab ko asal sawal se mila kar parho: kya ye wohi cheez hai jo poochi gayi thi, aur unit/sign theek hai? Ye aadat exam mein number bachati hai.')
+    :(hasCheck
+      ?'In the check above, the answer was put back into the original question and both sides came out equal, so the answer is certain. Doing this check at the end of an exam question catches mistakes.'
+      :'At the end, compare the answer with the original question: is this what was asked, and are the unit and sign right? This habit saves marks in exams.');
+  return `<div class="ck-waz"><b>${t('meaning')}</b> ${escH(matlab)} ${escH(tasdeeq)}</div>`}
 const WZ_KEY='multiple-calculator-wazahat-v1';
 let wzOn=true;try{wzOn=localStorage.getItem(WZ_KEY)!=='off'}catch(e){}
 function wzSave(){try{localStorage.setItem(WZ_KEY,wzOn?'on':'off')}catch(e){}}
 function renderRes(out,res,id){
-  const st=res.steps.map((s,i)=>`<li><span class="no">${i+1}</span><div class="sb"><div class="st">${s.t}</div>${s.m?`<div class="sm">${s.m}</div>`:''}${(s.lines||[]).map(l=>`<div class="sl">${l}</div>`).join('')}${s.n?`<div class="sn">${s.n}</div>`:''}${s.after?`<div class="sa">Now: <span class="math">${s.after}</span></div>`:''}<div class="waz"><b>Wazahat:</b> ${escH(wazFor(s.t))}</div></div></li>`).join('');
-  out.innerHTML=`<section class="answer"><div class="lbl"><span class="dot">✓</span>Your answer</div><div class="ans">${res.answer}</div>${res.sub?`<div class="ans-sub">${res.sub}</div>`:''}</section>
-<section class="sheet${wzOn?'':' no-waz'}"><div class="sheet-h"><h3>Full solution · step by step</h3><span class="sheet-actions"><button type="button" class="copy wz-btn" aria-pressed="${wzOn}" title="Har step ki Roman Urdu wazahat on/off karo">Wazahat ${wzOn?'ON':'OFF'}</button><button type="button" class="copy">Copy solution</button><button type="button" class="copy print-btn">Print</button></span></div>${planFor(id,snapshotInputs(id))}<ol class="steps">${st}</ol><div class="check"><div class="ck-h">✓ Check — tasdeeq</div>${(res.check||[]).map(c=>`<div class="ck">${c}</div>`).join('')}${checkWaz(id,res)}</div></section>`;
-  out.querySelector('.copy').addEventListener('click',e=>copyHal(out,e.currentTarget));
+  const st=res.steps.map((s,i)=>`<li><span class="no">${i+1}</span><div class="sb"><div class="st">${s.t}</div>${s.m?`<div class="sm">${s.m}</div>`:''}${(s.lines||[]).map(l=>`<div class="sl">${l}</div>`).join('')}${s.n?`<div class="sn">${s.n}</div>`:''}${s.after?`<div class="sa">${t('now')} <span class="math">${s.after}</span></div>`:''}<div class="waz"><b>${t('why')}</b> ${escH(wazFor(s.t))}</div></div></li>`).join('');
+  out.innerHTML=`<section class="answer"><div class="lbl">✓ ${t('answer')}</div><div class="ans">${res.answer}</div>${res.sub?`<div class="ans-sub">${res.sub}</div>`:''}</section>
+<section class="sheet${wzOn?'':' no-waz'}"><div class="sheet-h"><h3>${t('solution')}</h3><span class="sheet-actions"><button type="button" class="copy voice-btn">${t('listen')}</button><button type="button" class="copy wz-btn" aria-pressed="${wzOn}">${t('explain')} ${wzOn?'ON':'OFF'}</button><button type="button" class="copy copy-btn">${t('copy')}</button><button type="button" class="copy print-btn">${t('print')}</button></span></div>${planFor(id,snapshotInputs(id))}<ol class="steps">${st}</ol><div class="check"><div class="ck-h">✓ ${t('check')}</div>${(res.check||[]).map(c=>`<div class="ck">${c}</div>`).join('')}${checkWaz(id,res)}</div></section>`;
+  out.querySelector('.copy-btn').addEventListener('click',e=>copyHal(out,e.currentTarget));
+  const vb=out.querySelector('.voice-btn');
+  if(vb)vb.addEventListener('click',()=>toggleSpeak(out,vb));
   const pb=out.querySelector('.print-btn');
   if(pb)pb.addEventListener('click',()=>window.print());
   const wb=out.querySelector('.wz-btn');
   if(wb)wb.addEventListener('click',()=>{wzOn=!wzOn;wzSave();
     document.querySelectorAll('.sheet').forEach(sh=>sh.classList.toggle('no-waz',!wzOn));
     document.querySelectorAll('.wz-btn').forEach(b=>{b.setAttribute('aria-pressed',wzOn);
-      b.textContent='Wazahat '+(wzOn?'ON':'OFF')})});
+      b.textContent=t('explain')+' '+(wzOn?'ON':'OFF')})});
   if(res.afterRender)try{res.afterRender()}catch(e){console.error(e)}}
 function renderErr(out,e){
-  const msg=e instanceof MErr?e.message:'This question could not be solved with this tool. Check it or write it another way.';
-  out.innerHTML=`<div class="err" role="alert"><b>No answer given — please check the question</b><p>${escH(msg)}</p></div>`}
+  const msg=e instanceof MErr?e.message:t('errGeneric');
+  out.innerHTML=`<div class="err" role="alert"><b>${t('errHead')}</b><p>${escH(msg)}</p></div>`}
 function toText(el){let out='';for(const ch of el.childNodes){if(ch.nodeType===3){out+=ch.nodeValue;continue}if(ch.nodeType!==1)continue;const c=ch.classList;if(c.contains('copy'))continue;
   if((c.contains('waz')||c.contains('plan')||c.contains('ck-waz'))&&ch.closest('.no-waz'))continue;
   if(c.contains('frac')){const n=toText(ch.querySelector('.n')).trim(),d=toText(ch.querySelector('.d')).trim();const w=s=>/^[\w.√]+$/.test(s)?s:`(${s})`;out+=`${w(n)}/${w(d)}`;continue}
@@ -2984,10 +3479,10 @@ function toText(el){let out='';for(const ch of el.childNodes){if(ch.nodeType===3
   if(c.contains('no')){out+='\n'+toText(ch)+'. ';continue}
   const blk=/^(DIV|LI|P|H3|TR|SECTION|OL|TABLE)$/.test(ch.tagName)&&!c.contains('sb');if(blk)out+='\n';out+=toText(ch);if(blk)out+='\n'}return out}
 async function copyHal(out,btn){
-  const txt=('Multiple Calculator\n'+toText(out)).replace(/ /g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();
-  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓'}
-  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied ✓':'Copy failed'}
-  setTimeout(()=>btn.textContent='Copy solution',1800)}
+  const txt=('Asaan Calculator\n'+toText(out)).replace(/ /g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();
+  try{await navigator.clipboard.writeText(txt);btn.textContent=t('copied')}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?t('copied'):t('copyFail')}
+  setTimeout(()=>btn.textContent=t('copy'),1800)}
 const done={};
 let lastAns='';
 const liveTimers={},histTimers={};
@@ -3027,14 +3522,14 @@ function renderHistory(){
   const list=histLoad();
   if(!list.length){box.innerHTML='';box.hidden=true;return}
   box.hidden=false;
-  box.innerHTML=`<div class="recent-h"><h3>Recent — pichle sawal</h3>
-    <button type="button" class="clear-hist" id="clearHist">Clear history</button></div>
+  box.innerHTML=`<div class="recent-h"><h3>${t('recent')}</h3>
+    <button type="button" class="clear-hist" id="clearHist">${t('clearHist')}</button></div>
     <div class="hist-list">${list.slice(0,8).map((e,i)=>{
       const t=TOOLS.find(x=>x.id===e.tool);
       const when=new Date(e.time).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
       const first=Object.values(e.inputs).find(v=>String(v).trim())||'';
       return `<button type="button" class="hist-item" data-hist="${i}">
-        <b>${escH(t?t.name:e.tool)}</b><span>${escH(first)} → ${escH(e.answer)}</span>
+        <b>${escH(t?toolName(t):e.tool)}</b><span>${escH(first)} → ${escH(e.answer)}</span>
         <time>${escH(when)}</time></button>`}).join('')}</div>`}
 function run(id,opts={}){
   const out=$('#'+id+'-out');if(!out)return false;
@@ -3056,7 +3551,7 @@ function run(id,opts={}){
       out.classList.add('stale');
       if(!out.querySelector('.live-hint')){
         const hint=document.createElement('div');hint.className='live-hint';
-        hint.innerHTML='<span class="live-dot"></span>… Type karte raho — jawab khud update hoga (live)';
+        hint.innerHTML='<span class="live-dot"></span>… '+escH(t('liveHint'));
         if(hasOld)out.prepend(hint);else out.innerHTML='';if(!hasOld)out.appendChild(hint)}
     }else{
       out.classList.remove('stale');renderErr(out,e);
@@ -3071,13 +3566,13 @@ let current=null,activeClass=0,searchText='';
 function openTool(id,push){
   current=id;
   TOOLS.forEach(t=>{$('#panel-'+t.id).hidden=t.id!==id});
-  $('#home').hidden=true;$('#toolbar').hidden=false;$('#guide').hidden=true;
-  const t=TOOLS.find(t=>t.id===id);$('#cur').innerHTML=`<span class="ti">${t.ic}</span>${escH(t.name)}`;
+  $('#home').hidden=true;$('#toolbar').hidden=false;
+  const tool=TOOLS.find(x=>x.id===id);$('#cur').innerHTML=`<span class="ti">${tool.ic}</span>${escH(toolName(tool))}`;
   if(push){try{history.pushState({tool:id},'')}catch(_){}}
   window.scrollTo(0,0);
   if(!done[id])run(id,{record:false})}
 function goHome(){current=null;TOOLS.forEach(t=>{$('#panel-'+t.id).hidden=true});
-  $('#home').hidden=false;$('#toolbar').hidden=true;$('#guide').hidden=false;
+  $('#home').hidden=false;$('#toolbar').hidden=true;
   renderHistory();window.scrollTo(0,0)}
 function applyFilter(){
   const q=searchText.trim().toLowerCase();let anyVisible=false;
@@ -3086,18 +3581,18 @@ function applyFilter(){
     grp.querySelectorAll('.tcard').forEach(card=>{
       const t=TOOLS.find(x=>x.id===card.dataset.open);
       const classOk=!activeClass||(t.cls||[]).includes(activeClass);
-      const textOk=!q||(t.name+' '+t.ur+' '+(t.kw||'')).toLowerCase().includes(q);
+      const textOk=!q||(t.name+' '+toolName(t)+' '+t.ur+' '+(t.kw||'')).toLowerCase().includes(q);
       const show=classOk&&textOk;card.hidden=!show;
       if(show){grpVisible=true;anyVisible=true}});
     grp.hidden=!grpVisible});
   const nm=$('#noMatch');if(nm)nm.hidden=anyVisible}
-function pctLabels(fill){const m=PCT_MODES[$('#pct-mode').value];$('#pct-al').textContent=m.a;$('#pct-bl').textContent=m.b;if(fill){$('#pct-a').value=m.ex[0];$('#pct-b').value=m.ex[1]}}
-function geoInputs(){const S=SHAPES[$('#geo-shape').value];$('#geo-inputs').innerHTML=S.inputs.map(([k,lb,def])=>`<div class="field"><label class="sublab" for="geo-${k}">${lb}</label><input id="geo-${k}" data-k="${k}" class="tin" inputmode="decimal" autocomplete="off" value="${def}"></div>`).join('');const nt=$('#geo-note');nt.hidden=!S.note;nt.textContent=S.note||''}
-function cuFields(){const op=$('#cu-op').value;$('#cu-ab').hidden=!['d1','d2','def','tan','val'].includes(op);$('#cu-bf').hidden=op!=='def';document.querySelector('label[for="cu-a"]').textContent=op==='def'?'Lower limit a':op==='tan'||op==='val'?'Point a':'Point a (optional — to also get a value)'}
+function pctLabels(fill){const m=PCT_MODES[$('#pct-mode').value];$('#pct-al').textContent=trText(m.a);$('#pct-bl').textContent=trText(m.b);if(fill){$('#pct-a').value=m.ex[0];$('#pct-b').value=m.ex[1]}}
+function geoInputs(){const S=SHAPES[$('#geo-shape').value];$('#geo-inputs').innerHTML=S.inputs.map(([k,lb,def])=>`<div class="field"><label class="sublab" for="geo-${k}">${escH(trText(lb))}</label><input id="geo-${k}" data-k="${k}" class="tin" inputmode="decimal" autocomplete="off" value="${def}"></div>`).join('');const nt=$('#geo-note');nt.hidden=!S.note;nt.textContent=S.note?trText(S.note):''}
+function cuFields(){const op=$('#cu-op').value;$('#cu-ab').hidden=!['d1','d2','def','tan','val'].includes(op);$('#cu-bf').hidden=op!=='def';document.querySelector('label[for="cu-a"]').textContent=trText(op==='def'?'Lower limit a':op==='tan'||op==='val'?'Point a':'Point a (optional — to also get a value)')}
 function matFields(){$('#mat-bf').hidden=!['mul','add','sub'].includes($('#mat-op').value)}
-function raFields(fill){const m=$('#ra-mode').value;const L={simp:null,prop:'c (first part of the second ratio)',div:'Total amount (to be shared)'}[m];$('#ra-2f').hidden=!L;if(L)document.querySelector('label[for="ra-2"]').innerHTML=`<span class="dot l">3</span>${L}`;if(fill){const ex={simp:['12 : 18 : 24',''],prop:['3 : 5','12'],div:['2 : 3 : 5','5000']}[m];$('#ra-1').value=ex[0];$('#ra-2').value=ex[1]}}
-function seqFields(fill){const gp=$('#seq-type').value==='gp';document.querySelector('label[for="seq-d"]').textContent=gp?'Common ratio (r)':'Common difference (d)';if(fill){$('#seq-a').value=gp?'2':'3';$('#seq-d').value=gp?'3':'4';$('#seq-n').value=gp?'8':'20'}}
-function cvUnits(){const C=UNITS[$('#cv-cat').value];const o=C.u.map(u=>`<option value="${u[0]}">${u[1]}</option>`).join('');$('#cv-from').innerHTML=o;$('#cv-to').innerHTML=o;const pick={length:['km','mi'],mass:['kg','lb'],area:['kanal','ft2'],volume:['gal','l'],time:['d','min'],speed:['kmh','ms'],temp:['c','f']}[$('#cv-cat').value];$('#cv-from').value=pick[0];$('#cv-to').value=pick[1]}
+function raFields(fill){const m=$('#ra-mode').value;const L={simp:null,prop:'c (first part of the second ratio)',div:'Total amount (to be shared)'}[m];$('#ra-2f').hidden=!L;if(L)document.querySelector('label[for="ra-2"]').textContent=trText(L);if(fill){const ex={simp:['12 : 18 : 24',''],prop:['3 : 5','12'],div:['2 : 3 : 5','5000']}[m];$('#ra-1').value=ex[0];$('#ra-2').value=ex[1]}}
+function seqFields(fill){const gp=$('#seq-type').value==='gp';document.querySelector('label[for="seq-d"]').textContent=trText(gp?'Common ratio (r)':'Common difference (d)');if(fill){$('#seq-a').value=gp?'2':'3';$('#seq-d').value=gp?'3':'4';$('#seq-n').value=gp?'8':'20'}}
+function cvUnits(){const C=UNITS[$('#cv-cat').value];const o=C.u.map(u=>`<option value="${u[0]}">${escH(trText(u[1]))}</option>`).join('');$('#cv-from').innerHTML=o;$('#cv-to').innerHTML=o;const pick={length:['km','mi'],mass:['kg','lb'],area:['kanal','ft2'],volume:['gal','l'],time:['d','min'],speed:['kmh','ms'],temp:['c','f']}[$('#cv-cat').value];$('#cv-from').value=pick[0];$('#cv-to').value=pick[1]}
 function probFields(){
   const m=$('#pb-mode').value;
   const cfg={
@@ -3110,41 +3605,389 @@ function probFields(){
     atleastOne:['Trials','P(success) each time',null,'e.g. rolling a six at least once: p = 1/6.','3','1/6',''],
     bag:['Red balls','Other balls','Balls drawn','Drawn without replacement — probability all are red.','5','3','2']}[m];
   if(!cfg)return;
-  $('#pb-al').textContent=cfg[0];
-  $('#pb-bf').hidden=!cfg[1];if(cfg[1])$('#pb-bl').textContent=cfg[1];
-  $('#pb-cf').hidden=!cfg[2];if(cfg[2])$('#pb-cl').textContent=cfg[2];
-  $('#pb-help').textContent=cfg[3];
+  $('#pb-al').textContent=trText(cfg[0]);
+  $('#pb-bf').hidden=!cfg[1];if(cfg[1])$('#pb-bl').textContent=trText(cfg[1]);
+  $('#pb-cf').hidden=!cfg[2];if(cfg[2])$('#pb-cl').textContent=trText(cfg[2]);
+  $('#pb-help').textContent=trText(cfg[3]);
   return cfg}
 function cxFields(){const op=$('#cx-op').value;
   $('#cx-2f').hidden=['conj','mod','arg','polar'].includes(op);
   const lab=document.querySelector('label[for="cx-2"]');
-  if(lab)lab.innerHTML=`<span class="dot l">3</span>${op==='pow'?'Power n (whole number)':'z₂'}`}
+  if(lab)lab.textContent=op==='pow'?trText('Power n (whole number)'):'z₂'}
 function bnFields(){$('#bn-xf').hidden=!['term','power'].includes($('#bn-mode').value);
   const lab=document.querySelector('label[for="bn-x"]');
-  if(lab)lab.textContent=$('#bn-mode').value==='power'?'Power of x wanted':'Term number'}
+  if(lab)lab.textContent=trText($('#bn-mode').value==='power'?'Power of x wanted':'Term number')}
 function vrFields(){const joint=['joint','jointInv'].includes($('#vr-mode').value);
   $('#vr-z1f').hidden=!joint;$('#vr-z2f').hidden=!joint}
 function insertAtCursor(inp,text){
   const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s;
   inp.setRangeText(text,s,en,'end');inp.focus()}
-function mount(){
-  $('#home').innerHTML=`<h2 class="home-h">What would you like to solve?</h2>
-  <div class="finder">
-    <div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="toolSearch" type="search" placeholder="Search a tool — e.g. probability, graph, limit…" aria-label="Search tools" autocomplete="off"></div>
-    <div class="chips" role="group" aria-label="Filter by class">
-      ${[[0,'All classes'],[9,'9th'],[10,'10th'],[11,'11th'],[12,'12th']].map(([v,t])=>
-        `<button type="button" class="chip" data-class="${v}" aria-pressed="${v===0}">${t}</button>`).join('')}
-    </div>
+
+/* ===== Voice: Sunao (parh kar sunaye) + Bol kar likho ===== */
+function speechClean(txt){
+  const ur=LANG==='ur';
+  let x=' '+String(txt)+' ';
+  x=x.replace(/[📋✓🔊🎤⏹]/g,' ');
+  x=x.replace(/(\d)\s*\/\s*(\d)/g,ur?'$1 bata $2':'$1 over $2');
+  x=x.replace(/\^\s*2\b/g,ur?' square':' squared').replace(/²/g,ur?' square':' squared');
+  x=x.replace(/\^\s*3\b/g,ur?' cube':' cubed').replace(/³/g,ur?' cube':' cubed');
+  x=x.replace(/\^\s*\(?(-?\d+)\)?/g,ur?' ki power $1':' to the power $1');
+  x=x.replace(/⁻¹/g,ur?' inverse':' inverse');
+  x=x.replace(/√/g,ur?' square root of ':' square root of ');
+  x=x.replace(/∛/g,' cube root of ');
+  x=x.replace(/π/g,' pi ').replace(/θ/g,' theta ').replace(/∞/g,ur?' infinity':' infinity');
+  x=x.replace(/∫/g,' integral ').replace(/∪/g,' union ').replace(/∩/g,' intersection ');
+  x=x.replace(/∅/g,ur?' empty set':' empty set').replace(/∝/g,ur?' proportional hai':' is proportional to ');
+  x=x.replace(/→/g,ur?' ki taraf':' approaches ');
+  x=x.replace(/±/g,' plus minus ').replace(/\+/g,ur?' jama ':' plus ').replace(/÷/g,ur?' taqseem ':' divided by ');
+  x=x.replace(/×/g,ur?' zarb ':' times ').replace(/−/g,ur?' minus ':' minus ');
+  x=x.replace(/≤/g,ur?' chhota ya barabar':' less than or equal to');
+  x=x.replace(/≥/g,ur?' bara ya barabar':' greater than or equal to');
+  x=x.replace(/</g,ur?' chhota hai ':' less than ').replace(/>/g,ur?' bara hai ':' greater than ');
+  x=x.replace(/=/g,ur?' barabar ':' equals ');
+  x=x.replace(/′/g,' dash ').replace(/″/g,' double dash ');
+  x=x.replace(/≈/g,ur?' taqreeban ':' approximately ');
+  x=x.replace(/≠/g,ur?' barabar nahi':' not equal to');
+  x=x.replace(/%/g,' percent ');
+  x=x.replace(/[()[\]{}|]/g,' ');
+  x=x.replace(/\s+/g,' ').trim();
+  return x}
+let speakingBtn=null;
+function stopSpeak(){
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  if(speakingBtn){speakingBtn.textContent=t('listen');speakingBtn.classList.remove('speaking');speakingBtn=null}}
+function toggleSpeak(out,btn){
+  if(speakingBtn===btn){stopSpeak();return}
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){
+    let m=out.querySelector('.voice-msg');
+    if(!m){m=document.createElement('div');m.className='voice-msg';out.prepend(m)}
+    m.textContent=t('voiceNo');return}
+  stopSpeak();
+  const text=speechClean(toText(out));
+  if(!text)return;
+  const chunks=text.match(/[^.!?\n]+[.!?]?/g)||[text];
+  const langCode=LANG==='ur'?'ur-PK':'en-US';
+  let voice=null;
+  try{const vs=speechSynthesis.getVoices();
+    voice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG==='ur'?'ur':'en'))||null}catch(e){}
+  speakingBtn=btn;btn.textContent=t('stop');btn.classList.add('speaking');
+  chunks.forEach((c,i)=>{
+    const u=new SpeechSynthesisUtterance(c.trim());
+    u.lang=langCode;if(voice)u.voice=voice;u.rate=0.95;
+    if(i===chunks.length-1){u.onend=()=>{if(speakingBtn===btn)stopSpeak()};
+      u.onerror=()=>{if(speakingBtn===btn)stopSpeak()}}
+    speechSynthesis.speak(u)})}
+const NUM_WORDS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+  eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,
+  nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,sifar:0,aik:1,ek:1,do:2,teen:3,char:4,paanch:5,panch:5,chhe:6,chhay:6,
+  saat:7,aath:8,nau:9,das:10,gyarah:11,barah:12,terah:13,chaudah:14,pandrah:15,solah:16,satrah:17,atharah:18,unnees:19,bees:20,tees:30,chalees:40,pachaas:50,saath:60,sattar:70,assi:80,navve:90,chaar:4,cheh:6};
+function spokenToMath(txt){
+  let x=' '+String(txt||'').toLowerCase().trim()+' ';
+  x=x.replace(/[.,!?;:]/g,' ');
+  x=x.replace(/\b(square root of|jazar|root of)\b/g,' sqrt( ');
+  x=x.replace(/\b(x|y|z|a|b)\s+(square|squared)\b/g,'$1^2');
+  x=x.replace(/\b(x|y|z|a|b)\s+(cube|cubed)\b/g,'$1^3');
+  x=x.replace(/\b(square|squared)\b/g,'^2').replace(/\b(cube|cubed)\b/g,'^3');
+  x=x.replace(/\b(multiplied by|times|zarb)\b/g,' × ');
+  x=x.replace(/\b(divided by|taqseem|divide)\b/g,' ÷ ');
+  x=x.replace(/\b(plus|jama)\b/g,' + ');
+  x=x.replace(/\b(minus|ghatta|ghata)\b/g,' − ');
+  x=x.replace(/\b(equals?|is equal to|barabar)\b/g,' = ');
+  x=x.replace(/\bpi\b/g,'π');
+  x=x.replace(/\b(sin|cos|tan|log|ln)\s+(of\s+)?/g,'$1(');
+  x=x.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\s+(one|two|three|four|five|six|seven|eight|nine)\b/g,
+    (m,a,b)=>String(NUM_WORDS[a]+NUM_WORDS[b]));
+  Object.keys(NUM_WORDS).sort((a,b)=>b.length-a.length).forEach(w=>{
+    x=x.replace(new RegExp('\\b'+w+'\\b','g'),String(NUM_WORDS[w]))});
+  x=x.replace(/\b(\d+)\s+so\s+(\d+)\b/g,(m,a,b)=>String(+a*100+ +b));
+  x=x.replace(/\b(\d+)\s+so\b/g,(m,a)=>String(+a*100));
+  x=x.replace(/\b(\d+)\s+hazaar\s+(\d+)\b/g,(m,a,b)=>String(+a*1000+ +b));
+  x=x.replace(/\b(\d+)\s+hazaar\b/g,(m,a)=>String(+a*1000));
+  x=x.replace(/\s+/g,' ').trim();
+  x=x.replace(/(\d)\s+(x|y|z)\b/g,'$1$2');
+  return x}
+function addMicButtons(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return; /* support nahi to mic button hi nahi — app aaram se chale */
+  document.querySelectorAll('.panel').forEach(panel=>{
+    const inp=panel.querySelector('input.math-in,textarea.math-in,input.tin,textarea.tin');
+    if(!inp||inp.dataset.mic)return;
+    inp.dataset.mic='1';
+    const row=document.createElement('div');row.className='mic-row';
+    inp.parentNode.insertBefore(row,inp);row.appendChild(inp);
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='mic-btn';btn.textContent=t('speak');
+    btn.setAttribute('aria-label',t('speak'));
+    row.appendChild(btn);
+    btn.addEventListener('click',()=>{
+      let rec;try{rec=new SR()}catch(e){return}
+      rec.lang=LANG==='ur'?'ur-PK':'en-US';
+      rec.interimResults=false;rec.maxAlternatives=1;
+      btn.classList.add('listening');btn.textContent=t('listening');
+      const done=()=>{btn.classList.remove('listening');btn.textContent=t('speak')};
+      rec.onresult=e=>{
+        const said=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
+        const math=spokenToMath(said);
+        if(math){inp.value=math;inp.focus();run(panel.id.slice(6))}};
+      rec.onerror=done;rec.onend=done;
+      try{rec.start()}catch(e){done()}})})}
+
+
+/* ===== Math Voice Tutor: bol kar sawal, step by step jawab ===== */
+const VT={open:false,state:'idle',steps:[],idx:0,answer:'',toolId:null,rate:0.95,lastSay:'',rec:null,listening:false};
+function vtStrip(html){
+  return String(html||'').replace(/<sup>([^<]*)<\/sup>/g,'^$1')
+    .replace(/<sub>([^<]*)<\/sub>/g,'_$1').replace(/<[^>]+>/g,' ')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ')
+    .replace(/\s+/g,' ').trim()}
+function vtBubble(who,text){
+  try{const log=$('#vtLog');if(!log||!log.appendChild)return;
+    const d=document.createElement('div');
+    d.className='vt-bubble '+(who==='me'?'vt-me':'vt-sys');
+    d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
+function vtStatus(txt){try{const el=$('#vtStatus');if(el)el.textContent=txt}catch(e){}}
+function vtSay(text,thenListen){
+  VT.lastSay=text;vtBubble('sys',text);vtStatus('');
+  const done=()=>{if(thenListen&&VT.open)vtListen()};
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){done();return}
+  try{speechSynthesis.cancel()}catch(e){}
+  const chunks=String(text).match(/[^.!?]+[.!?]?/g)||[text];
+  let voice=null;
+  try{voice=speechSynthesis.getVoices().find(v=>v.lang&&
+    v.lang.toLowerCase().startsWith(LANG==='ur'?'ur':'en'))||null}catch(e){}
+  chunks.forEach((c,i)=>{
+    const u=new SpeechSynthesisUtterance(c.trim());
+    u.lang=LANG==='ur'?'ur-PK':'en-US';if(voice)u.voice=voice;u.rate=VT.rate;
+    if(i===chunks.length-1){u.onend=done;u.onerror=done}
+    speechSynthesis.speak(u)})}
+function vtIntent(raw){
+  const x=' '+String(raw||'').toLowerCase().trim()+' ';
+  const has=(...ws)=>ws.some(w=>x.includes(w));
+  if(has('band karo','band kar','ruko','stop','close','khatam'))return 'stop';
+  if(has('naya sawal','new question','doosra sawal','another question'))return 'new';
+  if(has('misal','example'))return 'example';
+  if(has('sirf jawab','only answer','just the answer','jawab sirf'))return 'onlyAnswer';
+  if(has('dobara','repeat','phir se','again'))return 'repeat';
+  if(has('samjhao','samajh nahi','ye kesy','ye kaise','explain','why','kyun','wazahat'))return 'explain';
+  if(has('ahista','slow','dhire','dheere'))return 'slow';
+  if(has('tez','fast','jaldi'))return 'fast';
+  if(has('haan','han','agla','next','yes','ok','theek hai','aage','continue'))return 'next';
+  return null}
+function vtNumbers(raw){
+  const m=spokenToMath(raw).match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g);
+  return m||[]}
+function vtDetectTool(raw){
+  const x=' '+String(raw||'').toLowerCase()+' ';
+  const math=spokenToMath(raw);
+  const nums=vtNumbers(raw);
+  const has=(...ws)=>ws.some(w=>x.includes(w));
+  if(has('hcf','lcm')&&nums.length>=2)return{tool:'hcf',inputs:{'hcf-in':nums.join(', ')}};
+  if(has('probability','imkaan','dice','pasa','paasa'))
+    return{tool:'prob',inputs:{'pb-mode':'dice','pb-a':nums[0]||'7'}};
+  if(has('graph','plot'))return{tool:'graph',inputs:{'gr-f':math.replace(/^y\s*=\s*/,'')}};
+  if(has('derivative','differentiate'))return{tool:'calcu',inputs:{'cu-op':'d1','cu-f':math}};
+  if(has('integral','integrate'))return{tool:'calcu',inputs:{'cu-op':'int','cu-f':math}};
+  if(has('limit'))return{tool:'limit',inputs:{'lm-f':math,'lm-a':nums[nums.length-1]||'0'}};
+  if(has('percent','feesad','profit','loss','munafa','nuqsan','discount')){
+    if(has('profit','loss','munafa','nuqsan')&&nums.length>=2)
+      return{tool:'pct',inputs:{'pct-mode':'pl','pct-a':nums[0],'pct-b':nums[1]}};
+    if(has('discount')&&nums.length>=2)
+      return{tool:'pct',inputs:{'pct-mode':'disc','pct-a':nums[0],'pct-b':nums[1]}};
+    if(nums.length>=2)return{tool:'pct',inputs:{'pct-mode':'of','pct-a':nums[0],'pct-b':nums[1]}};
+    return{tool:'pct',inputs:{}}}
+  if(has('interest','sood')&&nums.length>=3)
+    return{tool:'int',inputs:{'int-type':'si','int-p':nums[0],'int-r':nums[1],'int-t':nums[2]}};
+  if(has('ratio','nisbat')&&nums.length>=2)
+    return{tool:'ratio',inputs:{'ra-mode':'simp','ra-1':nums.join(' : ')}};
+  if(has('mean','median','average','mode','statistics','ausat')&&nums.length>=2)
+    return{tool:'stat',inputs:{'stat-in':nums.join(', ')}};
+  if(has('factorize','factorise','factors karo'))return{tool:'alg',inputs:{'al-op':'fac','al-in':math}};
+  if(has('expand'))return{tool:'alg',inputs:{'al-op':'exp','al-in':math}};
+  if(has('discriminant','nature of roots','roots ki qisam'))
+    return{tool:'quad',inputs:{'qd-in':math.includes('=')?math:math+' = 0'}};
+  if(has('matrix','matrices'))return{tool:'mat',inputs:{}};
+  if(has('complex'))return{tool:'complex',inputs:{'cx-1':math}};
+  if(has('triangle','maslas'))return{tool:'tri',inputs:{}};
+  if(has('vector'))return{tool:'vector',inputs:{}};
+  if(has('set ','sets','union','intersection'))return{tool:'sets',inputs:{}};
+  if(has('sequence','ap ','gp ','arithmetic progression','geometric'))
+    return{tool:'seq',inputs:{}};
+  if(/[<≤≥]/.test(math)||has('inequality'))return{tool:'ineq',inputs:{'iq-in':math}};
+  if(math.includes('='))return{tool:'eq',inputs:{'eq-in':math}};
+  if(/\d/.test(math))return{tool:'calc',inputs:{'calc-in':math}};
+  return null}
+const VT_EXAMPLES={
+  calc:{'calc-in':'3/4 + 5/6'},eq:{'eq-in':'x^2 - 5x + 6 = 0'},
+  ineq:{'iq-in':'2x + 3 > 7'},alg:{'al-op':'fac','al-in':'x^2 - 5x + 6'},
+  pct:{'pct-mode':'of','pct-a':'15','pct-b':'480'},prob:{'pb-mode':'dice','pb-a':'7'},
+  hcf:{'hcf-in':'12, 18'},stat:{'stat-in':'5, 8, 8, 10, 12'},
+  graph:{'gr-f':'x^2 - 4'},calcu:{'cu-op':'d1','cu-f':'3x^2 + 2x'},
+  quad:{'qd-in':'x^2 - 5x + 6 = 0'},ratio:{'ra-mode':'simp','ra-1':'12 : 18'}};
+function vtPresent(res,toolId){
+  VT.toolId=toolId;VT.state='steps';VT.idx=0;
+  VT.answer=speechClean(vtStrip(res.answer)+(res.sub?' '+vtStrip(res.sub):''));
+  VT.steps=(res.steps||[]).map(st=>({
+    title:vtStrip(st.t),
+    text:speechClean(vtStrip(st.t)+'. '+vtStrip(st.m||'')+' '+
+      (st.lines||[]).map(vtStrip).join('. ')),
+    waz:wazFor(st.t)}));
+  const ur=LANG==='ur';
+  const first=VT.steps.length
+    ?(ur?` Pehla step: ${VT.steps[0].text} Agla step sunaoon?`
+        :` First step: ${VT.steps[0].text} Shall I tell the next step?`)
+    :(ur?' Naya sawal boliye.':' Please ask a new question.');
+  vtSay((ur?'Jawab hai: ':'The answer is: ')+VT.answer+'.'+first,true)}
+function vtSolve(raw){
+  const det=vtDetectTool(raw);
+  const ur=LANG==='ur';
+  if(!det){VT.state='awaitQ';
+    vtSay(ur?'Samajh nahi aya. Dobara boliye, ya sawal neeche likh kar de dijiye.'
+            :'I did not understand. Please say it again, or type the question below.',true);
+    return false}
+  Object.entries(det.inputs).forEach(([id,v])=>{
+    const el=document.getElementById(id);if(el)el.value=v});
+  /* dynamic fields ki halat theek karo */
+  try{pctLabels(false);cuFields();matFields();probFields();cxFields();bnFields();vrFields()}catch(e){}
+  try{const res=RUN[det.tool]();vtPresent(res,det.tool);return true}
+  catch(e){VT.state='awaitQ';
+    vtSay((ur?'Ye sawal is tarah hal nahi hua. ':'This question could not be solved this way. ')+
+      (e instanceof MErr?e.message:'')+
+      (ur?' Dobara boliye ya likh kar de dijiye.':' Please say it again or type it below.'),true);
+    return false}}
+function vtStepSay(prefix){
+  const ur=LANG==='ur',st=VT.steps[VT.idx];
+  if(!st){VT.state='awaitQ';
+    vtSay(ur?'Solution mukammal ho gaya. Naya sawal boliye.'
+            :'The solution is complete. Please ask a new question.',true);return}
+  const last=VT.idx>=VT.steps.length-1;
+  vtSay(`${prefix||''}${ur?'Step':'Step'} ${VT.idx+1}: ${st.text} `+
+    (last?(ur?'Ye aakhri step tha. Naya sawal boliye ya dobara sunne ke liye dobara kahiye.'
+             :'That was the last step. Ask a new question, or say repeat to hear it again.')
+         :(ur?'Agla step sunaoon?':'Shall I tell the next step?')),true)}
+function vtHandle(raw){
+  const text=String(raw||'').trim();if(!text)return;
+  vtBubble('me',text);
+  const ur=LANG==='ur',intent=vtIntent(text);
+  if(intent==='stop'){vtClose();return}
+  if(intent==='slow'){VT.rate=0.75;
+    vtSay(ur?'Theek hai, ab ahista boloon ga.':'Okay, I will speak slowly now.',VT.state!=='idle');return}
+  if(intent==='fast'){VT.rate=1.1;
+    vtSay(ur?'Theek hai, ab tez boloon ga.':'Okay, I will speak faster now.',VT.state!=='idle');return}
+  if(intent==='new'||VT.state==='awaitQ'&&!intent){VT.state='awaitQ';
+    if(intent==='new'){vtSay(ur?'Apna math ka sawal boliye.':'Please say your math question.',true);return}}
+  if(VT.state==='steps'&&intent){
+    if(intent==='next'){VT.idx++;vtStepSay();return}
+    if(intent==='repeat'){vtStepSay(ur?'Dobara suniye. ':'Listen again. ');return}
+    if(intent==='explain'){const st=VT.steps[VT.idx];
+      vtSay((ur?'Samjhata hun. ':'Let me explain. ')+(st?st.waz:'')+' '+
+        (ur?'Agla step sunaoon?':'Shall I tell the next step?'),true);return}
+    if(intent==='onlyAnswer'){
+      vtSay((ur?'Jawab hai: ':'The answer is: ')+VT.answer+'. '+
+        (ur?'Naya sawal boliye.':'Please ask a new question.'),true);
+      VT.state='awaitQ';return}
+    if(intent==='example'){
+      const ex=VT_EXAMPLES[VT.toolId]||VT_EXAMPLES.eq;
+      Object.entries(ex).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
+      try{pctLabels(false);cuFields()}catch(e){}
+      try{vtBubble('sys',ur?'Misal suniye:':'Here is an example:');
+        vtPresent(RUN[VT.toolId in VT_EXAMPLES?VT.toolId:'eq'](),
+          VT.toolId in VT_EXAMPLES?VT.toolId:'eq')}catch(e){vtSolve(text)}
+      return}}
+  vtSolve(text)}
+function vtListen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const btn=$('#vtMic');
+  if(!SR){vtStatus(t('voiceNo'));return}
+  if(VT.listening)return;
+  let rec;try{rec=new SR()}catch(e){vtStatus(t('voiceNo'));return}
+  VT.rec=rec;VT.listening=true;
+  rec.lang=LANG==='ur'?'ur-PK':'en-US';rec.interimResults=false;rec.maxAlternatives=1;
+  if(btn){btn.classList.add('listening');btn.textContent='🎤'}
+  vtStatus(t('listening'));
+  const done=()=>{VT.listening=false;
+    if(btn){btn.classList.remove('listening');btn.textContent='🎤'}vtStatus('')};
+  rec.onresult=e=>{const said=e.results&&e.results[0]&&e.results[0][0]
+    ?e.results[0][0].transcript:'';done();if(said)vtHandle(said)};
+  rec.onerror=e=>{done();
+    if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'))
+      vtSay(LANG==='ur'
+        ?'Mic ki ijazat nahi mili. Browser ki setting mein mic allow karein, ya sawal neeche likh kar de dijiye.'
+        :'Microphone permission was not given. Please allow the microphone in browser settings, or type the question below.',false)};
+  rec.onend=done;
+  try{rec.start()}catch(e){done()}}
+function vtOpen(){
+  VT.open=true;VT.state='awaitQ';
+  const ov=$('#voiceTutor');if(ov)ov.hidden=false;
+  try{$('#vtTitle').textContent=t('vtTitle');
+    $('#vtType').placeholder=t('vtTypeHere');
+    $('#vtSend').textContent=t('vtSend');
+    $('#vtClose').textContent=t('vtClose');
+    document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
+      b.textContent=b.dataset['cmd'+(LANG==='ur'?'Ur':'En')]||b.textContent})}catch(e){}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR&&!('speechSynthesis' in window)){
+    vtBubble('sys',t('voiceNo')+' '+(LANG==='ur'
+      ?'Sawal neeche likh kar de dijiye, main step by step samjha dunga.'
+      :'Type your question below and I will explain it step by step.'));
+    return}
+  vtSay(LANG==='ur'
+    ?'Assalam o alaikum! Main aap ka Math Voice Tutor hun. Apna math ka sawal boliye.'
+    :'Hello! I am your Math Voice Tutor. Please say your math question.',true)}
+function vtClose(){
+  VT.open=false;VT.state='idle';
+  try{if(VT.rec)VT.rec.abort()}catch(e){}
+  VT.listening=false;stopSpeak();
+  const ov=$('#voiceTutor');if(ov)ov.hidden=true}
+
+/* ===== Home + panels banana (language badle to dobara) ===== */
+function buildUI(){
+  document.documentElement.lang=LANG==='ur'?'ur':'en';
+  $('#tagline').textContent=t('tagline');
+  $('#back').textContent=t('back');
+  $('#footNote').textContent=t('foot');
+  document.querySelectorAll('[data-lang]').forEach(b=>
+    b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  $('#home').innerHTML=`<h2 class="home-q">${t('chooseClass')}</h2>
+  <div class="classrow" role="group" aria-label="${t('chooseClass')}">
+    ${[[0,t('all'),t('allSmall')],[9,'9th',t('classSmall')],[10,'10th',t('classSmall')],
+       [11,'11th',t('classSmall')],[12,'12th',t('classSmall')]].map(([v,n,sm])=>
+      `<button type="button" class="classbtn" data-class="${v}" aria-pressed="${v===activeClass}">${n}<small>${sm}</small></button>`).join('')}
   </div>
-  <section class="recent" id="recent" hidden></section>
-  <div id="toolGroups">${GROUPS.map(g=>`<section class="grp" style="--gc:${g.gc};--gc-soft:${g.gcs}"><h3>${g.name}</h3><div class="tgrid">${g.tools.map(t=>`<button type="button" class="tcard" data-open="${t.id}"><span class="ti">${t.ic}</span><b>${t.name}</b><small>${t.ur}</small><span class="cls-badge">Class ${t.cls.join(' · ')}</span></button>`).join('')}</div></section>`).join('')}</div>
-  <p class="no-match" id="noMatch" hidden>Is class / search mein koi tool nahi mila — doosri class ya lafz try karo.</p>`;
-  $('#panels').innerHTML=TOOLS.map(t=>`<section class="panel" id="panel-${t.id}" hidden>${PANELS[t.id]}</section>`).join('');
+  <div class="searchbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="toolSearch" type="search" placeholder="${t('searchPh')}" aria-label="${t('searchPh')}" autocomplete="off" value="${escH(searchText)}"></div>
+  <button type="button" class="voice-ask" data-voice-open>${t('voiceAsk')}</button>
+  <div id="toolGroups">${GROUPS.map(g=>`<section class="grp"><h3>${escH(groupName(g))}</h3><div class="tgrid">${g.tools.map(tool=>`<button type="button" class="tcard" data-open="${tool.id}"><span class="ti">${tool.ic}</span><b>${escH(toolName(tool))}</b></button>`).join('')}</div></section>`).join('')}</div>
+  <p class="no-match" id="noMatch" hidden>${t('noMatch')}</p>
+  <section class="recent" id="recent" hidden></section>`;
+  $('#panels').innerHTML=TOOLS.map(tool=>`<section class="panel" id="panel-${tool.id}" hidden>${trHTML(PANELS[tool.id])}</section>`).join('');
   pctLabels(true);geoInputs();cuFields();matFields();raFields(false);seqFields(false);cvUnits();
-  probFields();cxFields();bnFields();vrFields();renderHistory();
+  probFields();cxFields();bnFields();vrFields();renderHistory();applyFilter();addMicButtons()}
+function setLang(l){
+  if(l===LANG)return;
+  stopSpeak();
+  const snap={};TOOLS.forEach(tool=>{snap[tool.id]=snapshotInputs(tool.id)});
+  const wasTool=current;
+  LANG=l;try{localStorage.setItem('asaan-calculator-lang',l)}catch(e){}
+  PANELS=buildPanels();
+  buildUI();
+  TOOLS.forEach(tool=>restoreInputs(tool.id,snap[tool.id]));
+  if(wasTool){openTool(wasTool,false);run(wasTool,{record:false})}
+  else goHome()}
+function mount(){
+  buildUI();
+  $('#vtClose').addEventListener('click',vtClose);
+  $('#vtMic').addEventListener('click',()=>{stopSpeak();vtListen()});
+  document.querySelectorAll('[data-vt-cmd]').forEach(b=>
+    b.addEventListener('click',()=>vtHandle(b.dataset.vtCmd)));
+  const vtSendQ=()=>{const inp=$('#vtType');const v=inp.value.trim();
+    if(v){inp.value='';vtHandle(v)}};
+  $('#vtSend').addEventListener('click',vtSendQ);
+  $('#vtType').addEventListener('keydown',e=>{if(e.key==='Enter')vtSendQ()});
   document.addEventListener('pointerdown',e=>{if(e.target.closest('.kbd button,.numpad button'))e.preventDefault()});
   document.addEventListener('click',e=>{
+    if(e.target.closest('[data-voice-open]')){vtOpen();return}
+    const lg=e.target.closest('[data-lang]');
+    if(lg){setLang(lg.dataset.lang);return}
     const chip=e.target.closest('[data-class]');
     if(chip){activeClass=+chip.dataset.class;
       document.querySelectorAll('[data-class]').forEach(c=>c.setAttribute('aria-pressed',String(c===chip)));
@@ -3152,20 +3995,20 @@ function mount(){
     if(e.target.closest('#clearHist')){histSave([]);renderHistory();return}
     const hist=e.target.closest('[data-hist]');
     if(hist){const entry=histLoad()[+hist.dataset.hist];
-      if(entry&&TOOLS.some(t=>t.id===entry.tool)){
+      if(entry&&TOOLS.some(tool=>tool.id===entry.tool)){
         openTool(entry.tool,true);restoreInputs(entry.tool,entry.inputs);
         run(entry.tool,{record:false})}
       return}
     const o=e.target.closest('[data-open]');if(o){openTool(o.dataset.open,true);return}
-    if(e.target.closest('#back')){if(history.state&&history.state.tool){try{history.back();return}catch(_){}}goHome();return}
-    if(e.target.closest('#toTop')){window.scrollTo({top:0,behavior:'smooth'});return}
+    if(e.target.closest('#back')){stopSpeak();
+      if(history.state&&history.state.tool){try{history.back();return}catch(_){}}goHome();return}
     const pad=e.target.closest('.numpad button');
     if(pad){const inp=$('#calc-in'),key=pad.dataset.key;
       if(key==='='){run('calc')}
       else if(key==='C'){inp.value='';inp.focus();scheduleLive('calc')}
-      else if(key==='back'){const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s;
-        if(s!==en)inp.setRangeText('',s,en,'end');
-        else if(s>0)inp.setRangeText('',s-1,s,'end');
+      else if(key==='back'){const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??st;
+        if(st!==en)inp.setRangeText('',st,en,'end');
+        else if(st>0)inp.setRangeText('',st-1,st,'end');
         inp.focus();scheduleLive('calc')}
       else if(key==='ans'){insertAtCursor(inp,lastAns?(/[/-]/.test(lastAns)?`(${lastAns})`:lastAns):'0');scheduleLive('calc')}
       else{insertAtCursor(inp,key);scheduleLive('calc')}
@@ -3182,32 +4025,31 @@ function mount(){
     const sy=e.target.closest('[data-sys]');if(sy){JSON.parse(sy.dataset.sys).forEach((v,i)=>$('#sys-'+(i+1)).value=v);run('sys');return}
     const g=e.target.closest('[data-run]');if(g){run(g.dataset.run);const ot=$('#'+g.dataset.run+'-out');if(ot.getBoundingClientRect().top>window.innerHeight*.7)ot.scrollIntoView({behavior:'smooth',block:'start'})}});
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.tin')){e.preventDefault();run(e.target.closest('.panel').id.slice(6))}});
-  /* live solve: type/change karte hi jawab update */
   const liveFromEvent=e=>{
     const panel=e.target.closest&&e.target.closest('.panel');
     if(panel)scheduleLive(panel.id.slice(6))};
   document.addEventListener('input',e=>{
     if(e.target.id==='toolSearch'){searchText=e.target.value;applyFilter();return}
     liveFromEvent(e)});
-  document.addEventListener('change',liveFromEvent);
-  window.addEventListener('popstate',e=>{if(e.state&&e.state.tool)openTool(e.state.tool,false);else goHome()});
-  window.addEventListener('scroll',()=>{
-    const b=$('#toTop');if(b)b.classList.toggle('show',window.scrollY>600)},{passive:true});
-  const on=(sel,fn)=>$(sel).addEventListener('change',fn);
-  on('#pct-mode',()=>{pctLabels(true)});
-  on('#geo-shape',()=>{geoInputs()});
-  on('#int-type',()=>{$('#int-nf').hidden=$('#int-type').value==='si'});
-  on('#cu-op',cuFields);
-  on('#mat-op',matFields);
-  on('#al-op',()=>{$('#al-in').value=$('#al-op').value==='exp'?'(x + 3)(x − 5)':'6x^2 + 11x − 10'});
-  on('#ra-mode',()=>{raFields(true)});
-  on('#seq-type',()=>{seqFields(true)});
-  on('#cv-cat',cvUnits);
-  on('#pb-mode',()=>{const cfg=probFields();
-    if(cfg){$('#pb-a').value=cfg[4];$('#pb-b').value=cfg[5];$('#pb-c').value=cfg[6]}});
-  on('#cx-op',cxFields);
-  on('#bn-mode',bnFields);
-  on('#vr-mode',vrFields);
+  document.addEventListener('change',e=>{
+    const id=e.target.id;
+    if(id==='pct-mode')pctLabels(true);
+    else if(id==='geo-shape')geoInputs();
+    else if(id==='int-type')$('#int-nf').hidden=$('#int-type').value==='si';
+    else if(id==='cu-op')cuFields();
+    else if(id==='mat-op')matFields();
+    else if(id==='al-op')$('#al-in').value=$('#al-op').value==='exp'?'(x + 3)(x − 5)':'6x^2 + 11x − 10';
+    else if(id==='ra-mode')raFields(true);
+    else if(id==='seq-type')seqFields(true);
+    else if(id==='cv-cat')cvUnits();
+    else if(id==='pb-mode'){const cfg=probFields();
+      if(cfg){$('#pb-a').value=cfg[4];$('#pb-b').value=cfg[5];$('#pb-c').value=cfg[6]}}
+    else if(id==='cx-op')cxFields();
+    else if(id==='bn-mode')bnFields();
+    else if(id==='vr-mode')vrFields();
+    liveFromEvent(e)});
+  window.addEventListener('popstate',e=>{stopSpeak();
+    if(e.state&&e.state.tool)openTool(e.state.tool,false);else goHome()});
   let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);
     rzT=setTimeout(()=>{if(current==='graph'&&done.graph)run('graph',{record:false})},250)});
   goHome()}
