@@ -1,147 +1,135 @@
 <!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Asaan Calculator — Class 9–12 Math, Step by Step (English / Roman Urdu)</title>
 <meta name="description" content="Class 9, 10, 11 aur 12 ke math sawal asaan tareeqe se hal karo — step by step wazahat English aur Roman Urdu dono mein, voice ke sath.">
-<meta name="theme-color" content="#0d5c56">
+<meta name="theme-color" content="#4F46E5">
 <meta name="application-name" content="Asaan Calculator">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230d5c56'/%3E%3Crect x='128' y='84' width='256' height='344' rx='44' fill='white'/%3E%3Crect x='164' y='122' width='184' height='74' rx='20' fill='%230d5c56'/%3E%3Cg fill='%23bedcd6'%3E%3Crect x='164' y='226' width='44' height='34' rx='12'/%3E%3Crect x='228' y='226' width='44' height='34' rx='12'/%3E%3Crect x='292' y='226' width='44' height='34' rx='12'/%3E%3Crect x='164' y='278' width='44' height='34' rx='12'/%3E%3Crect x='228' y='278' width='44' height='34' rx='12'/%3E%3Crect x='292' y='278' width='44' height='34' rx='12'/%3E%3Crect x='164' y='330' width='44' height='34' rx='12'/%3E%3Crect x='228' y='330' width='44' height='34' rx='12'/%3E%3Crect x='292' y='330' width='44' height='34' rx='12'/%3E%3C/g%3E%3Crect x='164' y='382' width='184' height='16' rx='8' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%234F46E5'/%3E%3Crect x='128' y='84' width='256' height='344' rx='44' fill='white'/%3E%3Crect x='164' y='122' width='184' height='74' rx='20' fill='%234F46E5'/%3E%3Cg fill='%23bedcd6'%3E%3Crect x='164' y='226' width='44' height='34' rx='12'/%3E%3Crect x='228' y='226' width='44' height='34' rx='12'/%3E%3Crect x='292' y='226' width='44' height='34' rx='12'/%3E%3Crect x='164' y='278' width='44' height='34' rx='12'/%3E%3Crect x='228' y='278' width='44' height='34' rx='12'/%3E%3Crect x='292' y='278' width='44' height='34' rx='12'/%3E%3Crect x='164' y='330' width='44' height='34' rx='12'/%3E%3Crect x='228' y='330' width='44' height='34' rx='12'/%3E%3Crect x='292' y='330' width='44' height='34' rx='12'/%3E%3C/g%3E%3Crect x='164' y='382' width='184' height='16' rx='8' fill='%23f97316'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-/* Asaan theme: gehra teal + garam orange, safed cards, bare buttons.
-   Student phone par hai — har screen par aik hi aham kaam. */
+/* Library design: ui_ux_pro_max Educational App palette + FT UI Pack v4 tokens (design_token_generator, brand #4F46E5). Compact. */
 :root{
-  --bg:#eef5f3; --paper:#ffffff; --ink:#12312d; --muted:#4c6a64; --line:#d7e6e1;
-  --teal:#0d5c56; --teal-2:#0f766e; --teal-soft:#e0f0ec;
-  --orange:#ea580c; --orange-soft:#ffedd5;
+  --ft-bg:#EEF2FF; --ft-bg2:#E0E7FF; --ft-card:#ffffff; --ft-text:#1E1B4B;
+  --ft-muted:#475569; --ft-border:#C7D2FE; --ft-primary:#4F46E5; --ft-primary2:#818CF8;
+  --ft-ok:#15803d; --ft-warn:#EA580C; --ft-bad:#DC2626;
+  --ft-shadow:0 4px 14px -8px rgba(79,70,229,.35); --ft-radius:12px;
+  --bg:var(--ft-bg); --paper:#ffffff; --ink:var(--ft-text); --muted:var(--ft-muted); --line:var(--ft-border);
+  --teal:var(--ft-primary); --teal-2:#4338CA; --teal-soft:#E0E7FF;
+  --orange:#C2410C; --orange-soft:#FFEDD5;
   --ok:#15803d; --ok-soft:#e7f6ec; --ok-line:#bfe6cc;
-  --err:#b91c1c; --err-soft:#fdecec; --err-line:#f5c6c6;
-  --shadow:0 6px 20px -12px rgba(13,92,86,.35); color-scheme:light;
+  --err:#B91C1C; --err-soft:#fdecec; --err-line:#f5c6c6;
+  --shadow:var(--ft-shadow); color-scheme:light;
   --f-ui:"Poppins","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15.5px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
 button{font:inherit;touch-action:manipulation;cursor:pointer}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-
-/* ===== oopar wali patti: naam + language ===== */
-.topbar{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;box-shadow:0 4px 16px -8px rgba(13,92,86,.7)}
-.topbar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
-.brand .mark{flex:0 0 auto;width:46px;height:46px;border-radius:13px;overflow:hidden;background:#fff}
-.brand .mark svg{width:46px;height:46px;display:block}
-.brand h1{font-size:1.28rem;font-weight:700;margin:0;line-height:1.15;white-space:nowrap}
-.brand p{margin:0;font-size:.8rem;opacity:.88;white-space:nowrap}
+.topbar{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;box-shadow:0 4px 16px -8px rgba(79,70,229,.7)}
+.topbar .wrap{display:flex;align-items:center;gap:9px;padding-block:6px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto}
+.brand .mark{flex:0 0 auto;width:36px;height:36px;border-radius:10px;overflow:hidden;background:#fff}
+.brand .mark svg{width:36px;height:36px;display:block}
+.brand h1{font-size:1.05rem;font-weight:700;margin:0;line-height:1.15;white-space:nowrap}
+.brand p{margin:0;font-size:.72rem;opacity:.88;white-space:nowrap}
 .langtog{display:flex;flex:0 0 auto;background:rgba(255,255,255,.16);border-radius:999px;padding:4px}
 .langtog button{border:0;background:transparent;color:#fff;font-weight:700;font-size:.92rem;
-  padding:9px 16px;border-radius:999px;min-height:44px}
+  padding:6px 12px;border-radius:999px;min-height:40px}
 .langtog button[aria-pressed="true"]{background:#fff;color:var(--teal)}
-
-/* tool page ki patti */
-.toolbar{position:sticky;top:66px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
-.toolbar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.toolbar{position:sticky;top:48px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:9px;padding-block:6px}
 .back{flex:0 0 auto;border:2px solid var(--teal);background:#fff;color:var(--teal);
-  border-radius:999px;padding:10px 20px;font-weight:700;font-size:1rem;min-height:52px}
+  border-radius:999px;padding:7px 14px;font-weight:700;font-size:.94rem;min-height:44px}
 .back:active{background:var(--teal-soft)}
-.cur{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.12rem;min-width:0;
+.cur{display:flex;align-items:center;gap:7px;font-weight:700;font-size:1rem;min-width:0;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cur .ti{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+.cur .ti{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
   background:var(--teal-soft);color:var(--teal);font-family:var(--f-math);font-size:1rem}
-
-main.wrap{padding-block:18px 34px;display:grid;gap:18px}
-.home{display:grid;gap:18px}
-.panels{display:grid;gap:16px;min-width:0}
-.panel{display:grid;gap:16px;min-width:0}
-
-/* ===== home: class buttons, search, tools ===== */
-.home-q{font-size:1.45rem;font-weight:700;margin:2px 0 0}
-.classrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.classbtn{min-height:64px;border:2px solid var(--line);background:#fff;color:var(--ink);
-  border-radius:18px;font-weight:700;font-size:1.12rem;padding:8px 2px}
-.classbtn small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+main.wrap{padding-block:10px 20px;display:grid;gap:10px}
+.home{display:grid;gap:10px}
+.panels{display:grid;gap:10px;min-width:0}
+.panel{display:grid;gap:10px;min-width:0}
+.home-q{font-size:1.12rem;font-weight:700;margin:0}
+.classrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.classbtn{min-height:48px;border:2px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:12px;font-weight:700;font-size:1rem;padding:5px 2px}
+.classbtn small{display:block;font-size:.66rem;font-weight:600;color:var(--muted)}
 .classbtn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.classbtn[aria-pressed="true"] small{color:#cde8e2}
+.classbtn[aria-pressed="true"] small{color:#C7D2FE}
 .searchbox{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);
-  border-radius:18px;padding:0 16px;min-height:60px}
+  border-radius:12px;padding:0 12px;min-height:46px}
 .searchbox:focus-within{border-color:var(--teal)}
 .searchbox svg{flex:0 0 auto;color:var(--teal)}
 .searchbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.08rem;
-  color:var(--ink);outline:none;min-height:56px}
-.grp{display:grid;gap:10px}
-.grp h3{margin:4px 0 0;font-size:.95rem;font-weight:700;color:var(--teal)}
-.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:620px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tcard{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;
-  border:2px solid var(--line);border-radius:18px;padding:14px;min-height:76px;color:var(--ink)}
+  color:var(--ink);outline:none;min-height:44px;font-size:16px}
+.grp{display:grid;gap:6px}
+.grp h3{margin:2px 0 0;font-size:.85rem;font-weight:700;color:var(--teal)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+@media (min-width:620px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:#fff;
+  border:2px solid var(--line);border-radius:14px;padding:9px 5px;min-height:70px;color:var(--ink)}
 .tcard:active{border-color:var(--teal);background:var(--teal-soft)}
-.tcard .ti{flex:0 0 auto;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;
-  background:var(--teal-soft);color:var(--teal);font-family:var(--f-math);font-weight:700;font-size:1.12rem}
-.tcard b{font-size:1.04rem;line-height:1.25}
+.tcard .ti{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);font-family:var(--f-math);font-weight:700;font-size:1rem}
+.tcard b{font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}
 .no-match{color:var(--muted);font-weight:600;text-align:center;padding:20px 8px;font-size:1.05rem}
-
-/* history — neeche chhoti list */
-.recent{display:grid;gap:9px}
+.recent{display:grid;gap:6px}
 .recent-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.recent-h h3{margin:0;font-size:.95rem;font-weight:700;color:var(--teal)}
+.recent-h h3{margin:0;font-size:.88rem;font-weight:700;color:var(--teal)}
 .clear-hist{border:1.5px solid var(--line);background:#fff;color:var(--err);border-radius:999px;
-  padding:8px 15px;font-weight:700;font-size:.88rem;min-height:44px}
-.hist-list{display:grid;gap:8px}
+  padding:6px 12px;font-weight:700;font-size:.84rem;min-height:40px}
+.hist-list{display:grid;gap:6px}
 .hist-item{display:grid;gap:1px;text-align:left;background:#fff;border:1.5px solid var(--line);
-  border-radius:16px;padding:11px 16px;color:var(--ink);min-height:56px}
-.hist-item b{font-size:.98rem}
+  border-radius:12px;padding:8px 12px;color:var(--ink);min-height:48px}
+.hist-item b{font-size:.92rem}
 .hist-item span{font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist-item time{font-size:.76rem;color:var(--muted)}
-
-/* ===== tool card ===== */
-.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px;
-  display:grid;gap:16px;min-width:0;box-shadow:var(--shadow)}
-.card-h{display:flex;gap:13px;align-items:center}
-.card-h .ic{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
-  background:var(--orange-soft);color:var(--orange);font-family:var(--f-math);font-size:1.35rem;font-weight:700}
-.card h2{font-size:1.42rem;margin:0;font-weight:700;line-height:1.2}
-.hint{margin:2px 0 0;color:var(--muted);font-size:.94rem}
-label,.lab{display:block;font-weight:700;font-size:1.02rem;margin-bottom:8px}
-.sublab{display:block;font-weight:600;font-size:.95rem;margin-bottom:7px;color:var(--muted)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px;
+  display:grid;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.card-h{display:flex;gap:9px;align-items:center}
+.card-h .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--orange-soft);color:var(--orange);font-family:var(--f-math);font-size:1.15rem;font-weight:700}
+.card h2{font-size:1.15rem;margin:0;font-weight:700;line-height:1.2}
+.hint{margin:1px 0 0;color:var(--muted);font-size:.85rem}
+label,.lab{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+.sublab{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--muted)}
 .field{min-width:0}
-.help{margin:7px 2px 0;color:var(--muted);font-size:.9rem}
+.help{margin:5px 2px 0;color:var(--muted);font-size:.85rem}
 .help b{color:var(--teal);font-family:var(--f-math);font-size:1.05em}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.tin,select,textarea{width:100%;font:inherit;font-size:1.1rem;padding:14px 16px;min-height:58px;
-  border:2px solid var(--line);border-radius:16px;background:#fbfdfc;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tin,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:46px;
+  border:2px solid var(--line);border-radius:12px;background:#fbfdfc;color:var(--ink)}
 .tin:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
   box-shadow:0 0 0 4px var(--teal-soft)}
-textarea{min-height:96px;resize:vertical}
-.math-in{font-family:var(--f-math);font-size:1.38rem}
+textarea{min-height:76px;resize:vertical}
+.math-in{font-family:var(--f-math);font-size:1.2rem}
 .tin::placeholder{color:var(--muted);opacity:.75}
-
-/* symbol buttons + keypad */
-.kbd{display:flex;flex-wrap:wrap;gap:8px}
-.kbd button{min-width:54px;min-height:52px;padding:0 12px;border-radius:14px;
+.kbd{display:flex;flex-wrap:wrap;gap:6px}
+.kbd button{min-width:46px;min-height:44px;padding:0 10px;border-radius:11px;
   border:1.5px solid var(--line);background:var(--teal-soft);color:var(--teal);
-  font-family:var(--f-math);font-size:1.2rem;font-weight:600}
-.kbd button:active{background:#cde8e2}
-.numpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.numpad button{min-height:60px;border-radius:16px;border:1.5px solid var(--line);background:#fff;
-  color:var(--ink);font-family:var(--f-math);font-size:1.4rem;font-weight:600}
+  font-family:var(--f-math);font-size:1.05rem;font-weight:600}
+.kbd button:active{background:#C7D2FE}
+.numpad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.numpad button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink);font-family:var(--f-math);font-size:1.2rem;font-weight:600}
 .numpad button:active{background:var(--teal-soft)}
 .numpad .op{background:var(--teal-soft);color:var(--teal)}
-.numpad .eq{background:var(--orange);color:#fff;border-color:var(--orange);font-size:1.6rem}
+.numpad .eq{background:var(--orange);color:#fff;border-color:var(--orange);font-size:1.35rem}
 .numpad .danger{background:var(--err-soft);color:var(--err)}
 .numpad .wide{grid-column:span 2}
-
-/* misal chips */
-.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ex>span{width:100%;font-size:.92rem;color:var(--muted);font-weight:600}
+.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ex>span{width:100%;font-size:.86rem;color:var(--muted);font-weight:600}
 .ex button{border:1.5px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;
-  padding:10px 16px;min-height:48px;font-family:var(--f-math);font-size:1.05rem}
+  padding:7px 12px;min-height:44px;font-family:var(--f-math);font-size:.98rem}
 .ex button:active{background:var(--teal-soft)}
-.how{border:1.5px dashed var(--line);border-radius:16px;background:#fbfdfc}
-.how summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--teal);list-style:none;
-  display:flex;align-items:center;gap:8px;min-height:52px}
+.how{border:1.5px dashed var(--line);border-radius:12px;background:#fbfdfc}
+.how summary{cursor:pointer;padding:10px 12px;font-weight:700;color:var(--teal);list-style:none;
+  display:flex;align-items:center;gap:8px;min-height:44px}
 .how summary::-webkit-details-marker{display:none}
 .how summary::after{content:"+";margin-left:auto;font-size:1.3rem;line-height:1}
 .how[open] summary::after{content:"−"}
@@ -149,66 +137,60 @@ textarea{min-height:96px;resize:vertical}
 .how-g div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;gap:1px}
 .how-g b{font-family:var(--f-math);font-size:1.15rem;color:var(--teal)}
 .how-g span{font-size:.85rem;color:var(--muted)}
-
-/* bara Hal Karo button */
 .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-  background:var(--orange);color:#fff;border:0;border-radius:18px;padding:18px 22px;
-  min-height:66px;font-weight:700;font-size:1.3rem;box-shadow:0 10px 22px -12px rgba(234,88,12,.8)}
+  background:var(--orange);color:#fff;border:0;border-radius:14px;padding:12px 18px;
+  min-height:52px;font-weight:700;font-size:1.12rem;box-shadow:0 8px 18px -12px rgba(234,88,12,.8)}
 .go:active{transform:translateY(1px)}
-
-/* ===== jawab + solution ===== */
-.out{display:grid;gap:14px;min-width:0}
+.out{display:grid;gap:10px;min-width:0}
 .out.stale .answer,.out.stale .sheet{opacity:.45}
 .out .answer,.out .sheet{transition:opacity .2s ease}
 .live-hint{display:flex;align-items:center;gap:9px;background:var(--teal-soft);color:var(--teal);
-  border:1.5px dashed var(--teal-2);border-radius:14px;padding:11px 15px;font-weight:600;font-size:.96rem}
+  border:1.5px dashed var(--teal-2);border-radius:12px;padding:8px 12px;font-weight:600;font-size:.9rem}
 .live-dot{width:10px;height:10px;border-radius:50%;background:var(--orange);flex:0 0 auto;
   animation:livePulse 1s ease-in-out infinite}
 @keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
-.answer{background:var(--teal);border-radius:22px;padding:20px;color:#fff;min-width:0;box-shadow:var(--shadow)}
-.answer .lbl{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:700;color:#a7d8cf}
-.ans{font-family:var(--f-math);font-size:1.95rem;line-height:1.5;overflow-x:auto;margin-top:4px;font-weight:600}
-.ans-sub{font-family:var(--f-math);color:#cde8e2;font-size:1.12rem;margin-top:4px;overflow-x:auto}
-.sheet{background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.answer{background:var(--teal);border-radius:16px;padding:14px;color:#fff;min-width:0;box-shadow:var(--shadow)}
+.answer .lbl{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:700;color:#E0E7FF}
+.ans{font-family:var(--f-math);font-size:1.55rem;line-height:1.45;overflow-x:auto;margin-top:4px;font-weight:600}
+.ans-sub{font-family:var(--f-math);color:#C7D2FE;font-size:1rem;margin-top:4px;overflow-x:auto}
+.sheet{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:14px 18px;border-bottom:1.5px solid var(--line);background:#fbfdfc}
-.sheet-h h3{margin:0;font-size:1.18rem;font-weight:700}
+  padding:10px 13px;border-bottom:1.5px solid var(--line);background:#fbfdfc}
+.sheet-h h3{margin:0;font-size:1.02rem;font-weight:700}
 .sheet-actions{display:flex;gap:7px;flex-wrap:wrap}
 .copy{border:1.5px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;
-  padding:9px 15px;font-weight:700;font-size:.9rem;min-height:46px;white-space:nowrap}
+  padding:7px 12px;font-weight:700;font-size:.86rem;min-height:42px;white-space:nowrap}
 .wz-btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.plan{margin:16px 18px 4px;background:var(--orange-soft);border:1.5px solid #fed7aa;
-  border-radius:16px;padding:14px 17px}
+.plan{margin:11px 13px 2px;background:var(--orange-soft);border:1.5px solid #fed7aa;
+  border-radius:12px;padding:10px 13px}
 .plan-h{font-weight:700;color:var(--orange);margin-bottom:4px;font-size:1.02rem}
 .plan-q{font-family:var(--f-math);font-size:1.05rem;overflow-x:auto;margin-bottom:4px}
-.plan p{margin:0;font-size:1rem;line-height:1.65}
+.plan p{margin:0;font-size:.95rem;line-height:1.55}
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;
-  padding:15px 18px 15px 14px;border-bottom:1px solid var(--line)}
-.no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  background:var(--teal);color:#fff;font-weight:700;font-size:.95rem}
-.sb{min-width:0;display:grid;gap:6px}
-.st{font-weight:700;font-size:1.04rem}
-.sm{font-family:var(--f-math);font-size:1.28rem;overflow-x:auto;padding-block:3px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:9px;
+  padding:10px 13px 10px 10px;border-bottom:1px solid var(--line)}
+.no{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal);color:#fff;font-weight:700;font-size:.85rem}
+.sb{min-width:0;display:grid;gap:4px}
+.st{font-weight:700;font-size:.97rem}
+.sm{font-family:var(--f-math);font-size:1.12rem;overflow-x:auto;padding-block:3px}
 .sl{font-size:1rem;overflow-x:auto}
 .sn{font-size:.94rem;color:var(--muted)}
 .sa{font-size:.96rem;color:var(--muted);overflow-x:auto}
 .sa .math{color:var(--ink)}
-.waz{background:var(--teal-soft);border-left:5px solid var(--teal-2);border-radius:12px;
-  padding:11px 14px;font-size:1rem;line-height:1.65}
+.waz{background:var(--teal-soft);border-left:4px solid var(--teal-2);border-radius:10px;
+  padding:8px 11px;font-size:.93rem;line-height:1.55}
 .waz b{color:var(--teal)}
 .sheet.no-waz .waz,.sheet.no-waz .plan,.sheet.no-waz .ck-waz{display:none}
-.check{padding:16px 18px;display:grid;gap:6px;background:var(--ok-soft);border-top:1.5px solid var(--ok-line)}
+.check{padding:11px 13px;display:grid;gap:5px;background:var(--ok-soft);border-top:1.5px solid var(--ok-line)}
 .ck-h{font-weight:700;color:var(--ok);font-size:1.04rem}
 .ck{font-size:1rem;overflow-x:auto}
-.ck-waz{font-size:1rem;line-height:1.65;background:rgba(255,255,255,.65);border-radius:12px;padding:11px 14px}
+.ck-waz{font-size:.95rem;line-height:1.55;background:rgba(255,255,255,.65);border-radius:10px;padding:8px 11px}
 .ap{color:var(--muted)}
-.err{background:var(--err-soft);color:var(--err);border:1.5px solid var(--err-line);border-radius:18px;padding:16px 18px}
+.err{background:var(--err-soft);color:var(--err);border:1.5px solid var(--err-line);border-radius:14px;padding:12px 14px}
 .err b{display:block;margin-bottom:3px;font-size:1.05rem}
 .err p{margin:0;color:var(--ink)}
-.graph-cv{width:100%;height:360px;display:block;border-radius:14px;background:#fbfdfc}
-
-/* math likhai */
+.graph-cv{width:100%;height:260px;display:block;border-radius:14px;background:#fbfdfc}
 .math{font-family:var(--f-math);font-size:1.08em}
 .math i,.ans i,.sm i{font-style:italic}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
@@ -227,52 +209,71 @@ sub{font-size:.68em;line-height:0}
 .tbl{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
 .tbl th,.tbl td{border:1px solid var(--line);padding:6px 11px;text-align:right;white-space:nowrap}
 .tbl th{background:var(--teal-soft);font-weight:700}
-
-footer .wrap{padding-block:4px 36px;color:var(--muted);font-size:.9rem;text-align:center}
+footer .wrap{padding-block:2px 22px;color:var(--muted);font-size:.85rem;text-align:center}
 footer p{margin:0 auto 6px;max-width:56ch}
-
-/* voice buttons */
-.voice-btn{background:var(--orange);color:#fff;border-color:var(--orange);font-size:1rem;padding:11px 18px;min-height:52px}
+.voice-btn{background:var(--orange);color:#fff;border-color:var(--orange);font-size:.95rem;padding:8px 14px;min-height:44px}
 .voice-btn.speaking{background:var(--err);border-color:var(--err)}
-.mic-row{display:flex;gap:9px;align-items:stretch}
+.mic-row{display:flex;gap:7px;align-items:stretch}
 .mic-row>.tin,.mic-row>textarea{flex:1;min-width:0}
 .mic-btn{flex:0 0 auto;border:2px solid var(--teal);background:#fff;color:var(--teal);
-  border-radius:16px;padding:10px 16px;font-weight:700;font-size:.98rem;min-height:58px}
+  border-radius:12px;padding:8px 12px;font-weight:700;font-size:.92rem;min-height:46px}
 .mic-btn.listening{background:var(--orange);border-color:var(--orange);color:#fff;
   animation:livePulse 1s ease-in-out infinite}
 .voice-msg{background:var(--orange-soft);color:var(--orange);border:1.5px dashed var(--orange);
-  border-radius:14px;padding:11px 15px;font-weight:600}
-
-/* Math Voice Tutor full-screen */
-.voice-ask{width:100%;min-height:74px;border:0;border-radius:20px;background:var(--orange);
-  color:#fff;font-weight:700;font-size:1.35rem;box-shadow:0 12px 26px -14px rgba(234,88,12,.9)}
+  border-radius:12px;padding:9px 12px;font-weight:600}
+.voice-ask{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--orange);
+  color:#fff;font-weight:700;font-size:1.08rem;box-shadow:0 10px 20px -14px rgba(234,88,12,.9)}
 .voice-ask:active{transform:translateY(1px)}
 #voiceTutor{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
 #voiceTutor[hidden]{display:none!important}
-.vt-head{display:flex;align-items:center;gap:12px;background:var(--teal);color:#fff;padding:14px 18px}
-.vt-head h2{margin:0;font-size:1.3rem;margin-right:auto}
+.vt-head{display:flex;align-items:center;gap:9px;background:var(--teal);color:#fff;padding:10px 14px}
+.vt-head h2{margin:0;font-size:1.1rem;margin-right:auto}
 .vt-close{border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;
-  padding:10px 18px;font-weight:700;min-height:52px}
-.vt-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
-.vt-bubble{max-width:88%;padding:13px 17px;border-radius:20px;font-size:1.08rem;line-height:1.6}
+  padding:7px 14px;font-weight:700;min-height:44px}
+.vt-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;max-width:760px;width:100%;margin:0 auto}
+.vt-bubble{max-width:88%;padding:9px 13px;border-radius:16px;font-size:1rem;line-height:1.55}
 .vt-sys{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
 .vt-me{background:var(--teal);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
-.vt-status{text-align:center;color:var(--orange);font-weight:700;min-height:28px;padding:0 16px}
-.vt-mic-wrap{display:grid;justify-items:center;gap:10px;padding:8px 16px 4px}
-.vt-mic{width:104px;height:104px;border-radius:50%;border:0;background:var(--orange);color:#fff;
-  font-size:2.6rem;box-shadow:0 16px 34px -14px rgba(234,88,12,.9)}
+.vt-status{text-align:center;color:var(--orange);font-weight:700;min-height:24px;padding:0 12px;font-size:.95rem}
+.vt-mic-wrap{display:grid;justify-items:center;gap:6px;padding:4px 12px 2px}
+.vt-mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--orange);color:#fff;
+  font-size:2rem;box-shadow:0 12px 26px -14px rgba(234,88,12,.9)}
 .vt-mic.listening{background:var(--err);animation:livePulse 1s ease-in-out infinite}
-.vt-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px}
+.vt-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:7px 12px}
 .vt-chips button{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;
-  padding:11px 18px;font-weight:700;min-height:52px;font-size:1rem}
-.vt-type{display:flex;gap:9px;padding:6px 16px calc(18px + env(safe-area-inset-bottom,0px));max-width:760px;width:100%;margin:0 auto}
-.vt-type input{flex:1;min-width:0;font:inherit;font-size:1.08rem;padding:14px 16px;min-height:58px;
-  border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink)}
-.vt-type button{border:0;background:var(--teal);color:#fff;border-radius:16px;padding:0 24px;
-  font-weight:700;font-size:1.05rem;min-height:58px}
+  padding:8px 14px;font-weight:700;min-height:44px;font-size:.95rem}
+.vt-type{display:flex;gap:7px;padding:4px 12px calc(12px + env(safe-area-inset-bottom,0px));max-width:760px;width:100%;margin:0 auto}
+.vt-type input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;min-height:46px;
+  border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.vt-type button{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:0 18px;
+  font-weight:700;font-size:1rem;min-height:46px}
+@media screen{
+::selection{background:var(--ft-primary2);color:#fff}
+html{scrollbar-width:thin;scrollbar-color:var(--ft-primary2) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--ft-primary2);border-radius:99px}
+button{transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+@media (hover:hover){
+.tcard:hover,.classbtn:hover,.hist-item:hover{transform:translateY(-2px);box-shadow:var(--ft-shadow);border-color:var(--ft-primary2)}
+.go:hover,.voice-ask:hover{transform:translateY(-1px)}
+}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--ft-warn);outline-offset:2px}
+.tin:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px var(--teal-soft)}
+.mic-status{font-size:.88rem;font-weight:600;color:var(--orange);margin-top:5px;min-height:1.2em}
+.mic-status:empty{display:none}
+.mic-msg{background:var(--orange-soft);border:1.5px dashed var(--orange);border-radius:12px;
+  padding:9px 12px;font-weight:600;font-size:.92rem;margin-top:6px;display:grid;gap:7px}
+.mic-msg button{justify-self:start;border:2px solid var(--orange);background:#fff;color:var(--orange);
+  border-radius:999px;padding:7px 14px;font-weight:700;min-height:44px}
+#toTop{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;
+  width:42px;height:42px;border-radius:50%;border:0;background:var(--ft-primary);color:#fff;
+  font-size:1.1rem;box-shadow:var(--ft-shadow);display:none}
+#toTop.show{display:block}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  .topbar,.toolbar,footer,.home,.card,.copy,.mic-btn,.voice-msg,#voiceTutor{display:none!important}
+  .topbar,.toolbar,footer,.home,.card,.copy,.mic-btn,.mic-msg,.mic-status,.voice-msg,#voiceTutor,#toTop{display:none!important}
   body{background:#fff}
   main.wrap{padding:0;max-width:none}
   .panel{gap:0}
@@ -289,7 +290,7 @@ footer p{margin:0 auto 6px;max-width:56ch}
 
 </head><body>
 <header class="topbar"><div class="wrap">
-<div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" rx="110" fill="#0d5c56"/><rect x="128" y="84" width="256" height="344" rx="44" fill="#fff"/><rect x="164" y="122" width="184" height="74" rx="20" fill="#0d5c56"/><g fill="#bedcd6"><rect x="164" y="226" width="44" height="34" rx="12"/><rect x="228" y="226" width="44" height="34" rx="12"/><rect x="292" y="226" width="44" height="34" rx="12"/><rect x="164" y="278" width="44" height="34" rx="12"/><rect x="228" y="278" width="44" height="34" rx="12"/><rect x="292" y="278" width="44" height="34" rx="12"/><rect x="164" y="330" width="44" height="34" rx="12"/><rect x="228" y="330" width="44" height="34" rx="12"/><rect x="292" y="330" width="44" height="34" rx="12"/></g><rect x="164" y="382" width="184" height="16" rx="8" fill="#f97316"/></svg></span>
+<div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" rx="110" fill="#4F46E5"/><rect x="128" y="84" width="256" height="344" rx="44" fill="#fff"/><rect x="164" y="122" width="184" height="74" rx="20" fill="#4F46E5"/><g fill="#bedcd6"><rect x="164" y="226" width="44" height="34" rx="12"/><rect x="228" y="226" width="44" height="34" rx="12"/><rect x="292" y="226" width="44" height="34" rx="12"/><rect x="164" y="278" width="44" height="34" rx="12"/><rect x="228" y="278" width="44" height="34" rx="12"/><rect x="292" y="278" width="44" height="34" rx="12"/><rect x="164" y="330" width="44" height="34" rx="12"/><rect x="228" y="330" width="44" height="34" rx="12"/><rect x="292" y="330" width="44" height="34" rx="12"/></g><rect x="164" y="382" width="184" height="16" rx="8" fill="#f97316"/></svg></span>
 <div><h1>Asaan Calculator</h1><p id="tagline">Class 9–12 math — step by step</p></div></div>
 <div class="langtog" role="group" aria-label="Language / Zuban">
 <button type="button" data-lang="en" aria-pressed="false">English</button>
@@ -1694,7 +1695,7 @@ function drawGraph(cv,d){
       if(!pen){c.moveTo(X(x),Y(y));pen=true}else c.lineTo(X(x),Y(y));
       prevY=y}
     c.stroke()};
-  plot(d.f,'#0d5c56');if(d.g)plot(d.g,'#ea580c');
+  plot(d.f,'#4F46E5');if(d.g)plot(d.g,'#ea580c');
   c.fillStyle='#15803d';
   for(const r of d.roots){c.beginPath();c.arc(X(r),Y(0),4.5,0,7);c.fill();
     c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke()}
@@ -1709,7 +1710,7 @@ function solveGraph(src1,src2,xa,xb,ang){
   const keep=ANG;ANG=d.ang;
   const fH=`<i>y</i> = ${R(d.t1)}`,gH=d.t2?`<i>y</i> = ${R(d.t2)}`:null;
   const num=v=>fmtD(v,4);
-  const steps=[{t:'Graph',m:`<span style="color:#0d5c56">━</span> ${fH}`+(gH?` &nbsp;&nbsp;<span style="color:#ea580c">━</span> ${gH}`:''),
+  const steps=[{t:'Graph',m:`<span style="color:#4F46E5">━</span> ${fH}`+(gH?` &nbsp;&nbsp;<span style="color:#ea580c">━</span> ${gH}`:''),
     lines:[`<canvas id="gr-canvas" class="graph-cv" role="img" aria-label="Graph of the function"></canvas>`],
     n:`x from ${num(d.a)} to ${num(d.b)} · angles in ${d.ang==='deg'?'degrees':'radians'}`+(d.clipped?' · the curve shoots off the top/bottom of the picture (y range is clipped so the shape stays visible)':'')}];
   steps.push({t:'Roots — where the graph cuts the x-axis (y = 0)',
@@ -2538,6 +2539,15 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  liveHint:'Keep typing — the answer updates by itself',
  listen:'🔊 Listen',stop:'⏹ Stop',speak:'🎤 Speak',listening:'🎤 Listening… speak now',
  voiceNo:'Voice is not available on this phone/browser.',
+ micNoSR:'The microphone does not work in this browser. Please open this page in Chrome — tap below to copy the link.',
+ micNotAllowed:'Microphone permission was not given. Tap the lock icon in the address bar, allow the microphone, then try again. Or type the question.',
+ micNoSpeech:'No voice was heard. Tap the mic and speak close to the phone.',
+ micNetwork:'The microphone needs internet and the connection failed. Check your internet and try again, or type the question.',
+ micAudio:'No microphone was found on this device. Please type the question.',
+ micLang:'Urdu listening is not supported on this phone, so listening in English now — please speak in English.',
+ micGeneric:'The microphone stopped. Tap it and try again, or type the question.',
+ micOpening:'Opening the microphone…',copyLink:'Copy link',linkCopied:'Link copied ✓ — paste it in Chrome',
+ urVoiceNo:'No Urdu voice on this phone, so the explanation will be read in the available voice.',
  voiceAsk:'🎤 Ask by voice',vtTitle:'Math Voice Tutor',vtTypeHere:'Type your question here…',vtSend:'Send',vtClose:'✕ Close',
  foot:'Every answer is checked by putting it back into the question. For word problems, first write them as an equation.'},
 ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClass:'Apni class chuno',
@@ -2551,6 +2561,15 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  liveHint:'Type karte raho — jawab khud update hoga',
  listen:'🔊 Sunao',stop:'⏹ Roko',speak:'🎤 Bol kar likho',listening:'🎤 Sun raha hun… boliye',
  voiceNo:'Is phone/browser par voice nahi chalti.',
+ micNoSR:'Is browser mein mic nahi chalta. Ye page Chrome mein kholein — neeche tap karke link copy kar lein.',
+ micNotAllowed:'Mic ki ijazat nahi mili. Address bar mein lock wale nishan par tap karke mic allow karein, phir dobara try karein. Ya sawal likh dein.',
+ micNoSpeech:'Awaz nahi ayi. Mic dabakar phone ke qareeb boliye.',
+ micNetwork:'Mic ke liye internet chahiye aur connection nahi mila. Internet check karke dobara try karein, ya sawal likh dein.',
+ micAudio:'Is phone mein mic nahi mila. Sawal likh kar de dijiye.',
+ micLang:'Is phone par Urdu sunna support nahi hota, is liye ab English mein sun raha hun — English mein boliye.',
+ micGeneric:'Mic ruk gaya. Dobara dabakar try karein, ya sawal likh dein.',
+ micOpening:'Mic khul raha hai…',copyLink:'Link copy karo',linkCopied:'Link copy ho gaya ✓ — Chrome mein paste kar dein',
+ urVoiceNo:'Is phone par Urdu awaz nahi mili, is liye wazahat mojooda awaz mein parhi jayegi.',
  voiceAsk:'🎤 Bol kar sawal poochho',vtTitle:'Math Voice Tutor',vtTypeHere:'Sawal yahan likho…',vtSend:'Bhejo',vtClose:'✕ Band karo',
  foot:'Har jawab ko wapas sawal mein rakh kar check kiya jata hai. Lafzi sawal (word problem) ko pehle equation ki shakal mein likho.'}};
 const t=k=>(STR[LANG]&&STR[LANG][k])||STR.en[k]||k;
@@ -3652,6 +3671,85 @@ function speechClean(txt){
   x=x.replace(/[()[\]{}|]/g,' ');
   x=x.replace(/\s+/g,' ').trim();
   return x}
+
+/* ===== Voice madadgar: awaz chunna + mic har error ke sath ===== */
+const SR_CTOR=()=>window.SpeechRecognition||window.webkitSpeechRecognition||null;
+let micLangFallback=false, urVoiceWarned=false, voicesCache=[];
+function loadVoices(){
+  try{voicesCache=speechSynthesis.getVoices()||[]}catch(e){voicesCache=[]}
+  return voicesCache}
+try{if('speechSynthesis' in window){
+  loadVoices();
+  if(speechSynthesis.addEventListener)
+    speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  else speechSynthesis.onvoiceschanged=loadVoices}}catch(e){}
+function pickVoice(){
+  const vs=voicesCache.length?voicesCache:loadVoices();
+  const want=LANG==='ur'?'ur':'en';
+  return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want))||
+    vs.find(v=>v.default)||vs[0]||null}
+function hasUrVoice(){
+  const vs=voicesCache.length?voicesCache:loadVoices();
+  return vs.some(v=>v.lang&&v.lang.toLowerCase().startsWith('ur'))}
+function micErrKey(code){
+  return {'not-allowed':'micNotAllowed','service-not-allowed':'micNotAllowed',
+    'no-speech':'micNoSpeech','network':'micNetwork','audio-capture':'micAudio',
+    'language-not-supported':'micLang'}[code]||'micGeneric'}
+/* Mic chalao: interim alfaaz live, har error ka asaan message,
+   ur-PK support na ho to khud en-US par dobara try. */
+function startMic(opts){
+  const SR=SR_CTOR();
+  if(!SR){opts.onError&&opts.onError('micNoSR');return null}
+  let lang=(LANG==='ur'&&!micLangFallback)?'ur-PK':'en-US';
+  let triedFallback=micLangFallback||lang==='en-US';
+  const attempt=()=>{
+    let rec;try{rec=new SR()}catch(e){opts.onError&&opts.onError('micGeneric');return null}
+    rec.lang=lang;rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+    let started=false,finished=false;
+    const watchdog=setTimeout(()=>{if(!started&&!finished)
+      opts.onStatus&&opts.onStatus(t('micOpening'))},1000);
+    const finish=()=>{finished=true;clearTimeout(watchdog)};
+    rec.onstart=()=>{started=true;clearTimeout(watchdog);
+      opts.onStatus&&opts.onStatus(t('listening'))};
+    rec.onresult=e=>{
+      let interim='',final='';
+      const res=e.results||[];
+      for(let i=e.resultIndex||0;i<res.length;i++){
+        const tr=res[i]&&res[i][0]?res[i][0].transcript:'';
+        if(res[i]&&res[i].isFinal)final+=tr;else interim+=tr}
+      if(interim&&opts.onInterim)opts.onInterim(interim);
+      if(final){finish();opts.onText&&opts.onText(final.trim())}};
+    rec.onerror=e=>{
+      const code=e&&e.error?e.error:'';
+      if(code==='aborted'){finish();opts.onDone&&opts.onDone();return}
+      if(code==='language-not-supported'&&!triedFallback){
+        triedFallback=true;micLangFallback=true;lang='en-US';finish();
+        opts.onStatus&&opts.onStatus(t('micLang'));
+        attempt();return}
+      finish();opts.onError&&opts.onError(micErrKey(code))};
+    rec.onend=()=>{if(!finished){finish();opts.onDone&&opts.onDone()}};
+    try{rec.start()}catch(e){finish();opts.onError&&opts.onError('micGeneric');return null}
+    if(opts.onRec)opts.onRec(rec);
+    return rec};
+  return attempt()}
+function copyPageLink(btn){
+  const url=location.href;
+  const done=()=>{if(btn)btn.textContent=t('linkCopied')};
+  try{navigator.clipboard.writeText(url).then(done,()=>{
+    const ta=document.createElement('textarea');ta.value=url;
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}ta.remove();done()})}
+  catch(e){done()}}
+function micMsgBox(parent,msgKey){
+  let box=parent.querySelector('.mic-msg');
+  if(!box){box=document.createElement('div');box.className='mic-msg';parent.appendChild(box)}
+  box.innerHTML='';
+  const span=document.createElement('span');span.textContent=t(msgKey);box.appendChild(span);
+  if(msgKey==='micNoSR'){
+    const b=document.createElement('button');b.type='button';b.textContent=t('copyLink');
+    b.addEventListener('click',()=>copyPageLink(b));box.appendChild(b)}
+  return box}
+
 let speakingBtn=null;
 function stopSpeak(){
   try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
@@ -3667,9 +3765,11 @@ function toggleSpeak(out,btn){
   if(!text)return;
   const chunks=text.match(/[^.!?\n]+[.!?]?/g)||[text];
   const langCode=LANG==='ur'?'ur-PK':'en-US';
-  let voice=null;
-  try{const vs=speechSynthesis.getVoices();
-    voice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG==='ur'?'ur':'en'))||null}catch(e){}
+  const voice=pickVoice();
+  if(LANG==='ur'&&!hasUrVoice()&&!urVoiceWarned){urVoiceWarned=true;
+    let m=out.querySelector('.voice-msg');
+    if(!m){m=document.createElement('div');m.className='voice-msg';out.prepend(m)}
+    m.textContent=t('urVoiceNo')}
   speakingBtn=btn;btn.textContent=t('stop');btn.classList.add('speaking');
   chunks.forEach((c,i)=>{
     const u=new SpeechSynthesisUtterance(c.trim());
@@ -3707,8 +3807,6 @@ function spokenToMath(txt){
   x=x.replace(/(\d)\s+(x|y|z)\b/g,'$1$2');
   return x}
 function addMicButtons(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return; /* support nahi to mic button hi nahi — app aaram se chale */
   document.querySelectorAll('.panel').forEach(panel=>{
     const inp=panel.querySelector('input.math-in,textarea.math-in,input.tin,textarea.tin');
     if(!inp||inp.dataset.mic)return;
@@ -3719,18 +3817,31 @@ function addMicButtons(){
     btn.type='button';btn.className='mic-btn';btn.textContent=t('speak');
     btn.setAttribute('aria-label',t('speak'));
     row.appendChild(btn);
+    const status=document.createElement('div');status.className='mic-status';
+    status.setAttribute('aria-live','polite');
+    row.parentNode.insertBefore(status,row.nextSibling);
+    let rec=null;
+    const reset=()=>{btn.classList.remove('listening');btn.textContent=t('speak')};
     btn.addEventListener('click',()=>{
-      let rec;try{rec=new SR()}catch(e){return}
-      rec.lang=LANG==='ur'?'ur-PK':'en-US';
-      rec.interimResults=false;rec.maxAlternatives=1;
+      if(btn.classList.contains('listening')){
+        try{if(rec)rec.abort()}catch(e){}reset();status.textContent='';return}
+      /* foran feedback — mic khulne ka intezaar khamoshi mein nahi */
       btn.classList.add('listening');btn.textContent=t('listening');
-      const done=()=>{btn.classList.remove('listening');btn.textContent=t('speak')};
-      rec.onresult=e=>{
-        const said=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
-        const math=spokenToMath(said);
-        if(math){inp.value=math;inp.focus();run(panel.id.slice(6))}};
-      rec.onerror=done;rec.onend=done;
-      try{rec.start()}catch(e){done()}})})}
+      status.textContent=t('micOpening');
+      const old=row.parentNode.querySelector('.mic-msg');if(old)old.remove();
+      rec=startMic({
+        onRec:r=>{rec=r},
+        onStatus:txt=>{status.textContent=txt},
+        onInterim:txt=>{status.textContent='🎤 '+txt},
+        onText:said=>{
+          reset();status.textContent='';
+          const math=spokenToMath(said);
+          if(math){inp.value=math;inp.focus();run(panel.id.slice(6))}},
+        onError:key=>{reset();status.textContent='';
+          micMsgBox(row.parentNode,key)},
+        onDone:()=>{reset();
+          if(status.textContent===t('micOpening')||status.textContent===t('listening'))
+            status.textContent=''}})})})}
 
 
 /* ===== Math Voice Tutor: bol kar sawal, step by step jawab ===== */
@@ -3748,17 +3859,28 @@ function vtBubble(who,text){
 function vtStatus(txt){try{const el=$('#vtStatus');if(el)el.textContent=txt}catch(e){}}
 function vtSay(text,thenListen){
   VT.lastSay=text;vtBubble('sys',text);vtStatus('');
-  const done=()=>{if(thenListen&&VT.open)vtListen()};
+  /* bolte hue mic band — apni awaz khud na sune */
+  try{if(VT.rec)VT.rec.abort()}catch(e){}
+  VT.listening=false;
+  const micBtn=$('#vtMic');if(micBtn)micBtn.classList.remove('listening');
+  let doneFired=false;
+  const done=()=>{if(doneFired)return;doneFired=true;
+    if(thenListen&&VT.open)vtListen()};
   if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){done();return}
+  if(LANG==='ur'&&!hasUrVoice()&&!urVoiceWarned){urVoiceWarned=true;
+    vtBubble('sys',t('urVoiceNo'))}
   try{speechSynthesis.cancel()}catch(e){}
   const chunks=String(text).match(/[^.!?]+[.!?]?/g)||[text];
-  let voice=null;
-  try{voice=speechSynthesis.getVoices().find(v=>v.lang&&
-    v.lang.toLowerCase().startsWith(LANG==='ur'?'ur':'en'))||null}catch(e){}
+  const voice=pickVoice();
+  /* kuch phones par onend kabhi nahi ata — safety timer se sunna
+     phir bhi khud shuru ho jaye */
+  const estMs=Math.min(30000,1500+String(text).length*95/Math.max(.5,VT.rate));
+  const safety=setTimeout(done,estMs);
+  const finish=()=>{clearTimeout(safety);done()};
   chunks.forEach((c,i)=>{
     const u=new SpeechSynthesisUtterance(c.trim());
     u.lang=LANG==='ur'?'ur-PK':'en-US';if(voice)u.voice=voice;u.rate=VT.rate;
-    if(i===chunks.length-1){u.onend=done;u.onerror=done}
+    if(i===chunks.length-1){u.onend=finish;u.onerror=finish}
     speechSynthesis.speak(u)})}
 function vtIntent(raw){
   const x=' '+String(raw||'').toLowerCase().trim()+' ';
@@ -3895,26 +4017,30 @@ function vtHandle(raw){
       return}}
   vtSolve(text)}
 function vtListen(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const btn=$('#vtMic');
-  if(!SR){vtStatus(t('voiceNo'));return}
   if(VT.listening)return;
-  let rec;try{rec=new SR()}catch(e){vtStatus(t('voiceNo'));return}
-  VT.rec=rec;VT.listening=true;
-  rec.lang=LANG==='ur'?'ur-PK':'en-US';rec.interimResults=false;rec.maxAlternatives=1;
-  if(btn){btn.classList.add('listening');btn.textContent='🎤'}
-  vtStatus(t('listening'));
-  const done=()=>{VT.listening=false;
-    if(btn){btn.classList.remove('listening');btn.textContent='🎤'}vtStatus('')};
-  rec.onresult=e=>{const said=e.results&&e.results[0]&&e.results[0][0]
-    ?e.results[0][0].transcript:'';done();if(said)vtHandle(said)};
-  rec.onerror=e=>{done();
-    if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'))
-      vtSay(LANG==='ur'
-        ?'Mic ki ijazat nahi mili. Browser ki setting mein mic allow karein, ya sawal neeche likh kar de dijiye.'
-        :'Microphone permission was not given. Please allow the microphone in browser settings, or type the question below.',false)};
-  rec.onend=done;
-  try{rec.start()}catch(e){done()}}
+  if(!SR_CTOR()){
+    vtStatus(t('micNoSR'));
+    const log=$('#vtLog');
+    if(log&&!log.querySelector('.mic-msg'))micMsgBox(log,'micNoSR');
+    return}
+  VT.listening=true;
+  if(btn)btn.classList.add('listening');
+  vtStatus(t('micOpening'));
+  const reset=()=>{VT.listening=false;
+    if(btn)btn.classList.remove('listening')};
+  startMic({
+    onRec:r=>{VT.rec=r},
+    onStatus:txt=>vtStatus(txt),
+    onInterim:txt=>vtStatus('🎤 '+txt),
+    onText:said=>{reset();vtStatus('');if(said)vtHandle(said)},
+    onError:key=>{reset();vtStatus(t(key));
+      if(key==='micNoSR'||key==='micNotAllowed'||key==='micNetwork'){
+        const log=$('#vtLog');if(log)micMsgBox(log,key)}},
+    onDone:()=>{reset();
+      const st=$('#vtStatus');
+      if(st&&(st.textContent===t('micOpening')||st.textContent===t('listening')))
+        vtStatus('')}})}
 function vtOpen(){
   VT.open=true;VT.state='awaitQ';
   const ov=$('#voiceTutor');if(ov)ov.hidden=false;
@@ -3924,11 +4050,11 @@ function vtOpen(){
     $('#vtClose').textContent=t('vtClose');
     document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
       b.textContent=b.dataset['cmd'+(LANG==='ur'?'Ur':'En')]||b.textContent})}catch(e){}
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR&&!('speechSynthesis' in window)){
-    vtBubble('sys',t('voiceNo')+' '+(LANG==='ur'
+  if(!SR_CTOR()){
+    vtBubble('sys',t('micNoSR')+' '+(LANG==='ur'
       ?'Sawal neeche likh kar de dijiye, main step by step samjha dunga.'
       :'Type your question below and I will explain it step by step.'));
+    const log=$('#vtLog');if(log)micMsgBox(log,'micNoSR');
     return}
   vtSay(LANG==='ur'
     ?'Assalam o alaikum! Main aap ka Math Voice Tutor hun. Apna math ka sawal boliye.'
@@ -4054,6 +4180,11 @@ function mount(){
     rzT=setTimeout(()=>{if(current==='graph'&&done.graph)run('graph',{record:false})},250)});
   goHome()}
 mount();
+try{const tt=document.createElement('button');tt.id='toTop';tt.type='button';
+  tt.textContent='↑';tt.setAttribute('aria-label','Top');
+  tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.body.appendChild(tt);
+  addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true})}catch(e){}
 
 </script>
 </body></html>
