@@ -499,6 +499,92 @@ body{background:
 @media (prefers-reduced-motion:reduce){
   .mic-btn.listening,.vt-mic.listening,.vt-mic.speaking,.mic-status::before{animation:none!important}}
 
+/* ===== Voice Tutor screen-fit + mic halat wazeh (Khan ki screenshot) =====
+   Overlay 100dvh flex: header fit, chat flex:1 scroll, controls hamesha
+   screen ke andar safe-area ke sath. Har mic halat ka alag rang/harkat. */
+#voiceTutor{height:100dvh;max-height:100dvh;width:100%;max-width:100dvw;
+  overflow:hidden;overscroll-behavior:contain}
+.vt-head{flex:0 0 auto;min-width:0;max-width:100%}
+.vt-head h2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal;
+  line-height:1.2}
+.vt-close{flex:0 1 auto;min-width:0;max-width:46%;white-space:normal;
+  line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.vt-log{flex:1 1 auto;min-height:0;min-width:0;max-width:760px}
+.vt-controls{flex:0 1 auto;min-height:0;min-width:0;width:100%;max-width:760px;
+  margin:0 auto;display:flex;flex-direction:column;overflow-y:auto;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.vt-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:8px;min-height:34px;padding:4px 12px 0;font-size:1rem}
+.vt-status-txt{min-width:0;overflow-wrap:anywhere;text-align:center}
+.vt-clock{font-variant-numeric:tabular-nums;font-weight:800;color:#047857;
+  min-width:2.6em;text-align:left}
+.vt-clock:empty{display:none}
+.vt-spin{display:none;width:20px;height:20px;flex:0 0 auto;border-radius:50%;
+  border:3px solid #FDE68A;border-top-color:#D97706;
+  animation:vtSpin .8s linear infinite}
+@keyframes vtSpin{to{transform:rotate(360deg)}}
+.vt-bars{display:none;align-items:flex-end;gap:3px;height:22px;flex:0 0 auto}
+.vt-bars i{width:5px;border-radius:3px;background:#059669;height:30%;
+  animation:vtBar .7s ease-in-out infinite}
+.vt-bars i:nth-child(2){animation-delay:.12s}.vt-bars i:nth-child(3){animation-delay:.24s}
+.vt-bars i:nth-child(4){animation-delay:.36s}.vt-bars i:nth-child(5){animation-delay:.48s}
+@keyframes vtBar{0%,100%{height:25%}50%{height:100%}}
+.vt-live{min-height:0;padding:0 16px;text-align:center;font-size:1.25rem;
+  font-weight:800;color:#065F46;line-height:1.35;overflow-wrap:anywhere}
+.vt-live:empty{display:none}
+/* mic halaten: band=indigo, khul raha=peela, sun raha=hara, bol raha=violet, error=laal */
+.vt-mic{background:linear-gradient(145deg,#4F46E5,#7C3AED);
+  box-shadow:0 18px 34px -15px rgba(124,58,237,.95),inset 0 2px 0 rgba(255,255,255,.45)}
+#voiceTutor.st-opening .vt-mic{background:linear-gradient(145deg,#F59E0B,#D97706);
+  box-shadow:0 18px 34px -15px rgba(217,119,6,.95),inset 0 2px 0 rgba(255,255,255,.45);
+  animation:micSpeak .9s ease-in-out infinite}
+#voiceTutor.st-opening .vt-spin{display:block}
+#voiceTutor.st-opening .vt-status{color:#B45309}
+#voiceTutor.st-listening .vt-mic{background:linear-gradient(145deg,#059669,#047857);
+  box-shadow:0 18px 34px -15px rgba(5,150,105,.95),inset 0 2px 0 rgba(255,255,255,.45);
+  animation:micRingGreen 1.2s ease-out infinite}
+@keyframes micRingGreen{0%{box-shadow:0 0 0 0 rgba(5,150,105,.5)}
+  70%{box-shadow:0 0 0 16px rgba(5,150,105,0)}100%{box-shadow:0 0 0 0 rgba(5,150,105,0)}}
+#voiceTutor.st-listening .vt-bars{display:flex}
+#voiceTutor.st-listening .vt-status{color:#047857}
+#voiceTutor.st-speaking .vt-status{color:#4338CA}
+#voiceTutor.st-error .vt-mic{background:linear-gradient(145deg,#DC2626,#991B1B);
+  box-shadow:0 18px 34px -15px rgba(220,38,38,.9),inset 0 2px 0 rgba(255,255,255,.45)}
+#voiceTutor.st-error .vt-status{color:#B91C1C}
+.vt-chips{max-width:100%}
+.vt-chips button{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.vt-type{flex:0 0 auto;padding-bottom:10px}
+.vt-type input{min-width:0}
+.vt-type button{min-width:0;overflow-wrap:anywhere}
+/* chhoti unchai wali screen: controls compact, likhne wala box kabhi na katay */
+@media (max-height:640px){
+  .vt-mic{width:62px;height:62px}.vt-mic .mic-svg{width:30px;height:30px}
+  .vt-status{min-height:28px;font-size:.92rem}
+  .vt-live{font-size:1.05rem}
+  .vt-mic-hint{display:none}
+  .vt-chips{padding:5px 10px 4px}.vt-chips button{min-height:40px;padding:5px 11px}
+  .vt-bubble{font-size:.95rem;padding:8px 11px}
+  .vt-head{padding:7px 10px}.vt-close{min-height:40px}
+}
+/* tool mic chip ki halaten bhi wazeh */
+.mic-btn.opening{border-color:transparent;color:#fff;
+  background:linear-gradient(120deg,#F59E0B,#D97706)}
+.mic-btn.listening{background:linear-gradient(120deg,#059669,#047857);
+  animation:micRingGreen 1.2s ease-out infinite}
+.mic-btn.mic-error{border-color:transparent;color:#fff;
+  background:linear-gradient(120deg,#DC2626,#991B1B)}
+.mic-status .vt-spin,.mic-status .vt-bars{display:none}
+.mic-status.st-opening .vt-spin{display:block;width:16px;height:16px}
+.mic-status.st-listening .vt-bars{display:flex;height:18px}
+.mic-status.st-listening{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.mic-status.st-listening::before{background:#059669}
+.mic-status.st-error{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+.mic-status.st-error::before{background:#DC2626;animation:none}
+.mic-clock{font-variant-numeric:tabular-nums;font-weight:800}
+@media (prefers-reduced-motion:reduce){
+  .vt-spin,.vt-bars i,#voiceTutor.st-opening .vt-mic,
+  #voiceTutor.st-listening .vt-mic,.mic-btn.listening{animation:none!important}}
+
 }
 </style>
 
@@ -518,7 +604,9 @@ body{background:
 <div class="vt-head"><h2 id="vtTitle">Math Voice Tutor</h2>
 <button type="button" class="vt-close" id="vtClose">✕ Band karo</button></div>
 <div class="vt-log" id="vtLog" aria-live="polite"></div>
-<div class="vt-status" id="vtStatus"></div>
+<div class="vt-controls">
+<div class="vt-status" id="vtStatus" aria-live="polite"><span class="vt-spin" aria-hidden="true"></span><span class="vt-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="vt-status-txt" id="vtStatusTxt"></span><span class="vt-clock" id="vtClock"></span></div>
+<div class="vt-live" id="vtLive" aria-live="polite"></div>
 <div class="vt-mic-wrap"><button type="button" class="vt-mic" id="vtMic" aria-label="Boliye / Speak" aria-pressed="false"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></button>
 <div class="vt-mic-hint" id="vtMicHint">Mic dabao aur boliye</div></div>
 <div class="vt-chips">
@@ -530,6 +618,7 @@ body{background:
 </div>
 <div class="vt-type"><input id="vtType" type="text" autocomplete="off" placeholder="Sawal yahan likho…">
 <button type="button" id="vtSend">Bhejo</button></div>
+</div>
 </div>
 
 <script>
@@ -2763,7 +2852,8 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  micAudio:'No microphone was found on this device. Please type the question.',
  micLang:'Urdu listening is not supported on this phone, so listening in English now — please speak in English.',
  micGeneric:'The microphone stopped. Tap it and try again, or type the question.',
- micOpening:'Opening the microphone…',copyLink:'Copy link',linkCopied:'Link copied ✓ — paste it in Chrome',
+ micOpening:'Opening the microphone…',micAllow:'If a permission box appears, tap Allow…',
+ micTimeout:'The microphone did not open. It does not work in this browser — please open this page in Chrome. Tap below to copy the link, or type the question.',copyLink:'Copy link',linkCopied:'Link copied ✓ — paste it in Chrome',
  urVoiceNo:'No Urdu voice on this phone, so the explanation will be read in the available voice.',
  voiceAsk:'Ask by voice',vtTitle:'Math Voice Tutor',vtTypeHere:'Type your question here…',vtSend:'Send',vtClose:'✕ Close',
  foot:'Every answer is checked by putting it back into the question. For word problems, first write them as an equation.'},
@@ -2787,7 +2877,8 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  micAudio:'Is phone mein mic nahi mila. Sawal likh kar de dijiye.',
  micLang:'Is phone par Urdu sunna support nahi hota, is liye ab English mein sun raha hun — English mein boliye.',
  micGeneric:'Mic ruk gaya. Dobara dabakar try karein, ya sawal likh dein.',
- micOpening:'Mic khul raha hai…',copyLink:'Link copy karo',linkCopied:'Link copy ho gaya ✓ — Chrome mein paste kar dein',
+ micOpening:'Mic khul raha hai…',micAllow:'Agar ijazat wala box aye to Allow dabayein…',
+ micTimeout:'Mic nahi khula. Is browser mein mic nahi chalta — ye page Chrome mein kholein. Neeche tap karke link copy kar lein, ya sawal likh dein.',copyLink:'Link copy karo',linkCopied:'Link copy ho gaya ✓ — Chrome mein paste kar dein',
  urVoiceNo:'Is phone par Urdu awaz nahi mili, is liye wazahat mojooda awaz mein parhi jayegi.',
  voiceAsk:'Bol kar sawal poochho',vtTitle:'Math Voice Tutor',vtTypeHere:'Sawal yahan likho…',vtSend:'Bhejo',vtClose:'✕ Band karo',
  foot:'Har jawab ko wapas sawal mein rakh kar check kiya jata hai. Lafzi sawal (word problem) ko pehle equation ki shakal mein likho.'}};
@@ -3928,12 +4019,26 @@ function startMic(opts){
     let rec;try{rec=new SR()}catch(e){opts.onError&&opts.onError('micGeneric');return null}
     rec.lang=lang;rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
     let started=false,finished=false;
-    const watchdog=setTimeout(()=>{if(!started&&!finished)
-      opts.onStatus&&opts.onStatus(t('micOpening'))},1000);
-    const finish=()=>{finished=true;clearTimeout(watchdog)};
-    rec.onstart=()=>{started=true;clearTimeout(watchdog);
+    /* halat foran wazeh: khul raha hai (peela ghoomta ishara) */
+    if(opts.onState)opts.onState('opening');
+    opts.onStatus&&opts.onStatus(t('micOpening'));
+    /* 1s tak na khule to ijazat (Allow) ka ishara */
+    const allowHint=setTimeout(()=>{if(!started&&!finished)
+      opts.onStatus&&opts.onStatus(t('micOpening')+' '+t('micAllow'))},1000);
+    /* 3s tak onstart na aye to atka mat rakho — WebView mein mic aksar
+       start hi nahi hota. Band karke wazeh message + Chrome ka rasta. */
+    const watchdog=setTimeout(()=>{if(!started&&!finished){
+      finished=true;clearTimeout(allowHint);
+      try{rec.abort()}catch(e){}
+      if(opts.onState)opts.onState('error');
+      opts.onError&&opts.onError('micTimeout')}},3000);
+    const finish=()=>{finished=true;clearTimeout(watchdog);clearTimeout(allowHint)};
+    rec.onstart=()=>{if(finished)return;started=true;
+      clearTimeout(watchdog);clearTimeout(allowHint);
+      if(opts.onState)opts.onState('listening');
       opts.onStatus&&opts.onStatus(t('listening'))};
     rec.onresult=e=>{
+      if(finished)return;
       let interim='',final='';
       const res=e.results||[];
       for(let i=e.resultIndex||0;i<res.length;i++){
@@ -3942,15 +4047,18 @@ function startMic(opts){
       if(interim&&opts.onInterim)opts.onInterim(interim);
       if(final){finish();opts.onText&&opts.onText(final.trim())}};
     rec.onerror=e=>{
+      if(finished)return;
       const code=e&&e.error?e.error:'';
       if(code==='aborted'){finish();opts.onDone&&opts.onDone();return}
       if(code==='language-not-supported'&&!triedFallback){
         triedFallback=true;micLangFallback=true;lang='en-US';finish();
         opts.onStatus&&opts.onStatus(t('micLang'));
         attempt();return}
-      finish();opts.onError&&opts.onError(micErrKey(code))};
+      finish();if(opts.onState)opts.onState('error');
+      opts.onError&&opts.onError(micErrKey(code))};
     rec.onend=()=>{if(!finished){finish();opts.onDone&&opts.onDone()}};
-    try{rec.start()}catch(e){finish();opts.onError&&opts.onError('micGeneric');return null}
+    try{rec.start()}catch(e){finish();if(opts.onState)opts.onState('error');
+      opts.onError&&opts.onError('micGeneric');return null}
     if(opts.onRec)opts.onRec(rec);
     return rec};
   return attempt()}
@@ -3970,7 +4078,7 @@ function micMsgBox(parent,msgKey){
   ic.innerHTML=MIC_SVG;box.appendChild(ic);
   const span=document.createElement('span');span.className='mic-msg-txt';
   span.textContent=t(msgKey);box.appendChild(span);
-  if(msgKey==='micNoSR'){
+  if(msgKey==='micNoSR'||msgKey==='micTimeout'){
     const b=document.createElement('button');b.type='button';b.textContent=t('copyLink');
     b.addEventListener('click',()=>copyPageLink(b));box.appendChild(b)}
   return box}
@@ -4046,34 +4154,63 @@ function addMicButtons(){
     const status=document.createElement('div');status.className='mic-status';
     status.setAttribute('aria-live','polite');
     row.parentNode.insertBefore(status,row.nextSibling);
-    let rec=null;
-    const reset=()=>{btn.classList.remove('listening');btn.innerHTML=micBtnHTML(t('speak'));
+    let rec=null,clockT=null,secs=0,chipState='idle';
+    const statusSet=(state,txt)=>{
+      status.className='mic-status'+(state?' st-'+state:'');
+      status.innerHTML='';
+      if(!txt)return;
+      const spin=document.createElement('span');spin.className='vt-spin';
+      spin.setAttribute('aria-hidden','true');status.appendChild(spin);
+      const bars=document.createElement('span');bars.className='vt-bars';
+      bars.setAttribute('aria-hidden','true');
+      bars.innerHTML='<i></i><i></i><i></i><i></i><i></i>';status.appendChild(bars);
+      const tx=document.createElement('span');tx.textContent=txt;status.appendChild(tx);
+      if(state==='listening'){const ck=document.createElement('span');
+        ck.className='mic-clock';ck.textContent='0:00';status.appendChild(ck)}};
+    const stopClock=()=>{if(clockT){clearInterval(clockT);clockT=null}};
+    const reset=()=>{stopClock();chipState='idle';
+      btn.classList.remove('listening','opening','mic-error');
+      btn.innerHTML=micBtnHTML(t('speak'));
       btn.setAttribute('aria-pressed','false')};
     btn.addEventListener('click',()=>{
-      if(btn.classList.contains('listening')){
-        try{if(rec)rec.abort()}catch(e){}reset();status.textContent='';return}
-      /* foran feedback — mic khulne ka intezaar khamoshi mein nahi */
-      btn.classList.add('listening');btn.innerHTML=micBtnHTML(t('micStop'));
+      if(chipState==='opening'||chipState==='listening'){
+        try{if(rec)rec.abort()}catch(e){}reset();statusSet('','');return}
+      /* foran feedback — peela 'khul raha hai', hara 'sun raha hun' */
+      chipState='opening';
+      btn.classList.add('opening');btn.innerHTML=micBtnHTML(t('micStop'));
       btn.setAttribute('aria-pressed','true');
-      status.textContent=t('micOpening');
+      statusSet('opening',t('micOpening'));
       const old=row.parentNode.querySelector('.mic-msg');if(old)old.remove();
       rec=startMic({
         onRec:r=>{rec=r},
-        onStatus:txt=>{status.textContent=txt},
-        onInterim:txt=>{status.textContent=txt},
+        onState:st=>{
+          if(st==='opening'){chipState='opening';
+            btn.classList.add('opening');btn.classList.remove('listening')}
+          else if(st==='listening'){chipState='listening';secs=0;
+            btn.classList.remove('opening');btn.classList.add('listening');
+            stopClock();clockT=setInterval(()=>{secs++;
+              const ck=status.querySelector('.mic-clock');
+              if(ck)ck.textContent=Math.floor(secs/60)+':'+
+                String(secs%60).padStart(2,'0')},1000)}
+          else if(st==='error'){chipState='error';
+            btn.classList.remove('opening','listening');
+            btn.classList.add('mic-error')}},
+        onStatus:txt=>statusSet(chipState,txt),
+        onInterim:txt=>statusSet('listening',txt),
         onText:said=>{
-          reset();status.textContent='';
+          reset();statusSet('','');
           const math=spokenToMath(said);
           if(math){inp.value=math;inp.focus();run(panel.id.slice(6))}},
-        onError:key=>{reset();status.textContent='';
+        onError:key=>{const lbl=t('speak');reset();
+          btn.classList.add('mic-error');
+          setTimeout(()=>btn.classList.remove('mic-error'),2500);
+          statusSet('error',t(key));
           micMsgBox(row.parentNode,key)},
-        onDone:()=>{reset();
-          if(status.textContent===t('micOpening')||status.textContent===t('listening'))
-            status.textContent=''}})})})}
+        onDone:()=>{reset();statusSet('','')}})})})}
 
 
 /* ===== Math Voice Tutor: bol kar sawal, step by step jawab ===== */
-const VT={open:false,state:'idle',steps:[],idx:0,answer:'',toolId:null,rate:0.95,lastSay:'',rec:null,listening:false};
+const VT={open:false,state:'idle',steps:[],idx:0,answer:'',toolId:null,rate:0.95,lastSay:'',rec:null,listening:false,micState:'idle',clockT:null,secs:0};
 function vtStrip(html){
   return String(html||'').replace(/<sup>([^<]*)<\/sup>/g,'^$1')
     .replace(/<sub>([^<]*)<\/sub>/g,'_$1').replace(/<[^>]+>/g,' ')
@@ -4084,21 +4221,47 @@ function vtBubble(who,text){
     const d=document.createElement('div');
     d.className='vt-bubble '+(who==='me'?'vt-me':'vt-sys');
     d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}catch(e){}}
-function vtStatus(txt){try{const el=$('#vtStatus');if(el)el.textContent=txt}catch(e){}}
+function vtStatus(txt){try{const el=$('#vtStatusTxt')||$('#vtStatus');
+  if(el)el.textContent=txt}catch(e){}}
+/* Mic ki halat dekhte hi samajh aye: rang + harkat + alfaaz + waqt */
+function vtSetState(state,txt){
+  const prevState=VT.micState;VT.micState=state;
+  const ov=$('#voiceTutor'),btn=$('#vtMic'),hint=$('#vtMicHint'),
+        live=$('#vtLive'),clock=$('#vtClock');
+  if(ov){ov.classList.remove('st-opening','st-listening','st-speaking','st-error');
+    if(state!=='idle')ov.classList.add('st-'+state)}
+  if(btn){btn.classList.toggle('listening',state==='listening');
+    btn.classList.toggle('speaking',state==='speaking');
+    btn.setAttribute('aria-pressed',
+      String(state==='opening'||state==='listening'))}
+  if(VT.clockT&&state!=='listening'){clearInterval(VT.clockT);VT.clockT=null}
+  if(clock&&state!=='listening')clock.textContent='';
+  if(state==='listening'&&prevState!=='listening'){VT.secs=0;
+    if(clock)clock.textContent='0:00';
+    if(!VT.clockT)VT.clockT=setInterval(()=>{VT.secs++;
+      const c=$('#vtClock');if(c)c.textContent=
+        Math.floor(VT.secs/60)+':'+String(VT.secs%60).padStart(2,'0')},1000)}
+  if(live&&state!=='listening')live.textContent='';
+  const def={opening:t('micOpening'),listening:t('listening'),
+    speaking:t('vtSpeaking'),idle:t('vtTapMic'),error:''}[state];
+  vtStatus(txt!==undefined?txt:def);
+  if(hint)hint.textContent=state==='listening'
+    ?(LANG==='ur'?'Sun raha hun — boliye, rokne ke liye mic dabayein'
+                 :'Listening — speak, tap the mic to stop')
+    :state==='opening'
+    ?(LANG==='ur'?'Mic khul raha hai, zara intezaar…':'Opening the mic, please wait…')
+    :t('vtTapMic')}
 function vtSay(text,thenListen){
   VT.lastSay=text;vtBubble('sys',text);vtStatus('');
   /* bolte hue mic band — apni awaz khud na sune */
   try{if(VT.rec)VT.rec.abort()}catch(e){}
   VT.listening=false;
   const micBtn=$('#vtMic');
-  if(micBtn){micBtn.classList.remove('listening');micBtn.classList.add('speaking');
-    micBtn.setAttribute('aria-pressed','false')}
-  vtStatus(t('vtSpeaking'));
+  vtSetState('speaking');
   let doneFired=false;
   const done=()=>{if(doneFired)return;doneFired=true;
-    if(micBtn)micBtn.classList.remove('speaking');
     if(thenListen&&VT.open)vtListen();
-    else if(VT.open)vtStatus(t('vtTapMic'))};
+    else if(VT.open)vtSetState('idle')};
   if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){done();return}
   if(LANG==='ur'&&!hasUrVoice()&&!urVoiceWarned){urVoiceWarned=true;
     vtBubble('sys',t('urVoiceNo'))}
@@ -4253,29 +4416,32 @@ function vtListen(){
   const btn=$('#vtMic');
   if(VT.listening)return;
   if(!SR_CTOR()){
-    vtStatus(t('micNoSR'));
+    vtSetState('error',t('micNoSR'));
     const log=$('#vtLog');
     if(log&&!log.querySelector('.mic-msg'))micMsgBox(log,'micNoSR');
     return}
   VT.listening=true;
-  if(btn){btn.classList.add('listening');btn.classList.remove('speaking');
-    btn.setAttribute('aria-pressed','true')}
-  vtStatus(t('micOpening'));
-  const reset=()=>{VT.listening=false;
-    if(btn){btn.classList.remove('listening');
-      btn.setAttribute('aria-pressed','false')}};
+  vtSetState('opening');
+  const reset=()=>{VT.listening=false};
   startMic({
     onRec:r=>{VT.rec=r},
-    onStatus:txt=>vtStatus(txt),
-    onInterim:txt=>vtStatus(txt),
-    onText:said=>{reset();vtStatus('');if(said)vtHandle(said)},
-    onError:key=>{reset();vtStatus(t(key));
-      if(key==='micNoSR'||key==='micNotAllowed'||key==='micNetwork'){
+    onState:st=>{
+      if(st==='opening')vtSetState('opening');
+      else if(st==='listening')vtSetState('listening');
+      else if(st==='error')vtSetState('error')},
+    onStatus:txt=>{if(VT.micState==='opening'||VT.micState==='listening')
+      vtStatus(txt)},
+    onInterim:txt=>{vtSetState('listening');
+      const live=$('#vtLive');if(live)live.textContent=txt},
+    onText:said=>{reset();vtSetState('idle');
+      if(said)vtHandle(said)},
+    onError:key=>{reset();vtSetState('error',t(key));
+      if(key==='micTimeout'||key==='micNoSR'||key==='micNotAllowed'||
+         key==='micNetwork'||key==='micAudio'){
         const log=$('#vtLog');if(log)micMsgBox(log,key)}},
     onDone:()=>{reset();
-      const st=$('#vtStatus');
-      if(st&&(st.textContent===t('micOpening')||st.textContent===t('listening')))
-        vtStatus('')}})}
+      if(VT.micState==='opening'||VT.micState==='listening')
+        vtSetState('idle')}})}
 function vtOpen(){
   VT.open=true;VT.state='awaitQ';
   const ov=$('#voiceTutor');if(ov)ov.hidden=false;
@@ -4287,6 +4453,7 @@ function vtOpen(){
     document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
       b.textContent=b.dataset['cmd'+(LANG==='ur'?'Ur':'En')]||b.textContent})}catch(e){}
   if(!SR_CTOR()){
+    vtSetState('error',t('micNoSR'));
     vtBubble('sys',t('micNoSR')+' '+(LANG==='ur'
       ?'Sawal neeche likh kar de dijiye, main step by step samjha dunga.'
       :'Type your question below and I will explain it step by step.'));
@@ -4298,7 +4465,7 @@ function vtOpen(){
 function vtClose(){
   VT.open=false;VT.state='idle';
   try{if(VT.rec)VT.rec.abort()}catch(e){}
-  VT.listening=false;stopSpeak();
+  VT.listening=false;stopSpeak();vtSetState('idle');
   const mb=$('#vtMic');if(mb){mb.classList.remove('listening','speaking');
     mb.setAttribute('aria-pressed','false')}
   const ov=$('#voiceTutor');if(ov)ov.hidden=true}
@@ -4345,9 +4512,7 @@ function mount(){
   $('#vtClose').addEventListener('click',vtClose);
   $('#vtMic').addEventListener('click',()=>{
     if(VT.listening){try{if(VT.rec)VT.rec.abort()}catch(e){}
-      VT.listening=false;const b=$('#vtMic');
-      if(b){b.classList.remove('listening');b.setAttribute('aria-pressed','false')}
-      vtStatus(t('vtTapMic'));return}
+      VT.listening=false;vtSetState('idle');return}
     stopSpeak();vtListen()});
   document.querySelectorAll('[data-vt-cmd]').forEach(b=>
     b.addEventListener('click',()=>vtHandle(b.dataset.vtCmd)));
