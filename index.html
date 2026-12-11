@@ -81,8 +81,9 @@ main.wrap{padding-block:10px 20px;display:grid;gap:10px}
 .recent{display:grid;gap:6px}
 .recent-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .recent-h h3{margin:0;font-size:.88rem;font-weight:700;color:var(--teal)}
-.clear-hist{border:1.5px solid var(--line);background:#fff;color:var(--err);border-radius:999px;
-  padding:6px 12px;font-weight:700;font-size:.84rem;min-height:40px}
+.clear-hist{border:1.5px solid #FECACA;background:#FEF2F2;color:#B91C1C;border-radius:999px;
+  padding:9px 18px;font-weight:800;font-size:.92rem;min-height:44px;cursor:pointer;flex:0 0 auto}
+.clear-hist:active{background:#FEE2E2;transform:scale(.97)}
 .hist-list{display:grid;gap:6px}
 .hist-item{display:grid;gap:1px;text-align:left;background:#fff;border:1.5px solid var(--line);
   border-radius:12px;padding:8px 12px;color:var(--ink);min-height:48px}
@@ -491,6 +492,9 @@ body{background:
   background:linear-gradient(180deg,#fff,#EEF2FF);
   box-shadow:0 6px 13px -11px rgba(79,70,229,.8)}
 .vt-chips button:active{background:#E0E7FF;transform:scale(.96)}
+.vt-chips button.vt-reset{border:1.5px dashed #FCA5A5;color:#B91C1C;
+  background:linear-gradient(180deg,#fff,#FEF2F2)}
+.vt-chips button.vt-reset:active{background:#FEE2E2}
 .vt-type input{border-color:#C7D2FE;border-radius:14px}
 .vt-type input:focus{box-shadow:0 0 0 4px rgba(129,140,248,.35);outline:none}
 .vt-type button{flex:0 0 auto;border-radius:14px;padding:0 17px;
@@ -594,6 +598,38 @@ body{background:
   .vt-spin,.vt-bars i,#voiceTutor.st-opening .vt-mic,
   #voiceTutor.st-listening .vt-mic,.mic-btn.listening{animation:none!important}}
 
+/* Photo se sawal */
+.photo-ask{background:linear-gradient(100deg,#0F766E,#2563EB)}
+#photoModal{position:fixed;inset:0;z-index:60;background:rgba(30,27,75,.55);
+  display:flex;align-items:flex-end;justify-content:center}
+#photoModal[hidden]{display:none!important}
+.photo-card{background:linear-gradient(180deg,#EEF2FF,#fff);width:100%;max-width:560px;
+  max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px;
+  padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -18px 40px -18px rgba(30,27,75,.7)}
+.photo-head{display:flex;align-items:center;gap:10px;min-width:0}
+.photo-head h2{flex:1 1 auto;min-width:0;margin:0;font-size:1.08rem;overflow-wrap:anywhere}
+.photo-close{flex:0 1 auto;min-width:0;max-width:46%;white-space:normal}
+.photo-hint{color:var(--muted);font-size:.9rem;margin:8px 0}
+.photo-prev{width:100%;max-height:240px;object-fit:contain;border-radius:14px;
+  border:1.5px solid #C7D2FE;background:#fff}
+.photo-status{font-weight:800;color:#4338CA;min-height:24px;margin:8px 0 4px;overflow-wrap:anywhere}
+.photo-bar-wrap{height:10px;border-radius:999px;background:#E0E7FF;overflow:hidden}
+.photo-bar{height:100%;width:0;border-radius:999px;transition:width .3s;
+  background:linear-gradient(90deg,#4F46E5,#DB2777)}
+.photo-text{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:64px;
+  border:1.5px solid #C7D2FE;border-radius:14px;resize:vertical;box-sizing:border-box}
+.photo-rest{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.photo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.photo-actions button{flex:1 1 140px;min-width:0;min-height:52px;border-radius:14px;
+  font:inherit;font-weight:800;cursor:pointer;overflow-wrap:anywhere}
+.photo-solve{border:0;color:#fff;background:linear-gradient(100deg,#059669,#047857);
+  box-shadow:0 12px 24px -13px rgba(5,150,105,.9)}
+.photo-again{border:1.5px solid #C7D2FE;background:#fff;color:#4338CA}
+.vt-chips button.vt-photo{border-color:#99F6E4;color:#0F766E;
+  background:linear-gradient(180deg,#fff,#F0FDF9)}
+@media print{#photoModal{display:none!important}}
+
 }
 </style>
 
@@ -625,12 +661,29 @@ body{background:
 <button type="button" data-vt-cmd="samjhao" data-cmd-ur="Samjhao" data-cmd-en="Explain">Samjhao</button>
 <button type="button" data-vt-cmd="misal do" data-cmd-ur="Misal do" data-cmd-en="Give an example">Misal do</button>
 <button type="button" data-vt-cmd="naya sawal" data-cmd-ur="Naya sawal" data-cmd-en="New question">Naya sawal</button>
+<button type="button" class="vt-photo" id="vtPhoto">📷 Photo se sawal</button>
+<button type="button" class="vt-reset" id="vtReset">↺ Nayi guftagu</button>
 </div>
 <div class="vt-type"><input id="vtType" type="text" autocomplete="off" placeholder="Sawal yahan likho…">
 <button type="button" id="vtSend">Bhejo</button></div>
 </div>
 </div>
 
+<input type="file" id="photoFile" accept="image/*" hidden>
+<div id="photoModal" hidden role="dialog" aria-label="Photo question">
+<div class="photo-card">
+<div class="photo-head"><h2 id="photoTitle">Photo se sawal</h2>
+<button type="button" class="vt-close photo-close" id="photoClose">✕ Band karo</button></div>
+<p class="photo-hint" id="photoHint"></p>
+<img class="photo-prev" id="photoPrev" alt="" hidden>
+<div class="photo-status" id="photoStatus" aria-live="polite"></div>
+<div class="photo-bar-wrap" hidden><div class="photo-bar" id="photoBar"></div></div>
+<textarea class="photo-text" id="photoText" rows="2"></textarea>
+<p class="photo-rest" id="photoRest" hidden></p>
+<div class="photo-actions">
+<button type="button" class="photo-again" id="photoAgain">Dobara photo</button>
+<button type="button" class="photo-solve" id="photoSolve">Hal karo ✓</button>
+</div></div></div>
 <script>
 'use strict';
 /*ENGINE START*/
@@ -2844,7 +2897,7 @@ try{const v=localStorage.getItem('asaan-calculator-lang');if(v==='en'||v==='ur')
 const STR={
 en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Choose your class',
  all:'All',allSmall:'every tool',classSmall:'class',searchPh:'Search a tool — e.g. probability, graph…',
- noMatch:'No tool found. Try another class or word.',recent:'Recent questions',clearHist:'Clear',
+ noMatch:'No tool found. Try another class or word.',recent:'Recent questions',clearHist:'Clear history',vtReset:'↺ Reset chat',photoBtn:'📷 Photo question',photoTitle:'Photo question',photoHint:'A clear printed question is recognised best; handwriting is hard. Internet is needed the first time.',photoAgain:'Another photo',photoSolve:'Solve ✓',photoTextPh:'Recognised question — fix any mistake here…',photoLoading:'Preparing the photo…',photoReading:'Reading the photo…',photoDone:'Question recognised — check it and tap Solve.',photoFail:'Could not recognise the question. Take a clearer photo, or type the question.',photoLoadFail:'Photo reading could not start — check your internet and try again, or type the question.',photoRest:'Other text in the photo:',
  solve:'Solve ✓',example:'Tap an example:',howType:'How to type it (help)',
  answer:'Your answer',solution:'Step-by-step solution',copy:'Copy',copied:'Copied ✓',copyFail:'Copy failed',
  print:'Print',explain:'Explanation',why:'Why:',plan:'Plan — how this will be solved',question:'Question',
@@ -2871,7 +2924,7 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  foot:'Every answer is checked by putting it back into the question. For word problems, first write them as an equation.'},
 ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClass:'Apni class chuno',
  all:'Sab',allSmall:'saare tools',classSmall:'class',searchPh:'Tool dhoondo — masalan probability, graph…',
- noMatch:'Koi tool nahi mila. Doosri class ya lafz try karo.',recent:'Pichle sawal',clearHist:'Saaf karo',
+ noMatch:'Koi tool nahi mila. Doosri class ya lafz try karo.',recent:'Pichle sawal',clearHist:'History saaf karo',vtReset:'↺ Nayi guftagu',photoBtn:'📷 Photo se sawal',photoTitle:'Photo se sawal',photoHint:'Saaf chhapa hua (printed) sawal sab se achi tarah pehchana jata hai; haath ki likhai mushkil hoti hai. Pehli dafa internet chahiye hoga.',photoAgain:'Dobara photo',photoSolve:'Hal karo ✓',photoTextPh:'Pehchana hua sawal — ghalti ho to yahan theek karo…',photoLoading:'Photo tayyar ho rahi hai…',photoReading:'Photo parh raha hun…',photoDone:'Sawal pehchan liya — check karke Hal karo dabayein.',photoFail:'Sawal pehchana nahi gaya. Saaf photo lein, ya sawal likh kar de dein.',photoLoadFail:'Photo parhna shuru nahi hua — internet check karke dobara try karein, ya sawal likh dein.',photoRest:'Photo mein baqi text:',
  solve:'Hal Karo ✓',example:'Misal par tap karo:',howType:'Sawal kesy likhen (madad)',
  answer:'Jawab',solution:'Step-by-step hal',copy:'Copy',copied:'Copy ho gaya ✓',copyFail:'Copy nahi hua',
  print:'Print',explain:'Wazahat',why:'Wazahat:',plan:'Plan — sawal kesy solve hoga',question:'Sawal',
@@ -4165,32 +4218,118 @@ function toggleSpeak(out,btn){
 const NUM_WORDS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
   eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,
   nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,sifar:0,aik:1,ek:1,do:2,teen:3,char:4,paanch:5,panch:5,chhe:6,chhay:6,
-  saat:7,aath:8,nau:9,das:10,gyarah:11,barah:12,terah:13,chaudah:14,pandrah:15,solah:16,satrah:17,atharah:18,unnees:19,bees:20,tees:30,chalees:40,pachaas:50,saath:60,sattar:70,assi:80,navve:90,chaar:4,cheh:6};
+  saat:7,aath:8,nau:9,das:10,gyarah:11,barah:12,terah:13,chaudah:14,pandrah:15,solah:16,satrah:17,atharah:18,unnees:19,bees:20,tees:30,chalees:40,pachaas:50,saath:60,sattar:70,assi:80,navve:90,chaar:4,cheh:6,
+  ikkees:21,baees:22,taees:23,chaubees:24,pachees:25,chhabbees:26,sattaees:27,atthaeis:28,untees:29,iktees:31,battees:32,taintees:33,chauntees:34,paintees:35,chhattees:36,saintees:37,artees:38,untaalees:39,iktaalees:41,byaalees:42,taintaalees:43,chavaalees:44,paitaalees:45,chhiyaalees:46,saintaalees:47,artaalees:48,unchaas:49,ikyaavan:51,baavan:52,tirpan:53,chavan:54,pachpan:55,chhappan:56,sattaavan:57,athaavan:58,unsath:59,iksath:61,baasath:62,tirsath:63,chausath:64,painsath:65,chhiyaasath:66,sarsath:67,arsath:68,unhattar:69,ikhattar:71,bahattar:72,tihattar:73,chauhattar:74,pachhattar:75,chhihattar:76,sathattar:77,athhattar:78,unaasi:79,ikaasi:81,byaasi:82,tiraasi:83,chauraasi:84,pachaasi:85,chhiyaasi:86,sataasi:87,athaasi:88,navaasi:89,ikaanve:91,baanve:92,tiraanve:93,chauraanve:94,pachaanve:95,chhiyaanve:96,sataanve:97,athaanve:98,ninaanve:99};
+/* Urdu script numbers — Chrome ur-PK transcript Urdu script mein ata hai
+   ("دس جمع تین"), Roman Urdu mein nahi. Yehi asal wajah thi ke voice par
+   koi sawal pehchana nahi jata tha. 0–100 ke aam board numbers saare. */
+const UR_NUM={'صفر':0,'ایک':1,'دو':2,'تین':3,'چار':4,'پانچ':5,'چھ':6,'چھے':6,'سات':7,'آٹھ':8,'نو':9,'دس':10,
+ 'گیارہ':11,'بارہ':12,'تیرہ':13,'چودہ':14,'پندرہ':15,'سولہ':16,'سترہ':17,'اٹھارہ':18,'انیس':19,'بیس':20,
+ 'اکیس':21,'بائیس':22,'تئیس':23,'چوبیس':24,'پچیس':25,'چھبیس':26,'ستائیس':27,'اٹھائیس':28,'انتیس':29,'تیس':30,
+ 'اکتیس':31,'بتیس':32,'تینتیس':33,'چونتیس':34,'پینتیس':35,'چھتیس':36,'سینتیس':37,'اڑتیس':38,'انتالیس':39,'چالیس':40,
+ 'اکتالیس':41,'بیالیس':42,'تینتالیس':43,'چوالیس':44,'پینتالیس':45,'چھیالیس':46,'سینتالیس':47,'اڑتالیس':48,'انچاس':49,'پچاس':50,
+ 'اکیاون':51,'باون':52,'ترپن':53,'چون':54,'پچپن':55,'چھپن':56,'ستاون':57,'اٹھاون':58,'انسٹھ':59,'ساٹھ':60,
+ 'اکسٹھ':61,'باسٹھ':62,'ترسٹھ':63,'چونسٹھ':64,'پینسٹھ':65,'چھیاسٹھ':66,'سڑسٹھ':67,'اڑسٹھ':68,'انہتر':69,'ستر':70,
+ 'اکہتر':71,'بہتر':72,'تہتر':73,'چوہتر':74,'پچھتر':75,'چھہتر':76,'ستتر':77,'اٹھہتر':78,'اناسی':79,'اسی':80,
+ 'اکاسی':81,'بیاسی':82,'تراسی':83,'چوراسی':84,'پچاسی':85,'چھیاسی':86,'ستاسی':87,'اٹھاسی':88,'نواسی':89,'نوے':90,
+ 'اکانوے':91,'بانوے':92,'ترانوے':93,'چورانوے':94,'پچانوے':95,'چھیانوے':96,'ستانوے':97,'اٹھانوے':98,'ننانوے':99,
+ 'آدھا':0.5,'آدھ':0.5,'ڈیڑھ':1.5,'ڈھائی':2.5,'ساڑھے':0,'پونا':0.75,'سوا':0};
+const UR_SCALE={'سو':100,'ہزار':1000,'لاکھ':100000,'کروڑ':10000000,
+  hundred:100,thousand:1000,lakh:100000,crore:10000000,so:100,hazaar:1000,hazar:1000};
 function spokenToMath(txt){
   let x=' '+String(txt||'').toLowerCase().trim()+' ';
-  x=x.replace(/[.,!?;:]/g,' ');
-  x=x.replace(/\b(square root of|jazar|root of)\b/g,' sqrt( ');
-  x=x.replace(/\b(x|y|z|a|b)\s+(square|squared)\b/g,'$1^2');
-  x=x.replace(/\b(x|y|z|a|b)\s+(cube|cubed)\b/g,'$1^3');
-  x=x.replace(/\b(square|squared)\b/g,'^2').replace(/\b(cube|cubed)\b/g,'^3');
-  x=x.replace(/\b(multiplied by|times|zarb)\b/g,' × ');
-  x=x.replace(/\b(divided by|taqseem|divide)\b/g,' ÷ ');
-  x=x.replace(/\b(plus|jama)\b/g,' + ');
-  x=x.replace(/\b(minus|ghatta|ghata)\b/g,' − ');
-  x=x.replace(/\b(equals?|is equal to|barabar)\b/g,' = ');
-  x=x.replace(/\bpi\b/g,'π');
-  x=x.replace(/\b(sin|cos|tan|log|ln)\s+(of\s+)?/g,'$1(');
+  /* Urdu/Arabic digits aur nishan -> aam digits */
+  x=x.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+     .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+     .replace(/٫/g,'.').replace(/٬/g,'').replace(/٪/g,' % ')
+     .replace(/[ً-ٰٟـ]/g,'').replace(/۔/g,' ')
+     .replace(/[.,!?;:؟،؛]/g,' ');
+  /* filler alfaaz hatao — sawal saaf reh jaye */
+  x=x.replace(/\b(what is|what's|calculate|compute|solve|find|please|tell me|the answer|answer of|value of)\b/g,' ');
+  x=x.replace(/(کیا ہے|کتنا ہے|کتنے ہیں|کتنی ہے|حل کریں|حل کرو|بتاؤ|بتائیے|بتائیں|نکالو|نکالیں|معلوم کریں|سوال ہے|جواب بتاؤ)/g,' ');
+  /* brackets */
+  x=x.replace(/(کھلا بریکٹ|کھلی قوس|open bracket|opening bracket)/g,' ( ')
+     .replace(/(بند بریکٹ|بند قوس|close bracket|closing bracket)/g,' ) ')
+     .replace(/\b(bracket|brackets|parenthesis)\b/g,' ( ')
+     .replace(/(بریکٹ|قوسین|قوس)/g,' ( ');
+  /* roots: مربع جذر / مکعب جذر pehle, phir akela جذر */
+  x=x.replace(/(مربع جذر|square root of|square root|jazar|root of|اسکوائر روٹ)/g,' sqrt( ')
+     .replace(/(مکعب جذر|cube root of|cube root|کیوب روٹ)/g,' cbrt( ')
+     .replace(/(جذر|روٹ|\broot\b)/g,' sqrt( ');
+  /* variables (Urdu script + transliteration) */
+  x=x.replace(/(ایکس)/g,' x ').replace(/(وائی)/g,' y ').replace(/(زیڈ)/g,' z ')
+     .replace(/(^|\s)اے(?=\s|$)/g,'$1a ').replace(/(^|\s)بی(?=\s|$)/g,'$1b ')
+     .replace(/(^|\s)سی(?=\s|$)/g,'$1c ');
+  /* power: "ایکس کی طاقت دو" / "x to the power 2" */
+  x=x.replace(/\s*(کی طاقت|to the power of|to the power|power|طاقت)\s*/g,' ^ ');
+  /* square / cube */
+  x=x.replace(/\b(x|y|z|a|b|c)\s+(square|squared|مربع|اسکوائر)\b/g,'$1^2');
+  x=x.replace(/\b(x|y|z|a|b|c)\s+(cube|cubed|مکعب|کیوب)\b/g,'$1^3');
+  x=x.replace(/(مربع|اسکوائر|\bsquare\b|\bsquared\b)/g,' ^2 ')
+     .replace(/(مکعب|کیوب|\bcube\b|\bcubed\b)/g,' ^3 ');
+  /* functions */
+  x=x.replace(/(سائن|\bsin\b|\bsine\b)/g,' sin( ')
+     .replace(/(کوسائن|کوس|\bcos\b|\bcosine\b)/g,' cos( ')
+     .replace(/(ٹینجنٹ|ٹین|\btan\b|\btangent\b)/g,' tan( ')
+     .replace(/(قدرتی لاگ|\bln\b)/g,' ln( ')
+     .replace(/(لاگ|\blog\b)/g,' log( ')
+     .replace(/(پائی|\bpi\b)/g,' π ');
+  /* operators — Urdu script, transliteration, English, aam ghalat pehchan */
+  x=x.replace(/(تقسیم|ڈیوائیڈ|\bdivided by\b|\bdivided\b|\bdivide by\b|\bdivide\b|taqseem)/g,' ÷ ');
+  x=x.replace(/(ضرب|ملٹی پلائی|\bmultiplied by\b|\bmultiplied\b|\btimes\b|zarb)/g,' × ');
+  x=x.replace(/(\d|x|y|z)\s+into\s+(?=\d|x|y|z)/g,'$1 × ');
+  x=x.replace(/(جمع|پلس|\bplus\b|jama)/g,' + ');
+  x=x.replace(/(منفی|تفریق|گھٹا|مائنس|\bminus\b|ghatta|ghata)/g,' − ');
+  x=x.replace(/(برابر|ایکول|\bequals to\b|\bis equal to\b|\bequals\b|\bequal\b|barabar)/g,' = ');
+  x=x.replace(/(بٹا|\bover\b)/g,' / ');
+  x=x.replace(/(\d)\s+by\s+(?=\d)/g,'$1 / ');
+  x=x.replace(/(فیصد|\bpercent\b|\bpercentage\b|\bfeesad\b|\bfisad\b)/g,' % ');
+  /* "25% of 480" / "480 ka 25%" — percent wala hisaab */
+  x=x.replace(/%\s+(of|کا|کی|کے)\s+/g,' % × ');
+  /* decimal: point / اعشاریہ — baad walay digits jod do (3.14) */
+  x=x.replace(/(اعشاریہ|نقطہ|\bpoint\b|\bdot\b)/g,' . ');
+  /* Urdu number alfaaz -> digits (lambe pehle) */
+  /* sirf poora lafz badlo — "کچھ" ke andar "چھ" ko 6 mat banao */
+  x=x.split(/(\s+)/).map(tok=>{
+    const m=tok.match(/^([+\-−×÷=/()]*)([^+\-−×÷=/()]+)([+\-−×÷=/()]*)$/);
+    if(m&&UR_NUM[m[2]]!==undefined&&!(UR_NUM[m[2]]===0&&(m[2]==='ساڑھے'||m[2]==='سوا')))
+      return m[1]+' '+UR_NUM[m[2]]+' '+m[3];
+    return tok}).join('');
+  /* English/Roman tens+units, phir saare number alfaaz */
   x=x.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\s+(one|two|three|four|five|six|seven|eight|nine)\b/g,
     (m,a,b)=>String(NUM_WORDS[a]+NUM_WORDS[b]));
   Object.keys(NUM_WORDS).sort((a,b)=>b.length-a.length).forEach(w=>{
     x=x.replace(new RegExp('\\b'+w+'\\b','g'),String(NUM_WORDS[w]))});
-  x=x.replace(/\b(\d+)\s+so\s+(\d+)\b/g,(m,a,b)=>String(+a*100+ +b));
-  x=x.replace(/\b(\d+)\s+so\b/g,(m,a)=>String(+a*100));
-  x=x.replace(/\b(\d+)\s+hazaar\s+(\d+)\b/g,(m,a,b)=>String(+a*1000+ +b));
-  x=x.replace(/\b(\d+)\s+hazaar\b/g,(m,a)=>String(+a*1000));
+  /* scale tarkeeb token-run se: چار سو اسی=480, ایک ہزار دو سو پچاس=1250 */
+  x=x.replace(/ساڑھے\s+(\d+(?:\.\d+)?)/g,(m,a)=>String(+a+0.5))
+     .replace(/سوا\s+(\d+(?:\.\d+)?)/g,(m,a)=>String(+a+0.25));
+  {const toks=x.split(/\s+/).filter(Boolean),res=[];let i=0;
+   const isNum=t=>/^\d+(?:\.\d+)?$/.test(t);
+   while(i<toks.length){
+     if(isNum(toks[i])||UR_SCALE[toks[i]]){
+       let j=i,hasScale=false;
+       while(j<toks.length&&(isNum(toks[j])||UR_SCALE[toks[j]])){
+         if(UR_SCALE[toks[j]])hasScale=true;j++}
+       if(hasScale&&j-i>1){
+         let total=0,cur=0;
+         for(let k=i;k<j;k++){const t=toks[k];
+           if(UR_SCALE[t]){total+=(cur||1)*UR_SCALE[t];cur=0}
+           else cur+=parseFloat(t)}
+         res.push(String(total+cur));i=j;continue}
+       if(hasScale&&j-i===1){res.push(String(UR_SCALE[toks[i]]));i=j;continue}
+     }
+     res.push(toks[i]);i++}
+   x=' '+res.join(' ')+' ';}
+  /* decimal ke baad ke digits jodo: 3 . 1 4 -> 3.14 */
+  x=x.replace(/(\d)\s*\.\s*(\d(?:\s+\d)*)/g,(m,a,b)=>a+'.'+b.replace(/\s+/g,''));
+  x=x.replace(/(\d+(?:\.\d+)?)\s+(?:کا|کی|کے|ka|ki|ke)\s+(\d+(?:\.\d+)?)\s*%/g,'$2 % × $1');
   x=x.replace(/\s+/g,' ').trim();
   x=x.replace(/(\d)\s+(x|y|z)\b/g,'$1$2');
+  x=x.replace(/([\dxzyabc])\s+\^\s*/g,'$1^');
+  x=x.replace(/\b(sqrt|cbrt|sin|cos|tan|log|ln)\(\s*([^\s+\-−×÷=()]+)(?!\))/g,'$1($2)');
+  x=x.replace(/([+\-−×÷=])\s*([+\-−×÷=])/g,'$1');
   return x}
+
 function addMicButtons(){
   document.querySelectorAll('.panel').forEach(panel=>{
     const inp=panel.querySelector('input.math-in,textarea.math-in,input.tin,textarea.tin');
@@ -4340,15 +4479,16 @@ function vtSay(text,thenListen){
 function vtIntent(raw){
   const x=' '+String(raw||'').toLowerCase().trim()+' ';
   const has=(...ws)=>ws.some(w=>x.includes(w));
-  if(has('band karo','band kar','ruko','stop','close','khatam'))return 'stop';
-  if(has('naya sawal','new question','doosra sawal','another question'))return 'new';
-  if(has('misal','example'))return 'example';
-  if(has('sirf jawab','only answer','just the answer','jawab sirf'))return 'onlyAnswer';
-  if(has('dobara','repeat','phir se','again'))return 'repeat';
-  if(has('samjhao','samajh nahi','ye kesy','ye kaise','explain','why','kyun','wazahat'))return 'explain';
-  if(has('ahista','slow','dhire','dheere'))return 'slow';
-  if(has('tez','fast','jaldi'))return 'fast';
-  if(has('haan','han','agla','next','yes','ok','theek hai','aage','continue'))return 'next';
+  if(has('band karo','band kar','ruko','stop','close','khatam','بند کرو','بند کر','رکو','ختم'))return 'stop';
+  if(has('نئی گفتگو','گفتگو صاف','reset chat','chat reset'))return 'reset';
+  if(has('naya sawal','new question','doosra sawal','another question','نیا سوال','دوسرا سوال'))return 'new';
+  if(has('misal','example','مثال'))return 'example';
+  if(has('sirf jawab','only answer','just the answer','jawab sirf','صرف جواب'))return 'onlyAnswer';
+  if(has('dobara','repeat','phir se','again','دوبارہ','پھر سے'))return 'repeat';
+  if(has('samjhao','samajh nahi','ye kesy','ye kaise','explain','why','kyun','wazahat','سمجھاؤ','سمجھ نہیں','یہ کیسے','وضاحت','کیوں'))return 'explain';
+  if(has('ahista','slow','dhire','dheere','آہستہ','دھیرے'))return 'slow';
+  if(has('tez','fast','jaldi','تیز','جلدی'))return 'fast';
+  if(has('haan','han','agla','next','yes','ok','theek hai','aage','continue','ہاں','جی','اگلا','آگے','ٹھیک ہے'))return 'next';
   return null}
 function vtNumbers(raw){
   const m=spokenToMath(raw).match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g);
@@ -4356,42 +4496,47 @@ function vtNumbers(raw){
 function vtDetectTool(raw){
   const x=' '+String(raw||'').toLowerCase()+' ';
   const math=spokenToMath(raw);
+  /* tool ke keyword alfaaz expression se hata do, warna input kharab hota hai */
+  const clean=math.replace(/\b(graph|plot|derivative|differentiate|integral|integrate|limit|factorize|factorise|expand|equation|discriminant|mean|median|average|mode|statistics|probability|percent|percentage)\b/g,' ')
+    .replace(/(گراف|مشتق|تکامل|مساوات|اجزا|عوامل|عامل|اوسط|درمیانہ|احتمال|فیصد|حد|مثلث|ویکٹر|میٹرکس|سیٹ|نسبت|سود|منافع|نقصان|رعایت)/g,' ')
+    .replace(/\s+/g,' ').trim();
   const nums=vtNumbers(raw);
   const has=(...ws)=>ws.some(w=>x.includes(w));
-  if(has('hcf','lcm')&&nums.length>=2)return{tool:'hcf',inputs:{'hcf-in':nums.join(', ')}};
-  if(has('probability','imkaan','dice','pasa','paasa'))
+  if(has('hcf','lcm','ایچ سی ایف','عاد اعظم','ذواضعاف')&&nums.length>=2)return{tool:'hcf',inputs:{'hcf-in':nums.join(', ')}};
+  if(has('probability','imkaan','dice','pasa','paasa','احتمال','پاسا','سکہ'))
     return{tool:'prob',inputs:{'pb-mode':'dice','pb-a':nums[0]||'7'}};
-  if(has('graph','plot'))return{tool:'graph',inputs:{'gr-f':math.replace(/^y\s*=\s*/,'')}};
-  if(has('derivative','differentiate'))return{tool:'calcu',inputs:{'cu-op':'d1','cu-f':math}};
-  if(has('integral','integrate'))return{tool:'calcu',inputs:{'cu-op':'int','cu-f':math}};
-  if(has('limit'))return{tool:'limit',inputs:{'lm-f':math,'lm-a':nums[nums.length-1]||'0'}};
-  if(has('percent','feesad','profit','loss','munafa','nuqsan','discount')){
-    if(has('profit','loss','munafa','nuqsan')&&nums.length>=2)
+  if(has('graph','plot','گراف'))return{tool:'graph',inputs:{'gr-f':clean.replace(/^y\s*=\s*/,'')}};
+  if(has('derivative','differentiate','مشتق'))return{tool:'calcu',inputs:{'cu-op':'d1','cu-f':clean}};
+  if(has('integral','integrate','تکامل'))return{tool:'calcu',inputs:{'cu-op':'int','cu-f':clean}};
+  if(has('limit','حد'))return{tool:'limit',inputs:{'lm-f':clean,'lm-a':nums[nums.length-1]||'0'}};
+  if(has('percent','feesad','profit','loss','munafa','nuqsan','discount','فیصد','منافع','نقصان','رعایت','ڈسکاؤنٹ')){
+    if(has('profit','loss','munafa','nuqsan','منافع','نقصان')&&nums.length>=2)
       return{tool:'pct',inputs:{'pct-mode':'pl','pct-a':nums[0],'pct-b':nums[1]}};
-    if(has('discount')&&nums.length>=2)
+    if(has('discount','رعایت','ڈسکاؤنٹ')&&nums.length>=2)
       return{tool:'pct',inputs:{'pct-mode':'disc','pct-a':nums[0],'pct-b':nums[1]}};
     if(nums.length>=2)return{tool:'pct',inputs:{'pct-mode':'of','pct-a':nums[0],'pct-b':nums[1]}};
-    return{tool:'pct',inputs:{}}}
-  if(has('interest','sood')&&nums.length>=3)
+    return{tool:'pct',inputs:nums.length?{'pct-mode':'of','pct-a':nums[0]}:{}}}
+  if(has('interest','sood','سود')&&nums.length>=3)
     return{tool:'int',inputs:{'int-type':'si','int-p':nums[0],'int-r':nums[1],'int-t':nums[2]}};
-  if(has('ratio','nisbat')&&nums.length>=2)
+  if(has('ratio','nisbat','نسبت')&&nums.length>=2)
     return{tool:'ratio',inputs:{'ra-mode':'simp','ra-1':nums.join(' : ')}};
-  if(has('mean','median','average','mode','statistics','ausat')&&nums.length>=2)
+  if(has('mean','median','average','mode','statistics','ausat','اوسط','درمیانہ')&&nums.length>=2)
     return{tool:'stat',inputs:{'stat-in':nums.join(', ')}};
-  if(has('factorize','factorise','factors karo'))return{tool:'alg',inputs:{'al-op':'fac','al-in':math}};
-  if(has('expand'))return{tool:'alg',inputs:{'al-op':'exp','al-in':math}};
+  if(has('factorize','factorise','factors karo','اجزا','عوامل'))return{tool:'alg',inputs:{'al-op':'fac','al-in':clean}};
+  if(has('expand','پھیلاؤ'))return{tool:'alg',inputs:{'al-op':'exp','al-in':clean}};
   if(has('discriminant','nature of roots','roots ki qisam'))
-    return{tool:'quad',inputs:{'qd-in':math.includes('=')?math:math+' = 0'}};
-  if(has('matrix','matrices'))return{tool:'mat',inputs:{}};
-  if(has('complex'))return{tool:'complex',inputs:{'cx-1':math}};
-  if(has('triangle','maslas'))return{tool:'tri',inputs:{}};
-  if(has('vector'))return{tool:'vector',inputs:{}};
-  if(has('set ','sets','union','intersection'))return{tool:'sets',inputs:{}};
-  if(has('sequence','ap ','gp ','arithmetic progression','geometric'))
+    return{tool:'quad',inputs:{'qd-in':clean.includes('=')?clean:clean+' = 0'}};
+  if(has('matrix','matrices','میٹرکس'))return{tool:'mat',inputs:{}};
+  if(has('complex','کمپلیکس'))return{tool:'complex',inputs:{'cx-1':clean}};
+  if(has('triangle','maslas','مثلث'))return{tool:'tri',inputs:{}};
+  if(has('vector','ویکٹر'))return{tool:'vector',inputs:{}};
+  if(has('set ','sets','union','intersection','سیٹ','یونین'))return{tool:'sets',inputs:{}};
+  if(has('sequence','ap ','gp ','arithmetic progression','geometric','تسلسل'))
     return{tool:'seq',inputs:{}};
-  if(/[<≤≥]/.test(math)||has('inequality'))return{tool:'ineq',inputs:{'iq-in':math}};
-  if(math.includes('='))return{tool:'eq',inputs:{'eq-in':math}};
-  if(/\d/.test(math))return{tool:'calc',inputs:{'calc-in':math}};
+  if(/[<≤≥]/.test(clean)||has('inequality','نامساوات'))return{tool:'ineq',inputs:{'iq-in':clean}};
+  if(clean.includes('='))return{tool:'eq',inputs:{'eq-in':clean}};
+  if(has('مساوات','equation')&&/[xyz]/.test(clean))return{tool:'eq',inputs:{'eq-in':clean+' = 0'}};
+  if(/\d/.test(clean))return{tool:'calc',inputs:{'calc-in':clean}};
   return null}
 const VT_EXAMPLES={
   calc:{'calc-in':'3/4 + 5/6'},eq:{'eq-in':'x^2 - 5x + 6 = 0'},
@@ -4417,9 +4562,13 @@ function vtPresent(res,toolId){
 function vtSolve(raw){
   const det=vtDetectTool(raw);
   const ur=LANG==='ur';
+  const math=spokenToMath(raw);
+  /* Suna kya aur samjha kya — dono wazeh dikhao, taake ghalti foran pakri jaye */
+  vtBubble('sys',(ur?'Suna: “':'Heard: “')+String(raw).trim()+'” → '+
+    (ur?'Sawal samjha: ':'Understood: ')+(math||'—'));
   if(!det){VT.state='awaitQ';
-    vtSay(ur?'Samajh nahi aya. Dobara boliye, ya sawal neeche likh kar de dijiye.'
-            :'I did not understand. Please say it again, or type the question below.',true);
+    vtSay(ur?'Samajh nahi aya. Sawal is tarah boliye: “دس جمع تین”, “ایکس مربع منفی پانچ ایکس جمع چھ برابر صفر”, ya “چار سو اسی کا پچیس فیصد”. Ya sawal neeche likh kar de dijiye.'
+            :'I did not understand. Say it like: “ten plus three”, “x squared minus five x plus six equals zero”, or “25 percent of 480”. Or type the question below.',true);
     return false}
   Object.entries(det.inputs).forEach(([id,v])=>{
     const el=document.getElementById(id);if(el)el.value=v});
@@ -4446,6 +4595,7 @@ function vtHandle(raw){
   vtBubble('me',text);
   const ur=LANG==='ur',intent=vtIntent(text);
   if(intent==='stop'){vtClose();return}
+  if(intent==='reset'){vtResetChat();return}
   if(intent==='slow'){VT.rate=0.75;
     vtSay(ur?'Theek hai, ab ahista boloon ga.':'Okay, I will speak slowly now.',VT.state!=='idle');return}
   if(intent==='fast'){VT.rate=1.1;
@@ -4501,6 +4651,142 @@ function vtListen(){
     onDone:()=>{reset();
       if(VT.micState==='opening'||VT.micState==='listening')
         vtSetState('idle')}})}
+
+/* ===== Photo se sawal: camera/gallery -> OCR -> hal =====
+   Tesseract.js sirf photo feature use karne par lazy-load hota hai,
+   aam app loading bhaari nahi hoti. English + Urdu dono data. */
+const CAM_SVG='<svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>';
+function ocrCleanLine(line){
+  let x=' '+String(line||'')+' ';
+  x=x.replace(/[²]/g,'^2').replace(/[³]/g,'^3').replace(/[⁴]/g,'^4')
+     .replace(/[—–]/g,' − ')
+     .replace(/\b([xyz])\s*2\b/g,'$1^2').replace(/\b([xyz])\s*3\b/g,'$1^3')
+     .replace(/(\d|\))\s*[xX]\s*(?=\d|\()/g,'$1 × ')
+     .replace(/÷/g,' ÷ ').replace(/≤/g,' ≤ ').replace(/≥/g,' ≥ ')
+     .replace(/√\s*\(/g,' sqrt( ')
+     .replace(/√\s*([0-9]+(?:\.[0-9]+)?|[xyz])/g,' sqrt($1) ')
+     .replace(/(\d)\s*\/\s*(\d)/g,'$1/$2')
+     .replace(/(?<=[=+\-−×÷(]\s*)O(?=\s*(?:[+\-−×÷=)]|$))/g,'0')
+     .replace(/\s+/g,' ').trim();
+  /* Urdu script / bolay alfaaz hon to wahi mapping lage jo voice par hai */
+  if(/[\u0600-\u06FF]/.test(x)||/\b(plus|minus|equals|square|percent|jama|taqseem|feesad)\b/i.test(x))
+    x=spokenToMath(x);
+  return x}
+function ocrPickLine(text){
+  const lines=String(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)return{question:'',rest:''};
+  const score=s=>{
+    let sc=0;const c=ocrCleanLine(s);
+    if(/=/.test(c))sc+=6;
+    if(/\d/.test(c)||/[\u06F0-\u06F9]/.test(s))sc+=4;
+    if(/[+\-−×÷/^%]/.test(c))sc+=3;
+    if(/\b[xyz]\b|[xyz]\^/.test(c))sc+=3;
+    if(/(جمع|منفی|ضرب|تقسیم|برابر|فیصد|مربع|ایکس)/.test(s))sc+=5;
+    if(/^(q|question|sawal|سوال)\b/i.test(s))sc+=1;
+    if(s.length>90)sc-=2;
+    return sc};
+  let best=0,bestScore=-1;
+  lines.forEach((s,i)=>{const sc=score(s);if(sc>bestScore){bestScore=sc;best=i}});
+  return{question:ocrCleanLine(lines[best]),
+         rest:lines.filter((_,i)=>i!==best).join('\n')}}
+let tessPromise=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(tessPromise)return tessPromise;
+  tessPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error('load'));
+    sc.onerror=()=>{tessPromise=null;reject(new Error('load'))};
+    document.head.appendChild(sc);
+    setTimeout(()=>{if(!window.Tesseract){tessPromise=null;reject(new Error('timeout'))}},60000)});
+  return tessPromise}
+function photoPreprocess(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      try{
+        const scale=Math.min(2.5,Math.max(1,1600/Math.max(img.naturalWidth,1)));
+        const w=Math.min(2200,Math.round(img.naturalWidth*scale)),
+              h=Math.round(img.naturalHeight*(w/img.naturalWidth));
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        const ctx=cv.getContext('2d');
+        ctx.drawImage(img,0,0,w,h);
+        const d=ctx.getImageData(0,0,w,h),px=d.data;
+        let mn=255,mx=0;
+        for(let i=0;i<px.length;i+=4){
+          const g=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];
+          px[i]=g;if(g<mn)mn=g;if(g>mx)mx=g}
+        const range=Math.max(1,mx-mn);
+        for(let i=0;i<px.length;i+=4){
+          let g=((px[i]-mn)/range)*255;
+          g=g<140?Math.max(0,g*0.75):Math.min(255,140+(g-140)*1.25);
+          px[i]=px[i+1]=px[i+2]=g}
+        ctx.putImageData(d,0,0);
+        resolve({canvas:cv,url});
+      }catch(e){resolve({canvas:null,url})}};
+    img.onerror=()=>reject(new Error('image'));
+    img.src=url})}
+function photoSetStatus(txt,pct){
+  const st=$('#photoStatus'),bar=$('#photoBar');
+  if(st)st.textContent=txt||'';
+  if(bar){bar.style.width=(pct==null?0:Math.round(pct*100))+'%';
+    if(bar.parentNode)bar.parentNode.hidden=pct==null}}
+function photoOpen(){
+  const m=$('#photoModal');if(!m)return;
+  m.hidden=false;
+  $('#photoTitle').textContent=t('photoTitle');
+  $('#photoHint').textContent=t('photoHint');
+  $('#photoClose').textContent=t('vtClose');
+  $('#photoAgain').textContent=t('photoAgain');
+  $('#photoSolve').textContent=t('photoSolve');
+  $('#photoText').placeholder=t('photoTextPh');
+  photoSetStatus('',null)}
+function photoClose(){const m=$('#photoModal');if(m)m.hidden=true}
+async function photoRead(file){
+  if(!file)return;
+  photoOpen();
+  const prev=$('#photoPrev'),txt=$('#photoText'),rest=$('#photoRest');
+  txt.value='';rest.textContent='';rest.hidden=true;
+  photoSetStatus(t('photoLoading'),0.02);
+  let url='';
+  try{
+    const pre=await photoPreprocess(file);url=pre.url;
+    if(prev){prev.src=url;prev.hidden=false}
+    const T=await loadTesseract();
+    const job=T.recognize(pre.canvas||file,'eng+urd',{
+      logger:m=>{
+        if(m&&typeof m.progress==='number')
+          photoSetStatus(t('photoReading')+' '+Math.round(m.progress*100)+'%',m.progress)}});
+    const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),120000));
+    const {data}=await Promise.race([job,timeout]);
+    const picked=ocrPickLine(data&&data.text||'');
+    if(!picked.question){
+      photoSetStatus(t('photoFail'),null);return}
+    txt.value=picked.question;
+    if(picked.rest){rest.textContent=t('photoRest')+' '+picked.rest;rest.hidden=false}
+    photoSetStatus(t('photoDone'),1);
+    setTimeout(()=>photoSetStatus('',null),2500);
+  }catch(e){
+    photoSetStatus(t('photoLoadFail'),null)}
+}
+function photoSolve(){
+  const txt=$('#photoText');const q=txt?txt.value.trim():'';
+  if(!q){photoSetStatus(t('photoFail'),null);return}
+  photoClose();
+  /* Voice Tutor wali guftagu mein hal — Agla step/Dobara sab chalega */
+  VT.open=true;VT.state='awaitQ';
+  const ov=$('#voiceTutor');if(ov)ov.hidden=false;
+  try{$('#vtTitle').textContent=t('vtTitle');
+    $('#vtType').placeholder=t('vtTypeHere');
+    $('#vtSend').textContent=t('vtSend');
+    $('#vtClose').textContent=t('vtClose');
+    const rb=$('#vtReset');if(rb)rb.textContent=t('vtReset');
+    const pb=$('#vtPhoto');if(pb)pb.textContent=t('photoBtn');
+    document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
+      b.textContent=b.dataset['cmd'+(LANG==='ur'?'Ur':'En')]||b.textContent})}catch(e){}
+  vtHandle(q)}
+
 function vtOpen(){
   VT.open=true;VT.state='awaitQ';
   const ov=$('#voiceTutor');if(ov)ov.hidden=false;
@@ -4508,6 +4794,8 @@ function vtOpen(){
     $('#vtType').placeholder=t('vtTypeHere');
     $('#vtSend').textContent=t('vtSend');
     $('#vtClose').textContent=t('vtClose');
+    const rb=$('#vtReset');if(rb)rb.textContent=t('vtReset');
+    const pb=$('#vtPhoto');if(pb)pb.textContent=t('photoBtn');
     const mh=$('#vtMicHint');if(mh)mh.textContent=t('vtTapMic');
     const db=$('#vtDone');if(db){db.textContent=t('micDone');db.hidden=true}
     document.querySelectorAll('[data-vt-cmd]').forEach(b=>{
@@ -4522,6 +4810,18 @@ function vtOpen(){
   vtSay(LANG==='ur'
     ?'Assalam o alaikum! Main aap ka Math Voice Tutor hun. Apna math ka sawal boliye.'
     :'Hello! I am your Math Voice Tutor. Please say your math question.',true)}
+function vtResetChat(){
+  /* Guftagu saaf, halat reset, naya sawal mangay */
+  stopSpeak();
+  try{if(VT.rec)VT.rec.abort()}catch(e){}
+  VT.listening=false;VT.state='awaitQ';VT.steps=[];VT.idx=0;
+  VT.answer='';VT.toolId=null;VT.lastSay='';
+  const log=$('#vtLog');if(log)log.innerHTML='';
+  const live=$('#vtLive');if(live)live.textContent='';
+  vtSetState('idle');
+  vtSay(LANG==='ur'
+    ?'Guftagu saaf ho gayi. Apna math ka sawal boliye.'
+    :'Chat cleared. Please say your math question.',true)}
 function vtClose(){
   VT.open=false;VT.state='idle';
   try{if(VT.rec)VT.rec.abort()}catch(e){}
@@ -4550,6 +4850,10 @@ function buildUI(){
     <span class="va-ic">${MIC_SVG}</span>
     <span class="va-txt"><b>${t('voiceAsk')}</b><small>${t('voiceAskHint')}</small></span>
     <span class="va-chev" aria-hidden="true">›</span></button>
+  <button type="button" class="voice-ask photo-ask" data-photo-open aria-label="${t('photoBtn')}">
+    <span class="va-ic">${CAM_SVG}</span>
+    <span class="va-txt"><b>${t('photoBtn')}</b><small>${t('photoHint')}</small></span>
+    <span class="va-chev" aria-hidden="true">›</span></button>
   <div id="toolGroups">${GROUPS.map((g,gi)=>`<section class="grp g${gi}"><h3>${escH(groupName(g))}</h3><div class="tgrid">${g.tools.map(tool=>`<button type="button" class="tcard" data-open="${tool.id}"><span class="ti">${tool.ic}</span><b>${escH(toolName(tool))}</b></button>`).join('')}</div></section>`).join('')}</div>
   <p class="no-match" id="noMatch" hidden>${t('noMatch')}</p>
   <section class="recent" id="recent" hidden></section>`;
@@ -4570,6 +4874,21 @@ function setLang(l){
 function mount(){
   buildUI();
   $('#vtClose').addEventListener('click',vtClose);
+  const photoFile=$('#photoFile');
+  const openPhotoPicker=()=>{photoOpen();if(photoFile)photoFile.click()};
+  const vtPhotoBtn=$('#vtPhoto');
+  if(vtPhotoBtn)vtPhotoBtn.addEventListener('click',openPhotoPicker);
+  const photoAgainBtn=$('#photoAgain');
+  if(photoAgainBtn)photoAgainBtn.addEventListener('click',()=>{if(photoFile)photoFile.click()});
+  const photoCloseBtn=$('#photoClose');
+  if(photoCloseBtn)photoCloseBtn.addEventListener('click',photoClose);
+  const photoSolveBtn=$('#photoSolve');
+  if(photoSolveBtn)photoSolveBtn.addEventListener('click',photoSolve);
+  if(photoFile)photoFile.addEventListener('change',()=>{
+    const f=photoFile.files&&photoFile.files[0];
+    photoFile.value='';if(f)photoRead(f)});
+  const vtResetBtn=$('#vtReset');
+  if(vtResetBtn)vtResetBtn.addEventListener('click',vtResetChat);
   $('#vtMic').addEventListener('click',()=>{
     if(VT.listening){
       /* Mic dobara dabana = "Ho gaya": suna hua sawal submit, jawab ayega.
@@ -4592,6 +4911,8 @@ function mount(){
   document.addEventListener('pointerdown',e=>{if(e.target.closest('.kbd button,.numpad button'))e.preventDefault()});
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-voice-open]')){vtOpen();return}
+    if(e.target.closest('[data-photo-open]')){photoOpen();
+      const pf=$('#photoFile');if(pf)pf.click();return}
     const lg=e.target.closest('[data-lang]');
     if(lg){setLang(lg.dataset.lang);return}
     const chip=e.target.closest('[data-class]');
