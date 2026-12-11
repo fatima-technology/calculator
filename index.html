@@ -734,6 +734,32 @@ footer p{overflow-wrap:anywhere}
 }
 }
 @media print{#photoModal,.photo-src{display:none!important}}
+/* Install app (Chrome) */
+.install-ask{background:linear-gradient(100deg,#4F46E5,#7C3AED)}
+.install-ask.is-done{background:linear-gradient(100deg,#059669,#047857);cursor:default}
+#installModal{position:fixed;inset:0;z-index:65;background:rgba(30,27,75,.55);
+  display:flex;align-items:flex-end;justify-content:center}
+#installModal[hidden]{display:none!important}
+.install-card{background:linear-gradient(180deg,#EEF2FF,#fff);width:100%;max-width:560px;
+  max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -18px 40px -18px rgba(30,27,75,.7);box-sizing:border-box;min-width:0}
+.install-head{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.install-head h2{flex:1 1 auto;min-width:0;margin:0;font-size:1.12rem;overflow-wrap:anywhere}
+.install-benefit{color:var(--muted);margin:10px 0;overflow-wrap:anywhere}
+.install-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.install-steps li{display:flex;gap:11px;align-items:flex-start;background:#fff;
+  border:1.5px solid #C7D2FE;border-radius:14px;padding:11px 12px;min-width:0}
+.install-steps .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-weight:800;
+  background:linear-gradient(135deg,#4F46E5,#DB2777)}
+.install-steps span:last-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.install-note{color:var(--muted);font-size:.9rem;margin:12px 0 0;overflow-wrap:anywhere}
+.install-ok{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;
+  font:inherit;font-weight:800;color:#fff;cursor:pointer;overflow-wrap:anywhere;
+  background:linear-gradient(100deg,#4F46E5,#7C3AED);
+  box-shadow:0 12px 24px -13px rgba(79,70,229,.9)}
+@media print{#installModal,.install-ask{display:none!important}}
 </style>
 
 </head><body>
@@ -772,6 +798,16 @@ footer p{overflow-wrap:anywhere}
 <button type="button" id="vtSend">Bhejo</button></div>
 </div>
 </div>
+
+<div id="installModal" hidden role="dialog" aria-label="Install app">
+<div class="install-card">
+<div class="install-head"><h2 id="installTitle">App install karo</h2>
+<button type="button" class="vt-close photo-close" id="installClose">✕ Band karo</button></div>
+<p class="install-benefit" id="installBenefit"></p>
+<ol class="install-steps" id="installSteps"></ol>
+<p class="install-note" id="installNote"></p>
+<button type="button" class="install-ok" id="installOk">Theek hai ✓</button>
+</div></div>
 
 <input type="file" id="photoFileCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="photoFile" accept="image/*" hidden>
@@ -3003,6 +3039,18 @@ const STR={
 en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Choose your class',
  all:'All',allSmall:'every tool',classSmall:'class',searchPh:'Search a tool — e.g. probability, graph…',
  noMatch:'No tool found. Try another class or word.',recent:'Recent questions',clearHist:'Clear history',vtReset:'↺ Reset chat',photoBtn:'📷 Photo question',photoCam:'📷 Take photo',photoGal:'🖼 Choose from gallery',photoCamHint:'Opens the camera directly',photoGalHint:'A photo you already have',photoCancel:'No photo was taken — the camera may not be available or permission was not given. Tap “Choose from gallery” above, or type the question.',photoNotImage:'That file is not a photo. Please choose a photo from the gallery, or take one with the camera.',photoTitle:'Photo question',photoHint:'A clear printed question is recognised best; handwriting is hard. Internet is needed the first time.',photoAgain:'Another photo',photoSolve:'Solve ✓',photoTextPh:'Recognised question — fix any mistake here…',photoLoading:'Preparing the photo…',photoReading:'Reading the photo…',photoDone:'Question recognised — check it and tap Solve.',photoFail:'Could not recognise the question. Take a clearer photo, or type the question.',photoLoadFail:'Photo reading could not start — check your internet and try again, or type the question.',photoRest:'Other text in the photo:',
+ installBtn:'📲 Install app',installHint:'Home-screen icon · works without internet too',
+ installDone:'✓ App installed',installDoneHint:'Open it from your home screen — it also works without internet',
+ installTitle:'Install Asaan Calculator',
+ installBenefit:'After installing: an icon on your home screen, it opens like an app and works without internet too. Mic and camera keep working in Chrome.',
+ installChrome1:'Tap the ⋮ menu at the top of Chrome (top-right corner).',
+ installChrome2:'Tap “Install app” — on some phones it says “Add to Home screen”.',
+ installChrome3:'Tap “Install”. The Asaan Calculator icon will appear on your home screen.',
+ installIos1:'Tap the Share button at the bottom of Safari (square with an arrow).',
+ installIos2:'Scroll down and tap “Add to Home Screen”.',
+ installIos3:'Tap “Add”. The Asaan Calculator icon will appear on your home screen.',
+ installNote:'If “Install app” does not appear in the menu, use Chrome (not another browser), wait a few seconds on this page, then check the menu again.',
+ installClose:'✕ Close',installOk:'OK ✓',
  solve:'Solve ✓',example:'Tap an example:',howType:'How to type it (help)',
  answer:'Your answer',solution:'Step-by-step solution',copy:'Copy',copied:'Copied ✓',copyFail:'Copy failed',
  print:'Print',explain:'Explanation',why:'Why:',plan:'Plan — how this will be solved',question:'Question',
@@ -3030,6 +3078,18 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
 ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClass:'Apni class chuno',
  all:'Sab',allSmall:'saare tools',classSmall:'class',searchPh:'Tool dhoondo — masalan probability, graph…',
  noMatch:'Koi tool nahi mila. Doosri class ya lafz try karo.',recent:'Pichle sawal',clearHist:'History saaf karo',vtReset:'↺ Nayi guftagu',photoBtn:'📷 Photo se sawal',photoCam:'📷 Camera se photo lo',photoGal:'🖼 Gallery se chuno',photoCamHint:'Seedha camera khulega',photoGalHint:'Pehle se li hui photo chuno',photoCancel:'Photo nahi li gayi — ho sakta hai camera na mila ho ya ijazat na mili ho. Oopar “Gallery se chuno” dabayein, ya sawal likh dein.',photoNotImage:'Ye file photo nahi hai. Gallery se photo chunein, ya camera se photo lein.',photoTitle:'Photo se sawal',photoHint:'Saaf chhapa hua (printed) sawal sab se achi tarah pehchana jata hai; haath ki likhai mushkil hoti hai. Pehli dafa internet chahiye hoga.',photoAgain:'Dobara photo',photoSolve:'Hal karo ✓',photoTextPh:'Pehchana hua sawal — ghalti ho to yahan theek karo…',photoLoading:'Photo tayyar ho rahi hai…',photoReading:'Photo parh raha hun…',photoDone:'Sawal pehchan liya — check karke Hal karo dabayein.',photoFail:'Sawal pehchana nahi gaya. Saaf photo lein, ya sawal likh kar de dein.',photoLoadFail:'Photo parhna shuru nahi hua — internet check karke dobara try karein, ya sawal likh dein.',photoRest:'Photo mein baqi text:',
+ installBtn:'📲 App install karo',installHint:'Home screen par icon · baghair internet ke bhi chalegi',
+ installDone:'✓ App install ho gayi',installDoneHint:'Home screen se kholo — baghair internet ke bhi chalegi',
+ installTitle:'Asaan Calculator install karo',
+ installBenefit:'Install karne ke baad: home screen par icon ayega, app ki tarah khulegi aur baghair internet ke bhi chalegi. Mic aur camera Chrome wala hi chalega.',
+ installChrome1:'Chrome ke oopar ⋮ menu dabao (dayein taraf oopar wala nishan).',
+ installChrome2:'“Install app” dabao — kuch phones par ye “Add to Home screen” likha ata hai.',
+ installChrome3:'“Install” dabao. Asaan Calculator ka icon home screen par aa jayega.',
+ installIos1:'Safari ke neeche Share button dabao (chaukor dabba, oopar teer wala).',
+ installIos2:'Neeche scroll karke “Add to Home Screen” dabao.',
+ installIos3:'“Add” dabao. Asaan Calculator ka icon home screen par aa jayega.',
+ installNote:'Agar menu mein “Install app” na aye to Chrome use karo (koi aur browser nahi), is page par kuch second ruko, phir menu dobara dekho.',
+ installClose:'✕ Band karo',installOk:'Theek hai ✓',
  solve:'Hal Karo ✓',example:'Misal par tap karo:',howType:'Sawal kesy likhen (madad)',
  answer:'Jawab',solution:'Step-by-step hal',copy:'Copy',copied:'Copy ho gaya ✓',copyFail:'Copy nahi hua',
  print:'Print',explain:'Wazahat',why:'Wazahat:',plan:'Plan — sawal kesy solve hoga',question:'Sawal',
@@ -4760,6 +4820,66 @@ function vtListen(){
 /* ===== Photo se sawal: camera/gallery -> OCR -> hal =====
    Tesseract.js sirf photo feature use karne par lazy-load hota hai,
    aam app loading bhaari nahi hoti. English + Urdu dono data. */
+const INSTALL_SVG='<svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7"/><path d="m8.8 11 3.2 3.2L15.2 11"/><path d="M10 18.5h4"/></svg>';
+/* ===== Chrome Install app =====
+   Chrome jab tayyar hota hai to beforeinstallprompt bhejta hai —
+   usay sambhal kar rakho, button dabane par asal prompt khulega.
+   Prompt na mile (purana Chrome, iPhone, ya pehle se installed)
+   to asaan rehnumai wala box khulta hai. */
+let deferredInstall=null,appInstalled=false;
+try{
+  appInstalled=!!(window.matchMedia&&
+    (matchMedia('(display-mode: standalone)').matches||
+     matchMedia('(display-mode: minimal-ui)').matches))||
+    navigator.standalone===true;
+}catch(e){}
+addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredInstall=e;updateInstallBtn()});
+addEventListener('appinstalled',()=>{
+  appInstalled=true;deferredInstall=null;updateInstallBtn();installGuideClose()});
+function isIOSDevice(){
+  try{return /iPad|iPhone|iPod/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){return false}}
+function updateInstallBtn(){
+  const btn=document.getElementById('installBtn');if(!btn)return;
+  const txt=document.getElementById('installBtnTxt');
+  const hint=document.getElementById('installBtnHint');
+  if(appInstalled){
+    btn.classList.add('is-done');btn.setAttribute('aria-disabled','true');
+    if(txt)txt.textContent=t('installDone');
+    if(hint)hint.textContent=t('installDoneHint');
+  }else{
+    btn.classList.remove('is-done');btn.removeAttribute('aria-disabled');
+    if(txt)txt.textContent=t('installBtn');
+    if(hint)hint.textContent=t('installHint');
+  }}
+function installGuideOpen(){
+  const m=document.getElementById('installModal');if(!m)return;
+  const ios=isIOSDevice();
+  const steps=ios?[t('installIos1'),t('installIos2'),t('installIos3')]
+                 :[t('installChrome1'),t('installChrome2'),t('installChrome3')];
+  document.getElementById('installTitle').textContent=t('installTitle');
+  document.getElementById('installBenefit').textContent=t('installBenefit');
+  document.getElementById('installNote').textContent=ios?'':t('installNote');
+  document.getElementById('installClose').textContent=t('installClose');
+  document.getElementById('installOk').textContent=t('installOk');
+  document.getElementById('installSteps').innerHTML=
+    steps.map((st,i)=>`<li><span class="no">${i+1}</span><span>${escH(st)}</span></li>`).join('');
+  m.hidden=false}
+function installGuideClose(){
+  const m=document.getElementById('installModal');if(m)m.hidden=true}
+async function installTap(){
+  if(appInstalled)return;
+  if(deferredInstall){
+    const promptEvent=deferredInstall;deferredInstall=null;
+    try{
+      promptEvent.prompt();
+      const choice=await promptEvent.userChoice;
+      if(choice&&choice.outcome==='accepted'){appInstalled=true;updateInstallBtn()}
+    }catch(e){installGuideOpen()}
+    return;
+  }
+  installGuideOpen()}
 const CAM_SVG='<svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>';
 const GAL_SVG='<svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg>';
 function ocrCleanLine(line){
@@ -4979,12 +5099,16 @@ function buildUI(){
     <span class="va-txt"><b>${t('photoGal')}</b><small>${t('photoGalHint')}</small></span>
     <span class="va-chev" aria-hidden="true">›</span></button>
   </div>
+  <button type="button" class="voice-ask install-ask" id="installBtn" data-install aria-label="${t('installBtn')}">
+    <span class="va-ic">${INSTALL_SVG}</span>
+    <span class="va-txt"><b id="installBtnTxt">${t('installBtn')}</b><small id="installBtnHint">${t('installHint')}</small></span>
+    <span class="va-chev" aria-hidden="true">›</span></button>
   <div id="toolGroups">${GROUPS.map((g,gi)=>`<section class="grp g${gi}"><h3>${escH(groupName(g))}</h3><div class="tgrid">${g.tools.map(tool=>`<button type="button" class="tcard" data-open="${tool.id}"><span class="ti">${tool.ic}</span><b>${escH(toolName(tool))}</b></button>`).join('')}</div></section>`).join('')}</div>
   <p class="no-match" id="noMatch" hidden>${t('noMatch')}</p>
   <section class="recent" id="recent" hidden></section>`;
   $('#panels').innerHTML=TOOLS.map(tool=>`<section class="panel" id="panel-${tool.id}" hidden>${trHTML(PANELS[tool.id])}</section>`).join('');
   pctLabels(true);geoInputs();cuFields();matFields();raFields(false);seqFields(false);cvUnits();
-  probFields();cxFields();bnFields();vrFields();renderHistory();applyFilter();addMicButtons()}
+  probFields();cxFields();bnFields();vrFields();renderHistory();applyFilter();addMicButtons();updateInstallBtn()}
 function setLang(l){
   if(l===LANG)return;
   stopSpeak();
@@ -5044,6 +5168,8 @@ function mount(){
   $('#vtType').addEventListener('keydown',e=>{if(e.key==='Enter')vtSendQ()});
   document.addEventListener('pointerdown',e=>{if(e.target.closest('.kbd button,.numpad button'))e.preventDefault()});
   document.addEventListener('click',e=>{
+    if(e.target.closest('[data-install]')){installTap();return}
+    if(e.target.closest('#installClose,#installOk')){installGuideClose();return}
     if(e.target.closest('[data-voice-open]')){vtOpen();return}
     if(e.target.closest('[data-photo-cam]')){photoPick('cam');return}
     if(e.target.closest('[data-photo-gal]')){photoPick('gal');return}

@@ -1,1 +1,50 @@
-{"background_color": "#4F46E5", "categories": ["education", "utilities"], "description": "Class 9, 10, 11 aur 12 ke math sawal step by step — English aur Roman Urdu wazahat ke sath.", "dir": "ltr", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "icons/icon.svg", "type": "image/svg+xml"}, {"purpose": "any", "sizes": "192x192", "src": "icons/icon-192.png", "type": "image/png"}, {"purpose": "any", "sizes": "512x512", "src": "icons/icon-512.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "192x192", "src": "icons/maskable-192.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "512x512", "src": "icons/maskable-512.png", "type": "image/png"}], "id": "./", "lang": "ur", "name": "Asaan Calculator", "orientation": "portrait", "scope": "./", "short_name": "Asaan Calc", "start_url": "./", "theme_color": "#4F46E5"}
+{
+  "name": "Asaan Calculator",
+  "short_name": "Asaan Calc",
+  "description": "Class 9, 10, 11 aur 12 ke math sawal step by step — English aur Roman Urdu wazahat ke sath.",
+  "lang": "ur",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#4F46E5",
+  "background_color": "#4F46E5",
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
