@@ -163,6 +163,27 @@ textarea{min-height:76px;resize:vertical}
 .copy{border:1.5px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;
   padding:7px 12px;font-weight:700;font-size:.86rem;min-height:42px;white-space:nowrap}
 .wz-btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* Teacher wazahat */
+.teacher{margin:11px 13px 2px;background:linear-gradient(120deg,#FFF7ED,#FDF2F8);border:1.5px solid #FED7AA;border-radius:14px;padding:12px 14px;display:grid;gap:9px}
+.teacher-h{font-weight:800;color:var(--orange,#EA580C);font-size:1.05rem}
+.t-sec h4{margin:0 0 3px;font-size:.98rem;color:#7C3AED}
+.t-sec p{margin:0;font-size:.96rem;line-height:1.6}
+.t-vals{display:grid;gap:4px;margin:2px 0 0;padding:0;list-style:none}
+.t-vals li{background:rgba(255,255,255,.75);border:1px solid #FDE68A;border-radius:9px;padding:6px 10px;font-size:.96rem;overflow-wrap:anywhere}
+.t-vals b{font-family:var(--f-math);color:#B45309}
+.t-formula{font-family:var(--f-math);font-size:1.12rem;background:#fff;border:1.5px dashed #C4B5FD;border-radius:10px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.t-kya{font-size:.96rem;line-height:1.6;background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:10px;padding:8px 11px;overflow-wrap:anywhere}
+.t-kya b{color:#B45309}
+.t-kesy{background:#fff;border:1.5px solid #DDD6FE;border-radius:11px;padding:8px 12px;display:grid;gap:3px}
+.t-kesy-h{font-size:.85rem;font-weight:700;color:#7C3AED}
+.t-kesy .sm,.t-kesy .sl{font-size:1.14rem}
+mark.hl{background:#FDE68A;color:inherit;border-radius:5px;padding:0 3px;font-weight:700}
+.galti{margin:11px 13px;background:#FEF2F2;border:1.5px solid #FECACA;border-left:5px solid #EF4444;border-radius:12px;padding:10px 13px;font-size:.96rem;line-height:1.6}
+.galti b{color:#DC2626;display:block;margin-bottom:2px}
+.sheet.no-waz .teacher,.sheet.no-waz .galti,.sheet.no-waz .t-kya,.sheet.no-waz .t-kesy-h{display:none}
+.sheet.no-waz .t-kesy{border:0;padding:0;background:transparent}
+@media print{.teacher,.galti,.t-kesy{break-inside:avoid;border:1px solid #bbb;background:#fff}mark.hl{background:#eee}}
 .plan{margin:11px 13px 2px;background:var(--orange-soft);border:1.5px solid #fed7aa;
   border-radius:12px;padding:10px 13px}
 .plan-h{font-weight:700;color:var(--orange);margin-bottom:4px;font-size:1.02rem}
@@ -3134,7 +3155,7 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  solve:'Solve ✓',example:'Tap an example:',howType:'How to type it (help)',
  answer:'Your answer',solution:'Step-by-step solution',copy:'Copy',copied:'Copied ✓',copyFail:'Copy failed',
  print:'Print',explain:'Explanation',why:'Why:',plan:'Plan — how this will be solved',question:'Question',
- check:'Check',meaning:'What the answer means:',now:'Now:',
+ check:'Check',meaning:'What the answer means:',now:'Now:',tSamjho:'1. First understand the question',tDiye:'2. Recognise the given numbers',tFormula:'3. Formula / method',tKya:'What to do:',tKesy:'Write it on your copy like this:',tKyun:'Why — what will happen:',tGalti:'⚠ Avoid this common mistake',tStep:'Step',tNums:'Your numbers in this line:',tTeacher:'👩‍🏫 Teacher explanation — step by step',
  errHead:'Please check the question',errGeneric:'This question could not be solved with this tool. Check it or write it another way.',
  liveHint:'Keep typing — the answer updates by itself',
  listen:'🔊 Listen',stop:'⏹ Stop',speak:'Speak',listening:'Listening… speak your question, then stop — the answer will come by itself, or tap “Done”.',
@@ -3173,7 +3194,7 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  solve:'Hal Karo ✓',example:'Misal par tap karo:',howType:'Sawal kesy likhen (madad)',
  answer:'Jawab',solution:'Step-by-step hal',copy:'Copy',copied:'Copy ho gaya ✓',copyFail:'Copy nahi hua',
  print:'Print',explain:'Wazahat',why:'Wazahat:',plan:'Plan — sawal kesy solve hoga',question:'Sawal',
- check:'Check — tasdeeq',meaning:'Jawab ka matlab:',now:'Ab:',
+ check:'Check — tasdeeq',meaning:'Jawab ka matlab:',now:'Ab:',tSamjho:'1. Pehle sawal ko samjho',tDiye:'2. Diye gaye number pehchano',tFormula:'3. Formula / tareeqa',tKya:'Kya karna hai:',tKesy:'Copy par aesy likho:',tKyun:'Kyun — is se kya hoga:',tGalti:'⚠ Aam galti se bacho',tStep:'Step',tNums:'Is line mein tumhare number:',tTeacher:'👩‍🏫 Ustaad ki tarah samjho — step by step',
  errHead:'Sawal check karo',errGeneric:'Ye sawal is tool se hal nahi hua. Sawal check karo ya doosre tareeqe se likho.',
  liveHint:'Type karte raho — jawab khud update hoga',
  listen:'🔊 Sunao',stop:'⏹ Roko',speak:'Bol kar likho',listening:'Sun raha hun… sawal bol kar ruk jayein, jawab khud ayega — ya “Ho gaya” dabayein.',
@@ -4032,6 +4053,8 @@ const WAZ=[
 [/sum of the parts/i,'Ratio ke saare hisse jama kiye gaye hain. Kul raqam ko is total par baantne se aik hisse ki value milti hai, phir har hissa usi se nikalta hai.'],
 [/multiply by the number/i,'Percent ko number par lagaya gaya hai: number × percent ÷ 100.'],
 [/diameter|circumference|perimeter|volume/i,'Shape ka formula laga hai: diameter = 2r, circumference = 2πr, perimeter saari sides ka jama, aur volume woh jagah hai jo shape gher-ti hai. Values rakh kar hisab kiya gaya hai.'],
+[/^addition$|^subtraction$/i,'Fractions jama/minus karne se pehle neeche wale number (denominators) barabar karo: dono ka LCM nikalo, har fraction ko usi denominator par lao, phir sirf oopar wale number (numerators) jama/minus karo. Neeche wala number waisa hi rehta hai.','Before adding/subtracting fractions, make the denominators equal: find their LCM, rewrite each fraction with that denominator, then add/subtract only the numerators. The denominator stays the same.'],
+[/^multiplication$|^division$|^power$/i,'Ab is operation ki baari hai (BODMAS). Fractions multiply karte waqt oopar se oopar, neeche se neeche multiply karo; divide karte waqt doosri fraction ko ulta kar ke multiply kar do.','Now this operation’s turn (BODMAS). Multiplying fractions: top × top, bottom × bottom. Dividing: flip the second fraction and multiply.'],
 [/^answer$/i,'Ye final jawab hai jo oopar wale steps se nikla hai.'],
 [/^rule$/i,'Ye woh rule ya formula hai jo is sawal par lag raha hai. Rule pehle likh lene se hisab mein ghalti kam hoti hai.'],
 [/linear part/i,'Equation ka linear hissa alag kar ke hal kiya gaya hai, taake x ki value saaf mil jaye.'],
@@ -4094,10 +4117,174 @@ function checkWaz(id,res){
 const WZ_KEY='multiple-calculator-wazahat-v1';
 let wzOn=true;try{wzOn=localStorage.getItem(WZ_KEY)!=='off'}catch(e){}
 function wzSave(){try{localStorage.setItem(WZ_KEY,wzOn?'on':'off')}catch(e){}}
+
+/* ===== Teacher wazahat: ustaad ki tarah samjhana =====
+   Har hal: sawal samjho -> diye gaye number naam ke sath -> khaali formula
+   -> har step (kya karna / copy par kesy likhna / kyun) -> aam galti -> check. */
+const T_FORMULA={
+calc:'BODMAS: brackets → powers → ÷ × → + −',eq:'ax² + bx + c = 0  →  x = (−b ± √(b² − 4ac)) / 2a',
+ineq:'pehle = wali equation, phir sign chart',alg:'(a+b)² = a² + 2ab + b² · a² − b² = (a−b)(a+b)',
+sys:'x = Dx/D ,  y = Dy/D  (Cramer rule)',calcu:'d/dx xⁿ = n·xⁿ⁻¹  ·  ∫xⁿ dx = xⁿ⁺¹/(n+1) + C',
+mat:'A⁻¹ = adj(A) / det(A)',num:'number = prime factors ka product',
+hcf:'HCF = common primes (chhoti power) · LCM = saare primes (bari power)',
+ratio:'a : b  →  har hissa = kul × (apna ratio / ratio ka total)',
+seq:'AP: aₙ = a + (n−1)d · GP: aₙ = a·rⁿ⁻¹',pct:'percent = (hissa / kul) × 100',
+int:'SI = P×R×T/100 · A = P(1 + R/100)ⁿ',conv:'nayi value = purani value × conversion factor',
+geo:'area / perimeter / volume ka shape wala formula',stat:'mean = kul jama / kul tadaad',
+graph:'y = f(x) · root wahan jahan y = 0',quad:'D = b² − 4ac · x = (−b ± √D) / 2a',
+sets:'n(A∪B) = n(A) + n(B) − n(A∩B)',variation:'y = kx (direct) · xy = k (inverse)',
+binom:'(a+b)ⁿ ki har term: T(r+1) = nCr · aⁿ⁻ʳ · bʳ',
+partial:'bare fraction = chhote fractions ka jama, har factor ke liye aik',
+prob:'P = favourable outcomes / kul outcomes',
+coord:'distance = √((x₂−x₁)² + (y₂−y₁)²) · slope m = (y₂−y₁)/(x₂−x₁)',
+tri:'a² = b² + c² − 2bc·cos A · a/sin A = b/sin B = c/sin C',
+vector:'|a| = √(x²+y²+z²) · a·b = a₁b₁ + a₂b₂ + a₃b₃',
+conic:'x²/a² + y²/b² = 1 (ellipse) · (x−h)² + (y−k)² = r² (circle)',
+complex:'z = a + bi · i² = −1 · |z| = √(a² + b²)',
+limit:'lim f(x) — x qareeb jaye to f(x) kahan jata hai'};
+const T_GALTI={
+calc:['BODMAS bhoolna sab se aam galti hai — 2 + 3 × 4 mein pehle 3 × 4 hoga, 2 + 3 nahi.','Forgetting BODMAS is the most common mistake — in 2 + 3 × 4, do 3 × 4 first, not 2 + 3.'],
+eq:['b ka sign ghalat lena: 2x² − 5x + 3 mein b = −5 hai, 5 nahi. Minus hamesha number ke sath chipka rehta hai.','Taking the wrong sign of b: in 2x² − 5x + 3, b = −5, not 5. The minus stays attached to the number.'],
+ineq:['−1 se multiply/divide karne par < > ka rukh ulta ho jata hai — ye bhoolne se poora jawab ulta ho jata hai.','Multiplying/dividing by −1 flips < and >. Forgetting this reverses the whole answer.'],
+alg:['(a + b)² ko a² + b² likhna galti hai — darmiyan wala 2ab lazmi ata hai.','Writing (a + b)² as a² + b² is wrong — the middle 2ab must come.'],
+sys:['Cramer mein column badalna bhoolna: x ke liye pehla column constants se badalta hai, y ke liye doosra.','In Cramer, x replaces the first column with constants, y replaces the second — do not mix them.'],
+calcu:['Derivative mein power neeche la kar power mein se 1 kam karna hai; integral mein is ka ulta. Dono ko milana aam galti hai.','Derivative: bring the power down and subtract 1. Integral is the reverse. Mixing them is the common mistake.'],
+mat:['Matrix multiply mein row × column hota hai, entry × entry nahi. Aur AB aur BA aam tor par barabar nahi hote.','Matrix multiplication is row × column, not entry × entry. And AB is usually not equal to BA.'],
+num:['1 prime number nahi hai — prime ke sirf do factors hote hain: 1 aur wohi number.','1 is not a prime number — a prime has exactly two factors: 1 and itself.'],
+hcf:['HCF mein chhoti power, LCM mein bari power — ulta karne se dono jawab aapas mein badal jate hain.','HCF takes the smaller power, LCM the bigger power — reversing them swaps the answers.'],
+ratio:['Ratio ke hisse seedha raqam par nahi lagte — pehle ratio ka total nikal kar aik hisse ki value nikalo.','Do not apply ratio parts directly to the amount — first find the value of one part using the ratio total.'],
+seq:['AP mein (n−1)d hai, nd nahi — pehli term par d zero dafa lagta hai. GP mein bhi power n−1 hai.','AP uses (n−1)d, not nd — the first term has zero d. GP power is also n−1.'],
+pct:['Profit/loss percent hamesha cost price (CP) par nikalta hai, selling price par nahi.','Profit/loss percent is always on cost price (CP), never on selling price.'],
+int:['T hamesha saalo mein rakho — mahine diye hon to pehle 12 se divide karo.','T must be in years — if months are given, divide by 12 first.'],
+conv:['Bari unit se chhoti unit par number bara hota hai, chhoti se bari par chhota — ulta ho to samjho factor ulta laga.','Big unit to small unit makes the number bigger; small to big makes it smaller. If reversed, the factor is upside down.'],
+geo:['Area ki unit square (cm²) aur volume ki cubic (cm³) hoti hai — unit likhna bhoolne par number kat-te hain.','Area unit is square (cm²), volume is cubic (cm³) — forgetting units loses marks.'],
+stat:['Median se pehle numbers ko chhote se bare ki tartib mein rakhna lazmi hai, warna darmiyan wali value ghalat ayegi.','Before the median, arrange numbers in ascending order, otherwise the middle value will be wrong.'],
+graph:['Root wahan hai jahan graph x-axis ko kaat-ta hai (y = 0), y-axis wali jagah y-intercept hai — dono ko milana aam galti hai.','Roots are where the graph cuts the x-axis (y = 0); the y-axis crossing is the y-intercept. Do not mix them.'],
+quad:['b = −5 ho to −b = +5 hoga. Formula mein −b likhte waqt sign ulta karna hi sab se zyada galti hoti hai.','If b = −5 then −b = +5. Flipping the sign when writing −b is where most mistakes happen.'],
+sets:['Union mein common elements do dafa nahi gine jate — is liye n(A∪B) mein n(A∩B) minus hota hai.','Common elements are not counted twice in a union — that is why n(A∩B) is subtracted.'],
+variation:['Pehle k nikalo, phir nayi value lagao. k nikale baghair seedha proportion lagane se inverse wale sawal ghalat ho jate hain.','Find k first, then use the new value. Skipping k makes inverse questions go wrong.'],
+binom:['Pehli term T₁ hai lekin formula mein r = 0 hota hai — term number aur r mein hamesha 1 ka farq hai.','The first term is T₁ but r = 0 in the formula — term number and r always differ by 1.'],
+partial:['Har factor ke liye alag fraction likhna hai; koi factor reh jaye to A, B ki values ghalat ayengi.','Write a separate fraction for every factor; missing one makes A and B wrong.'],
+prob:['Probability hamesha 0 aur 1 ke darmiyan hoti hai. Jawab 1 se bara aye to samjho oopar neeche ulta ho gaya.','Probability is always between 0 and 1. An answer above 1 means top and bottom are swapped.'],
+coord:['Slope mein oopar y ka farq, neeche x ka farq — ulta karne se slope ulta (reciprocal) aa jata hai.','Slope: y-difference on top, x-difference below. Swapping gives the reciprocal.'],
+tri:['Cosine rule mein darmiyan wala angle woh hai jo dono sides ke beech ho; ghalat angle rakhne se side ghalat ayegi.','In the cosine rule the angle must be the one between the two sides; the wrong angle gives the wrong side.'],
+vector:['Dot product ka jawab aik number hota hai, cross product ka jawab aik vector — dono ko milana aam galti hai.','Dot product gives a number, cross product gives a vector — do not mix them.'],
+conic:['x² aur y² ke coefficients ke sign dekho: aik hi sign ellipse/circle, mukhalif sign hyperbola. Sign bhoolne se qisam ghalat pehchani jati hai.','Check the signs of x² and y²: same sign ellipse/circle, opposite signs hyperbola.'],
+complex:['i² = −1 hai, +1 nahi. Multiplication mein yehi aik galti poora jawab badal deti hai.','i² = −1, not +1. This one mistake changes the whole answer.'],
+limit:['0/0 jawab nahi hai — ye ishara hai ke factorize/cancel karna hai, phir value rakhni hai.','0/0 is not an answer — it is a signal to factorize and cancel, then substitute.']};
+/* Har step par "kya karna hai" — title ke pattern se, ustaad ke lehje mein */
+const T_ACT=[
+[/question \(as understood\)|equation \(as understood\)|expression \(as understood\)|function \(as understood\)/i,'Sab se pehle sawal ko saaf saaf copy par likho, bilkul wesy jesy neeche likha hai. Check kar lo ke number aur nishan (+ − × ÷) sahi likhe hain.','First write the question neatly on your copy, exactly as shown below. Check every number and sign (+ − × ÷).'],
+[/^given/i,'Sawal mein jo jo values di gayi hain, woh alag alag likh lo — naam ke sath. Ustaad hamesha yahin se shuru karta hai.','Write down every given value separately, with its name. A teacher always starts here.'],
+[/identify a, b, c|standard form/i,'Equation ko ax² + bx + c = 0 ki shakal mein dekho. x² ke sath wala number a hai, x ke sath wala b, aur akela number c. Teeno alag likh lo, sign samet.','Look at the equation as ax² + bx + c = 0. The number with x² is a, with x is b, and the lone number is c. Write all three with their signs.'],
+[/discriminant/i,'Ab D nikalo: pehle b ko square karo, phir 4 × a × c nikalo, phir minus karo. Formula mein jahan b hai wahan b ki value, jahan a hai wahan a ki, jahan c hai wahan c ki rakho.','Now find D: square b, then find 4 × a × c, then subtract. Wherever the formula has b put b\u2019s value, a put a\u2019s, c put c\u2019s.'],
+[/quadratic formula|roots by quadratic formula|complex roots|both roots/i,'Ab formula x = (−b ± √D) / 2a mein values rakho: −b ki jagah b ka ulta sign, √ ke andar D ki value, neeche 2 × a. Phir ± ki wajah se do hisaab karo: aik dafa +, aik dafa −.','Now put values into x = (−b ± √D) / 2a: opposite sign of b for −b, D inside the root, 2 × a below. Then do two calculations for ±: once +, once −.'],
+[/nature of roots/i,'D ki value dekho: D > 0 to do alag real roots, D = 0 to barabar roots, D < 0 to complex roots. Bas D ka sign dekh kar likh do.','Look at D: D > 0 two different real roots, D = 0 equal roots, D < 0 complex roots. Just read the sign of D and write it.'],
+[/sum and product/i,'Shortcut lagao: roots ka jama = −b/a aur zarb = c/a. a, b, c ki values rakho aur divide kar do — roots nikale baghair jawab mil jayega.','Use the shortcut: sum of roots = −b/a, product = c/a. Put a, b, c and divide — no need to find the roots.'],
+[/vertex/i,'Vertex ka x = −b/2a se nikalo, phir wohi x equation mein rakh kar y nikalo. Dono mil kar point (x, y) ban jata hai.','Find vertex x from −b/2a, then put that x back into the equation to get y. Together they make the point (x, y).'],
+[/move everything|all terms on one side/i,'Saari terms ko barabar (=) ke aik taraf le ao. Jo term doosri taraf jaye, us ka sign ulta ho jata hai: + wala − ban jata hai, − wala +. Doosri taraf 0 reh jayega.','Bring all terms to one side of =. A term that crosses changes its sign: + becomes −, − becomes +. The other side becomes 0.'],
+[/expand|multiply out|multiply every term/i,'Brackets kholo: bracket ke bahar wali cheez ko andar ki har term se aik aik kar ke multiply karo. Koi term reh na jaye.','Open the brackets: multiply the outside term with every term inside, one by one. Leave nothing out.'],
+[/combine like terms/i,'Aik jaisi terms ko jama karo: x² wali x² se, x wali x se, akele number akele se. Mukhtalif qisam ki terms aapas mein nahi milteen.','Add like terms: x² with x², x with x, lone numbers with lone numbers. Different kinds never mix.'],
+[/common factor|take out/i,'Har term mein jo cheez common hai, usay bracket se bahar nikalo. Andar woh bachega jo common se divide karne par reh jata hai.','Take out what is common in every term. Inside the bracket stays what is left after dividing by the common part.'],
+[/factor/i,'Expression ko factors mein toro — yani do brackets ka product banao jinhein multiply karne se wohi expression wapas bane.','Break the expression into factors — two brackets whose product gives back the same expression.'],
+[/cross multiply/i,'Cross multiply karo: aik taraf ka neeche wala (denominator) doosri taraf ke oopar wale (numerator) se multiply ho jata hai. Fractions khatam ho jayengi.','Cross multiply: the denominator of one side multiplies the numerator of the other. The fractions will disappear.'],
+[/multiply both sides|divide both sides|divide every term/i,'Dono taraf aik hi cheez se multiply/divide karo. Tarazu (balance) ki tarah hai: dono taraf barabar tabdeeli karo to barabari nahi tootti.','Multiply/divide both sides by the same thing. Like a balance: equal change on both sides keeps it equal.'],
+[/(add|subtract) .* (to|from) both sides/i,'Dono taraf aik hi cheez jama/minus karo taake x wali term akeli reh jaye. Jo aik taraf karo, wohi doosri taraf lazmi karo.','Add/subtract the same thing on both sides so the x term is left alone. Whatever you do to one side, do to the other.'],
+[/determinant|cramer|replaced by/i,'Determinant nikalo: pehle aik diagonal ke numbers multiply karo, phir doosri diagonal ke, phir minus karo. Cramer mein jis variable ki value chahiye, us ka column constants se badal do.','Find the determinant: multiply one diagonal, multiply the other, subtract. In Cramer, replace the column of the variable you want with the constants.'],
+[/cofactor|adjoint|inverse|transpose/i,'Formula ki tartib follow karo: pehle cofactor, phir adjoint (rows ko column banao), phir determinant se divide. Aik aik entry alag likho, jaldi mat karo.','Follow the order: cofactor first, then adjoint (rows become columns), then divide by the determinant. Write each entry separately.'],
+[/derivative|differentiate/i,'Har term par power rule lagao: power ko neeche la kar aage likho, aur power mein se 1 kam kar do. Masalan x³ ka derivative 3x² hai — 3 neeche aya, power 3 se 2 ho gayi.','Apply the power rule to each term: bring the power down in front, and reduce the power by 1. E.g. derivative of x³ is 3x².'],
+[/integral|antiderivative|integrate/i,'Integral mein power rule ulta hai: power mein 1 jama karo aur usi nayi power se divide karo. Aakhir mein +C lazmi likho.','Integration reverses the power rule: add 1 to the power and divide by the new power. Always write +C at the end.'],
+[/tangent/i,'Pehle point par slope nikalo (derivative mein x ki value rakho), phir line ki equation y − y₁ = m(x − x₁) mein m aur point rakho.','First find the slope at the point (put x into the derivative), then put m and the point into y − y₁ = m(x − x₁).'],
+[/limit|direct substitution|standard limit|rationalize|0\/0|cancel/i,'Pehle seedha value rakh kar dekho. 0/0 aye to ruk jao — factorize kar ke common factor cancel karo, phir value rakho.','First substitute directly. If 0/0 comes, stop — factorize, cancel the common factor, then substitute.'],
+[/prime|hcf|lcm|factors/i,'Number ko prime factors mein toro: chhote prime (2, 3, 5, 7…) se divide karte jao jab tak 1 na aa jaye. Phir rule lagao.','Break the number into prime factors: keep dividing by small primes (2, 3, 5, 7…) until 1 remains. Then apply the rule.'],
+[/ratio|proportion|share/i,'Pehle ratio ka total nikalo (saare hisse jama karo), phir kul raqam ko total se divide kar ke aik hisse ki value nikalo, phir har hissa usi se multiply karo.','First add the ratio parts for the total, divide the whole amount by the total for one part, then multiply for each share.'],
+[/n-th term|sum|sequence|first few terms/i,'Pehle a (pehli term) aur d ya r pehchano, phir formula mein n ki jagah matlooba term number rakho.','First identify a (first term) and d or r, then put the required term number in place of n.'],
+[/percent|profit|loss|discount/i,'Percent ka asool yaad rakho: hissa ÷ kul × 100. Pehle pehchano hissa kya hai aur kul kya hai, phir values rakho.','Remember: percent = part ÷ whole × 100. First identify the part and the whole, then substitute.'],
+[/interest|amount/i,'Formula mein P (asal raqam), R (sharah) aur T (waqt saalo mein) ki values rakho. Compound ho to har muddat ke baad interest asal mein shamil hota hai.','Put P (principal), R (rate) and T (time in years) into the formula. In compound interest, interest joins the principal each period.'],
+[/conversion|convert|unit/i,'Conversion factor se multiply ya divide karo. Bari unit se chhoti par number bara hoga — ye check kar lo ke jawab samajh mein ata hai.','Multiply or divide by the conversion factor. Big unit to small makes the number bigger — check the answer makes sense.'],
+[/area|perimeter|volume|circumference|diameter|heron/i,'Shape ka formula pehle khaali likho, phir har letter ki jagah us ki value rakho, phir hisaab karo. Unit aakhir mein lazmi likho.','Write the shape\u2019s formula empty first, then replace each letter with its value, then calculate. Always write the unit.'],
+[/sine rule|cosine rule|angles|triangle|third angle/i,'Pehle dekho kya diya hai: do sides aur darmiyan wala angle ho to cosine rule, side ke samne wala angle ho to sine rule. Values formula mein rakho.','See what is given: two sides with included angle → cosine rule; a side with opposite angle → sine rule. Substitute the values.'],
+[/distance|midpoint|slope|equation of line|centroid/i,'Points ke coordinates pehchano: pehla point (x₁, y₁), doosra (x₂, y₂). Phir formula mein jahan x₁ hai wahan pehle point ka x, jahan x₂ hai wahan doosre ka x rakho.','Identify coordinates: first point (x₁, y₁), second (x₂, y₂). Put first point\u2019s x where x₁ is, second\u2019s where x₂ is.'],
+[/mean|median|mode|range|standard deviation/i,'Data ko pehle saaf likho. Mean ke liye sab jama kar ke tadaad se divide; median ke liye pehle chhote se bara tartib do.','Write the data neatly. Mean: add all and divide by count. Median: arrange in ascending order first.'],
+[/graph|roots — where|y-intercept|table of values|bisection/i,'x ki values rakh rakh kar y nikalo aur table banao. Jahan y = 0 ho wahan root hai — graph wahan x-axis ko kaat-ta hai.','Put x values one by one to get y and make a table. Where y = 0 is a root — the graph cuts the x-axis there.'],
+[/complex|conjugate|modulus|argument|polar/i,'Real hissa aur imaginary hissa alag alag sambhalo. i² aye to foran −1 likh do — yehi is sawal ki chaabi hai.','Handle real and imaginary parts separately. Whenever i² appears, write −1 at once — that is the key.'],
+[/probability|outcomes|ways|complement|without replacement|conditional/i,'Pehle kul outcomes gino, phir favourable (jo sawal mangta hai). Probability = favourable ÷ kul. "Kam az kam aik" ho to ulta hisaab (1 − aik bhi nahi) asaan hai.','Count total outcomes first, then favourable ones. Probability = favourable ÷ total. For "at least one", use 1 − none.'],
+[/binomial|general term/i,'General term T(r+1) = nCr · aⁿ⁻ʳ · bʳ likho. Khaas term chahiye to pehle r nikalo: term number mein se 1 kam = r.','Write the general term T(r+1) = nCr · aⁿ⁻ʳ · bʳ. For a specific term, r = term number − 1.'],
+[/partial|compare coefficients/i,'Har factor ke liye aik chhota fraction likho, oopar A, B rakho. Phir dono taraf ke coefficients barabar rakh kar A aur B nikalo.','Write one small fraction per factor with A, B on top. Compare coefficients on both sides to find A and B.'],
+[/magnitude|dot product|cross product|unit vector|projection|angle between/i,'Vector ke components alag likho (x, y, z). Magnitude Pythagoras se, dot product mein matching components multiply kar ke jama karo.','Write the components separately (x, y, z). Magnitude by Pythagoras; dot product: multiply matching components and add.'],
+[/union|intersection|complement|difference|subsets|de morgan/i,'Elements likh kar dekho: union mein jo kisi mein bhi ho, intersection mein jo dono mein common ho, complement mein jo universal mein hai lekin set mein nahi.','List the elements: union = in either, intersection = common to both, complement = in universal but not in the set.'],
+[/circle|parabola|ellipse|hyperbola|complete the square|conic/i,'Pehle equation ki shakal dekho aur conic pehchano, phir complete the square kar ke centre/vertex wali shakal mein lao.','First look at the equation\u2019s shape to identify the conic, then complete the square to reveal centre/vertex.'],
+[/variation|use the same k/i,'Pehle di gayi values se k nikalo. k poore sawal mein sabit rehta hai — phir wohi k nayi values par lagao.','First find k from the given values. k stays fixed — then use the same k with the new values.'],
+[/^answer$/i,'Ye final jawab hai. Copy par isay alag line mein saaf likho aur box ya underline kar do taake examiner ko foran nazar aye.','This is the final answer. Write it on its own line and box or underline it so the examiner sees it at once.'],
+[/^rule$/i,'Pehle rule/formula khaali likho — values baad mein rakhenge. Formula pehle likhne se hisaab mein galti kam hoti hai.','Write the rule/formula empty first — values come later. Writing the formula first reduces mistakes.']];
+function tAct(title){
+  const tt=String(title||'').replace(/<[^>]+>/g,' ');
+  for(let i=0;i<T_ACT.length;i++)if(T_ACT[i][0].test(tt))
+    return LANG==='ur'?T_ACT[i][1]:T_ACT[i][2];
+  return LANG==='ur'
+    ?'Ab neeche wali line copy par likho. Pichli line se jo cheez badli hai, wohi is step ka kaam hai — usi par dhyaan do, baqi sab waisa ka waisa hai.'
+    :'Now write the line below on your copy. What changed from the previous line is the work of this step — focus on that; the rest stays the same.'}
+function tNums(html){
+  const txt=String(html||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
+  const found=txt.match(/−?\d+(?:\.\d+)?/g)||[];
+  return [...new Set(found)].slice(0,6)}
+function hlMath(html){
+  const s=String(html||'');let idx=-1,inTag=false;
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(ch==='<')inTag=true;else if(ch==='>')inTag=false;
+    else if(ch==='='&&!inTag)idx=i}
+  if(idx<0||idx>s.length-2)return s;
+  return s.slice(0,idx+1)+' <mark class="hl">'+s.slice(idx+1).trim()+'</mark>'}
+function diyeGaye(id,res,inputs){
+  const ur=LANG==='ur';const rows=[];
+  const all=(res.steps||[]).map(x=>String(x.m||'')).join(' ');
+  const mABC=all.match(/a\s*=\s*(−?[\d.\/]+),\s*b\s*=\s*(−?[\d.\/]+),\s*c\s*=\s*(−?[\d.\/]+)/);
+  if(mABC){
+    rows.push(['a = '+mABC[1].trim(),ur?'x² ke sath wala number':'the number with x²']);
+    rows.push(['b = '+mABC[2].trim(),ur?'x ke sath wala number (sign samet)':'the number with x (with its sign)']);
+    rows.push(['c = '+mABC[3].trim(),ur?'akela number, jis ke sath x nahi':'the lone number, without x']);
+  }else{
+    Object.entries(inputs||{}).forEach(([fid,val])=>{
+      const v=String(val).trim();if(!v)return;
+      const lab=document.querySelector('label[for="'+fid+'"]');
+      let name=lab?lab.textContent.trim():'';
+      if(!name||name.length>40)name=fid.replace(/^[a-z]+-/,'').toUpperCase();
+      rows.push([name+' = '+v,''])});
+  }
+  if(!rows.length)return '';
+  return '<ul class="t-vals">'+rows.slice(0,8).map(r=>
+    '<li><b>'+escH(r[0])+'</b>'+(r[1]?' — '+escH(r[1]):'')+'</li>').join('')+'</ul>'}
+function teacherIntro(id,res,inputs){
+  const p=LANG==='ur'?PLANS[id]:(PLANS_EN[id]||PLANS[id]);if(!p)return '';
+  const ur=LANG==='ur';
+  const vals=Object.values(inputs||{}).map(v=>String(v).trim()).filter(Boolean).slice(0,3);
+  const q=vals.length?'<div class="plan-q">'+t('question')+': <b>'+escH(vals.join('  ·  '))+'</b></div>':'';
+  const diye=diyeGaye(id,res,inputs);
+  const formula=T_FORMULA[id]?'<div class="t-formula">'+escH(T_FORMULA[id])+'</div>':'';
+  return '<div class="teacher"><div class="teacher-h">'+t('tTeacher')+'</div>'+q
+    +'<div class="t-sec"><h4>'+t('tSamjho')+'</h4><p>'+escH(p[0])+'</p></div>'
+    +(diye?'<div class="t-sec"><h4>'+t('tDiye')+'</h4>'+diye+'</div>':'')
+    +'<div class="t-sec"><h4>'+t('tFormula')+'</h4>'+formula+'<p>'+escH(p[1])+'</p></div></div>'}
+function galtiBox(id){
+  const g=T_GALTI[id];if(!g)return '';
+  return '<div class="galti"><b>'+t('tGalti')+'</b>'+escH(LANG==='ur'?g[0]:g[1])+'</div>'}
+function teacherStep(s,i){
+  const nums=tNums(s.m);
+  const numsNote=nums.length?'<br><span class="t-nums">'+t('tNums')+' <b>'+escH(nums.join(', '))+'</b></span>':'';
+  const kesy=(s.m?'<div class="sm">'+hlMath(s.m)+'</div>':'')
+    +(s.lines||[]).map(l=>'<div class="sl">'+hlMath(l)+'</div>').join('')
+    +(s.n?'<div class="sn">'+s.n+'</div>':'')
+    +(s.after?'<div class="sa">'+t('now')+' <span class="math">'+s.after+'</span></div>':'');
+  return '<li><span class="no">'+(i+1)+'</span><div class="sb">'
+    +'<div class="st">'+t('tStep')+' '+(i+1)+' — '+s.t+'</div>'
+    +'<div class="t-kya"><b>1. '+t('tKya')+'</b> '+escH(tAct(s.t))+numsNote+'</div>'
+    +'<div class="t-kesy"><span class="t-kesy-h">2. '+t('tKesy')+'</span>'+kesy+'</div>'
+    +'<div class="waz"><b>3. '+t('tKyun')+'</b> '+escH(wazFor(s.t))+'</div>'
+    +'</div></li>'}
 function renderRes(out,res,id){
-  const st=res.steps.map((s,i)=>`<li><span class="no">${i+1}</span><div class="sb"><div class="st">${s.t}</div>${s.m?`<div class="sm">${s.m}</div>`:''}${(s.lines||[]).map(l=>`<div class="sl">${l}</div>`).join('')}${s.n?`<div class="sn">${s.n}</div>`:''}${s.after?`<div class="sa">${t('now')} <span class="math">${s.after}</span></div>`:''}<div class="waz"><b>${t('why')}</b> ${escH(wazFor(s.t))}</div></div></li>`).join('');
+  const st=res.steps.map((s,i)=>teacherStep(s,i)).join('');
   out.innerHTML=`<section class="answer"><div class="lbl">✓ ${t('answer')}</div><div class="ans">${res.answer}</div>${res.sub?`<div class="ans-sub">${res.sub}</div>`:''}</section>
-<section class="sheet${wzOn?'':' no-waz'}"><div class="sheet-h"><h3>${t('solution')}</h3><span class="sheet-actions"><button type="button" class="copy voice-btn">${t('listen')}</button><button type="button" class="copy wz-btn" aria-pressed="${wzOn}">${t('explain')} ${wzOn?'ON':'OFF'}</button><button type="button" class="copy copy-btn">${t('copy')}</button><button type="button" class="copy print-btn">${t('print')}</button></span></div>${planFor(id,snapshotInputs(id))}<ol class="steps">${st}</ol><div class="check"><div class="ck-h">✓ ${t('check')}</div>${(res.check||[]).map(c=>`<div class="ck">${c}</div>`).join('')}${checkWaz(id,res)}</div></section>`;
+<section class="sheet${wzOn?'':' no-waz'}"><div class="sheet-h"><h3>${t('solution')}</h3><span class="sheet-actions"><button type="button" class="copy voice-btn">${t('listen')}</button><button type="button" class="copy wz-btn" aria-pressed="${wzOn}">${t('explain')} ${wzOn?'ON':'OFF'}</button><button type="button" class="copy copy-btn">${t('copy')}</button><button type="button" class="copy print-btn">${t('print')}</button></span></div>${teacherIntro(id,res,snapshotInputs(id))}<ol class="steps">${st}</ol>${galtiBox(id)}<div class="check"><div class="ck-h">✓ ${t('check')}</div>${(res.check||[]).map(c=>`<div class="ck">${c}</div>`).join('')}${checkWaz(id,res)}</div></section>`;
   out.querySelector('.copy-btn').addEventListener('click',e=>copyHal(out,e.currentTarget));
   const vb=out.querySelector('.voice-btn');
   if(vb)vb.addEventListener('click',()=>toggleSpeak(out,vb));
@@ -4113,7 +4300,7 @@ function renderErr(out,e){
   const msg=e instanceof MErr?e.message:t('errGeneric');
   out.innerHTML=`<div class="err" role="alert"><b>${t('errHead')}</b><p>${escH(msg)}</p></div>`}
 function toText(el){let out='';for(const ch of el.childNodes){if(ch.nodeType===3){out+=ch.nodeValue;continue}if(ch.nodeType!==1)continue;const c=ch.classList;if(c.contains('copy'))continue;
-  if((c.contains('waz')||c.contains('plan')||c.contains('ck-waz'))&&ch.closest('.no-waz'))continue;
+  if((c.contains('waz')||c.contains('plan')||c.contains('ck-waz')||c.contains('teacher')||c.contains('galti')||c.contains('t-kya')||c.contains('t-kesy-h'))&&ch.closest('.no-waz'))continue;
   if(c.contains('frac')){const n=toText(ch.querySelector('.n')).trim(),d=toText(ch.querySelector('.d')).trim();const w=s=>/^[\w.√]+$/.test(s)?s:`(${s})`;out+=`${w(n)}/${w(d)}`;continue}
   if(ch.tagName==='SUP'){const t=toText(ch);out+='^'+(t.length>1?`(${t})`:t);continue}
   if(ch.tagName==='SUB'){out+='_'+toText(ch);continue}
@@ -4800,13 +4987,15 @@ function vtPresent(res,toolId){
     title:vtStrip(st.t),
     text:speechClean(vtStrip(st.t)+'. '+vtStrip(st.m||'')+' '+
       (st.lines||[]).map(vtStrip).join('. ')),
-    waz:wazFor(st.t)}));
+    waz:tAct(st.t)+' '+wazFor(st.t)}));
   const ur=LANG==='ur';
+  const plan=(ur?PLANS[toolId]:(PLANS_EN[toolId]||PLANS[toolId]));
+  const samjho=plan?((ur?'Pehle sawal samjho: ':'First understand the question: ')+plan[0]+' '):'';
   const first=VT.steps.length
     ?(ur?` Pehla step: ${VT.steps[0].text} Agla step sunaoon?`
         :` First step: ${VT.steps[0].text} Shall I tell the next step?`)
     :(ur?' Naya sawal boliye.':' Please ask a new question.');
-  vtSay((ur?'Jawab hai: ':'The answer is: ')+VT.answer+'.'+first,true)}
+  vtSay(samjho+(ur?'Jawab hai: ':'The answer is: ')+VT.answer+'.'+first,true)}
 function vtSolve(raw){
   const det=vtDetectTool(raw);
   const ur=LANG==='ur';
