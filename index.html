@@ -859,6 +859,77 @@ footer p{overflow-wrap:anywhere}
 }
 @media print{#sidebar,#sbOverlay,.burger{display:none!important}}
 
+
+/* ===== Examples library (Misalon ki library) ===== */
+#library{min-width:0}
+.lib-head{background:linear-gradient(120deg,#4F46E5,#7C3AED 55%,#DB2777);color:#fff;
+  border-radius:18px;padding:16px;margin:14px 0 12px;box-shadow:0 10px 24px rgba(79,70,229,.25)}
+.lib-head h2{margin:0 0 6px;font-size:1.3rem;overflow-wrap:anywhere}
+.lib-head p{margin:0;opacity:.94;overflow-wrap:anywhere}
+.lib-sec{background:#fff;border:1.5px solid #E0E7FF;border-radius:18px;padding:14px;margin:0 0 14px;
+  box-shadow:0 4px 14px rgba(49,46,129,.07);min-width:0}
+.lib-sec>h3{margin:0 0 10px;font-size:1.08rem;color:#312E81;overflow-wrap:anywhere}
+.lib-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.lib-chips button{flex:1 1 auto;min-width:52px;min-height:44px;border-radius:999px;font:inherit;
+  font-weight:800;cursor:pointer;border:1.5px solid #C7D2FE;background:#EEF2FF;color:#4338CA;padding:6px 10px}
+.lib-chips button[aria-pressed="true"]{background:linear-gradient(100deg,#4F46E5,#7C3AED);color:#fff;border-color:transparent}
+.lib-search{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:50px;
+  border:1.5px solid #C7D2FE;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#F8FAFF}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:10px;min-width:0}
+.lib-item{border:1.5px solid #E0E7FF;border-radius:16px;padding:11px;background:linear-gradient(180deg,#fff,#F5F3FF);
+  display:flex;flex-direction:column;gap:8px;min-width:0}
+.lib-open{text-align:left;border:0;background:none;font:inherit;cursor:pointer;padding:2px;min-width:0;color:inherit}
+.lib-open b{display:block;color:#312E81;overflow-wrap:anywhere}
+.lib-q{display:block;margin-top:4px;font-weight:700;color:#1F2937;overflow-wrap:anywhere}
+.lib-meta{display:flex;flex-wrap:wrap;gap:6px}
+.lib-tag{font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 9px;background:#FFEDD5;color:#9A3412}
+.lib-tag.cls{background:#E0E7FF;color:#3730A3}
+.lib-own{min-height:48px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;
+  background:linear-gradient(100deg,#F97316,#DB2777);padding:8px 10px;overflow-wrap:anywhere}
+.lib-empty{color:var(--muted,#64748B);background:#F8FAFF;border:1.5px dashed #C7D2FE;border-radius:14px;
+  padding:14px;overflow-wrap:anywhere}
+.lib-privacy{background:#ECFDF5;border:1.5px solid #A7F3D0;color:#065F46;border-radius:14px;
+  padding:11px 12px;font-weight:700;margin:0 0 12px;overflow-wrap:anywhere}
+.lib-form{display:grid;gap:10px;min-width:0}
+.lib-form label{font-weight:800;color:#312E81;display:block;margin-bottom:5px;overflow-wrap:anywhere}
+.lib-form input[type="text"],.lib-form select,.lib-form textarea{width:100%;box-sizing:border-box;font:inherit;
+  font-size:16px;min-height:50px;border:1.5px solid #C7D2FE;border-radius:14px;padding:10px 12px;background:#fff}
+.lib-form textarea{min-height:64px;resize:vertical}
+.lib-2col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;min-width:0}
+.lib-photo-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px}
+.lib-photo-btns button{min-height:56px;border-radius:14px;font:inherit;font-weight:800;cursor:pointer;padding:8px}
+.lib-cam{border:0;color:#fff;background:linear-gradient(100deg,#0F766E,#059669)}
+.lib-gal{border:2px solid #93C5FD;background:linear-gradient(180deg,#fff,#EFF6FF);color:#1D4ED8}
+#exPreview{width:100%;max-height:240px;object-fit:contain;border-radius:14px;border:1.5px solid #E0E7FF;background:#F8FAFF}
+.lib-save{min-height:54px;border-radius:14px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;
+  background:linear-gradient(100deg,#4F46E5,#7C3AED);padding:10px;overflow-wrap:anywhere}
+.lib-status{font-weight:800;color:#4338CA;min-height:24px;overflow-wrap:anywhere}
+.lib-status.err{color:#B91C1C}
+.lib-mine-item{display:flex;gap:11px;align-items:stretch;text-align:left;width:100%;box-sizing:border-box;
+  border:1.5px solid #E0E7FF;border-radius:16px;padding:10px;background:#fff;font:inherit;cursor:pointer;min-width:0}
+.lib-thumb{flex:0 0 76px;width:76px;height:76px;object-fit:cover;border-radius:12px;background:#EEF2FF}
+.lib-mine-txt{flex:1 1 auto;min-width:0}
+.lib-mine-txt b{display:block;color:#312E81;overflow-wrap:anywhere}
+.lib-mine-txt span{display:block;color:var(--muted,#64748B);font-size:.9rem;overflow-wrap:anywhere;margin-top:3px}
+#exViewer{position:fixed;inset:0;z-index:80;background:rgba(30,27,75,.62);display:flex;
+  align-items:center;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#exViewer[hidden]{display:none!important}
+.exv-card{background:linear-gradient(180deg,#EEF2FF,#fff);width:100%;max-width:640px;max-height:94dvh;overflow:auto;
+  border-radius:20px;padding:14px;box-sizing:border-box;min-width:0}
+.exv-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.exv-head h2{flex:1 1 auto;min-width:0;margin:0;font-size:1.12rem;overflow-wrap:anywhere;color:#312E81}
+.exv-scroll{overflow:auto;border-radius:14px;border:1.5px solid #E0E7FF;background:#fff;margin-top:10px;
+  max-height:58dvh;-webkit-overflow-scrolling:touch}
+.exv-scroll img{display:block;width:100%;height:auto;cursor:zoom-in}
+.exv-scroll.zoom img{width:200%;max-width:none;cursor:zoom-out}
+.exv-note{white-space:pre-wrap;overflow-wrap:anywhere;color:#374151;margin:10px 0 0}
+.exv-hint{color:var(--muted,#64748B);font-size:.88rem;margin:8px 0 0;overflow-wrap:anywhere}
+.exv-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.exv-actions button{flex:1 1 140px;min-width:0;min-height:52px;border-radius:14px;font:inherit;font-weight:800;cursor:pointer;padding:8px}
+.exv-ocr{border:0;color:#fff;background:linear-gradient(100deg,#059669,#047857)}
+.exv-del{border:1.5px solid #FCA5A5;background:#FEF2F2;color:#B91C1C}
+.exv-del.sure{border:0;background:#B91C1C;color:#fff}
+@media print{#library,#exViewer{display:none!important}}
 </style>
 
 </head><body>
@@ -873,7 +944,7 @@ footer p{overflow-wrap:anywhere}
 </div></header>
 <div class="toolbar" id="toolbar" hidden><div class="wrap"><button type="button" id="back" class="back">‹ Wapas</button><span id="cur" class="cur"></span></div></div>
 <div id="sbOverlay"></div><aside id="sidebar" aria-label="Menu"></aside>
-<main class="wrap" id="app"><div id="home" class="home"></div><div id="panels" class="panels"></div></main>
+<main class="wrap" id="app"><div id="home" class="home"></div><div id="library" hidden></div><div id="panels" class="panels"></div></main>
 <footer><div class="wrap"><p id="footNote"></p></div></footer>
 <div id="voiceTutor" hidden role="dialog" aria-label="Math Voice Tutor">
 <div class="vt-head"><h2 id="vtTitle">Math Voice Tutor</h2>
@@ -910,6 +981,20 @@ footer p{overflow-wrap:anywhere}
 <button type="button" class="install-ok" id="installOk">Theek hai ✓</button>
 </div></div>
 
+<input type="file" id="exFileCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="exFile" accept="image/*" hidden>
+<div id="exViewer" hidden role="dialog" aria-label="Example photo">
+<div class="exv-card">
+<div class="exv-head"><h2 id="exvTitle"></h2>
+<button type="button" class="vt-close photo-close" id="exvClose">✕ Band karo</button></div>
+<div class="lib-meta" id="exvMeta"></div>
+<div class="exv-scroll" id="exvScroll"><img id="exvImg" alt=""></div>
+<p class="exv-hint" id="exvHint"></p>
+<p class="exv-note" id="exvNote"></p>
+<div class="exv-actions">
+<button type="button" class="exv-ocr" id="exvOcr">Photo se sawal parho</button>
+<button type="button" class="exv-del" id="exvDel">Delete</button>
+</div></div></div>
 <input type="file" id="photoFileCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="photoFile" accept="image/*" hidden>
 <div id="photoModal" hidden role="dialog" aria-label="Photo question">
@@ -3152,6 +3237,21 @@ en:{tagline:'Class 9–12 math — step by step',back:'‹ Back',chooseClass:'Ch
  installIos3:'Tap “Add”. The Asaan Calculator icon will appear on your home screen.',
  installNote:'If “Install app” does not appear in the menu, use Chrome (not another browser), wait a few seconds on this page, then check the menu again.',
  installClose:'✕ Close',installOk:'OK ✓',
+ exLib:'📚 Examples library',exLibHint:'Solved examples — see one, then solve a similar question yourself.',
+ exBuiltIn:'Ready-made solved examples',exMine:'My examples (photos)',exOwnQ:'Solve a similar question myself',
+ exSearchPh:'Search examples — e.g. quadratic, percent…',exNoBuilt:'No example found. Try another class or word.',
+ exAdd:'Add your own solved example',exPrivacy:'🔒 The photo stays only in your phone. Nothing is uploaded to the internet.',
+ exTitle:'Example name / title',exTitlePh:'e.g. Quadratic — book example 3',exClass:'Class',exToolTag:'Tool / chapter',
+ exNoTag:'No tag',exNote:'Short note (optional)',exNotePh:'e.g. Teacher solved this in class…',
+ exSave:'Save example ✓',exSaved:'Example saved ✓ It is below in “My examples”.',
+ exNeedPhoto:'First take or choose a photo of the solved example.',
+ exPhotoReady:'Photo ready ✓ Now write a name and tap Save.',exPhotoErr:'That photo could not be read. Please choose another photo.',
+ exEmpty:'No examples of your own yet — add a photo of a solved example from your book, then look at it and solve a similar question yourself.',
+ exDelete:'🗑 Delete',exDeleteSure:'Tap again to delete for good',exDeleted:'Example deleted.',
+ exOcr:'Read the question from the photo',exZoomHint:'Tap the photo to zoom in / out. You can also scroll.',
+ exDbErr:'Photos cannot be saved in this browser. Please open this page in Chrome and try again.',
+ exOpenHint:'Tap an example — its full teacher-style solution will open.',
+ exMineHint:'Tap a photo to see it big, read its question, or delete it.',
  solve:'Solve ✓',example:'Tap an example:',howType:'How to type it (help)',
  answer:'Your answer',solution:'Step-by-step solution',copy:'Copy',copied:'Copied ✓',copyFail:'Copy failed',
  print:'Print',explain:'Explanation',why:'Why:',plan:'Plan — how this will be solved',question:'Question',
@@ -3191,6 +3291,21 @@ ur:{tagline:'Class 9–12 math — step by step hal',back:'‹ Wapas',chooseClas
  installIos3:'“Add” dabao. Asaan Calculator ka icon home screen par aa jayega.',
  installNote:'Agar menu mein “Install app” na aye to Chrome use karo (koi aur browser nahi), is page par kuch second ruko, phir menu dobara dekho.',
  installClose:'✕ Band karo',installOk:'Theek hai ✓',
+ exLib:'📚 Misalon ki library',exLibHint:'Hal shuda misalain — pehle misal dekho, phir waisa hi sawal khud hal karo.',
+ exBuiltIn:'Tayyar hal shuda misalain',exMine:'Meri misalain (photos)',exOwnQ:'Is jesa apna sawal hal karo',
+ exSearchPh:'Misal dhoondo — masalan quadratic, feesad…',exNoBuilt:'Koi misal nahi mili. Doosri class ya lafz try karo.',
+ exAdd:'Apni hal shuda misal add karo',exPrivacy:'🔒 Photo sirf tumhare phone mein rehti hai. Internet par kuch upload nahi hota.',
+ exTitle:'Misal ka naam / title',exTitlePh:'masalan Quadratic — book ki misal 3',exClass:'Class',exToolTag:'Tool / chapter',
+ exNoTag:'Koi tag nahi',exNote:'Chhoti note (agar chaho)',exNotePh:'masalan Ustaad ne class mein hal karwaya tha…',
+ exSave:'Misal save karo ✓',exSaved:'Misal save ho gayi ✓ Neeche “Meri misalain” mein hai.',
+ exNeedPhoto:'Pehle hal shuda misal ki photo lo ya chuno.',
+ exPhotoReady:'Photo tayyar hai ✓ Ab naam likho aur Save dabao.',exPhotoErr:'Ye photo parhi nahi gayi. Doosri photo chuno.',
+ exEmpty:'Abhi apni koi misal nahi — book ke solved example ki photo add karo, phir dekh kar waisa hi sawal khud hal karo.',
+ exDelete:'🗑 Delete karo',exDeleteSure:'Pakka delete karne ke liye dobara dabao',exDeleted:'Misal delete ho gayi.',
+ exOcr:'Photo se sawal parho',exZoomHint:'Photo par tap karne se bari/chhoti hogi. Scroll bhi kar sakte ho.',
+ exDbErr:'Is browser mein photo save nahi ho sakti. Ye page Chrome mein khol kar dobara try karo.',
+ exOpenHint:'Misal par tap karo — us ka poora ustaad wala hal khul jayega.',
+ exMineHint:'Photo par tap karo — bari dikhegi, sawal parh sakte ho, delete bhi kar sakte ho.',
  solve:'Hal Karo ✓',example:'Misal par tap karo:',howType:'Sawal kesy likhen (madad)',
  answer:'Jawab',solution:'Step-by-step hal',copy:'Copy',copied:'Copy ho gaya ✓',copyFail:'Copy nahi hua',
  print:'Print',explain:'Wazahat',why:'Wazahat:',plan:'Plan — sawal kesy solve hoga',question:'Sawal',
@@ -4395,7 +4510,8 @@ function scheduleLive(id){
   liveTimers[id]=setTimeout(()=>run(id,{live:true}),350)}
 let current=null,activeClass=0,searchText='';
 function openTool(id,push){
-  current=id;closeSidebar();
+  current=id;libOpen=false;closeSidebar();
+  const libEl=$('#library');if(libEl)libEl.hidden=true;
   document.querySelectorAll('.sb-tool').forEach(b=>b.classList.toggle('cur',b.dataset.open===id));
   TOOLS.forEach(t=>{$('#panel-'+t.id).hidden=t.id!==id});
   $('#home').hidden=true;$('#toolbar').hidden=false;
@@ -4403,7 +4519,8 @@ function openTool(id,push){
   if(push){try{history.pushState({tool:id},'')}catch(_){}}
   window.scrollTo(0,0);
   if(!done[id])run(id,{record:false})}
-function goHome(){current=null;closeSidebar();
+function goHome(){current=null;libOpen=false;closeSidebar();
+  const libEl=$('#library');if(libEl)libEl.hidden=true;
   document.querySelectorAll('.sb-tool.cur').forEach(b=>b.classList.remove('cur'));TOOLS.forEach(t=>{$('#panel-'+t.id).hidden=true});
   $('#home').hidden=false;$('#toolbar').hidden=true;
   renderHistory();window.scrollTo(0,0)}
@@ -5343,6 +5460,252 @@ function vtClose(){
 
 /* ===== Home + panels banana (language badle to dobara) ===== */
 
+
+/* ===== Examples library: tayyar misalain + apni photo misalain =====
+   Tayyar misal wohi sawal tool mein kholti hai (poora teacher hal).
+   Apni misal ki photo IndexedDB mein sirf is phone par rehti hai,
+   internet par kuch upload nahi hota. */
+const EXAMPLES=[
+ {tool:'calc',q:'3/4 + 5/6 = ?',inputs:{'calc-in':'3/4 + 5/6','calc-ang':'deg'}},
+ {tool:'eq',q:'x² − 5x + 6 = 0',inputs:{'eq-in':'x^2 - 5x + 6 = 0'}},
+ {tool:'quad',q:'2x² − 5x + 3 = 0 — discriminant aur roots',inputs:{'qd-in':'2x^2 - 5x + 3 = 0'}},
+ {tool:'ineq',q:'x² − 5x + 6 < 0',inputs:{'iq-in':'x^2 - 5x + 6 < 0'}},
+ {tool:'alg',q:'Factorize: x² − 5x + 6',inputs:{'al-op':'fac','al-in':'x^2 - 5x + 6'}},
+ {tool:'sys',q:'2x + 3y = 12,  x − y = 1',inputs:{'sys-1':'2x + 3y = 12','sys-2':'x - y = 1','sys-3':''}},
+ {tool:'graph',q:'y = x² − 4 ka graph',inputs:{'gr-f':'x^2 - 4','gr-g':'','gr-a':'-10','gr-b':'10','gr-ang':'deg'}},
+ {tool:'sets',q:'A = {1,2,3,4}, B = {3,4,5,6}',inputs:{'st-a':'1, 2, 3, 4','st-b':'3, 4, 5, 6','st-u':'1, 2, 3, 4, 5, 6, 7, 8'}},
+ {tool:'variation',q:'y ∝ x, x₁=4 par y₁=20, x₂=7 par y₂=?',inputs:{'vr-mode':'direct','vr-x1':'4','vr-y1':'20','vr-z1':'2','vr-x2':'7','vr-z2':'3'}},
+ {tool:'binom',q:'(2x − 3)⁵ ki expansion',inputs:{'bn-mode':'expand','bn-a':'2x','bn-b':'-3','bn-n':'5','bn-x':'4'}},
+ {tool:'partial',q:'(3x + 5) / ((x + 1)(x + 2))',inputs:{'pf-in':'(3x + 5)/((x + 1)(x + 2))'}},
+ {tool:'num',q:'360 — prime factors aur factors',inputs:{'num-in':'360'}},
+ {tool:'hcf',q:'36, 48, 60 ka HCF aur LCM',inputs:{'hcf-in':'36, 48, 60'}},
+ {tool:'ratio',q:'Rs 5000 ko 2 : 3 : 5 mein baanto',inputs:{'ra-mode':'div','ra-1':'2 : 3 : 5','ra-2':'5000'}},
+ {tool:'seq',q:'AP: a = 3, d = 4, n = 20',inputs:{'seq-type':'ap','seq-a':'3','seq-d':'4','seq-n':'20'}},
+ {tool:'prob',q:'Do dice — sum 7 ki probability',inputs:{'pb-mode':'dice','pb-a':'7','pb-b':'','pb-c':''}},
+ {tool:'pct',q:'480 ka 15% kitna hai?',inputs:{'pct-mode':'of','pct-a':'15','pct-b':'480'}},
+ {tool:'int',q:'Rs 50,000, 10%, 3 saal — compound interest',inputs:{'int-type':'ci','int-p':'50000','int-r':'10','int-t':'3','int-n':'1'}},
+ {tool:'conv',q:'5 km = kitne mile?',inputs:{'cv-cat':'length','cv-from':'km','cv-to':'mi','cv-v':'5'}},
+ {tool:'geo',q:'Circle: radius r = 7 cm',inputs:{'geo-shape':'circle','geo-unit':'cm','geo-pi':'exact','geo-r':'7'}},
+ {tool:'coord',q:'A(1,2), B(4,6), C(7,2)',inputs:{'cd-a':'1, 2','cd-b':'4, 6','cd-c':'7, 2'}},
+ {tool:'tri',q:'Triangle: sides 5, 6, 7 (SSS)',inputs:{'tr-mode':'sss','tr-a':'5','tr-b':'6','tr-c':'7','tr-A':'','tr-B':'','tr-C':''}},
+ {tool:'vector',q:'a = (2,−1,3), b = (1,4,−2)',inputs:{'vc-a':'2, -1, 3','vc-b':'1, 4, -2'}},
+ {tool:'conic',q:'9x² + 16y² = 144',inputs:{'cn-in':'9x^2 + 16y^2 = 144'}},
+ {tool:'stat',q:'12, 15, 11, 18, 15, 20, 14 — mean, median…',inputs:{'stat-in':'12, 15, 11, 18, 15, 20, 14'}},
+ {tool:'complex',q:'(3 + 4i) × (1 − 2i)',inputs:{'cx-op':'mul','cx-1':'3 + 4i','cx-2':'1 - 2i'}},
+ {tool:'calcu',q:'f(x) = 3x⁴ − 2x³ + 5x − 7 ka derivative',inputs:{'cu-op':'d1','cu-f':'3x^4 - 2x^3 + 5x - 7','cu-a':'2','cu-b':'3'}},
+ {tool:'limit',q:'lim x→2 (x² − 4)/(x − 2)',inputs:{'lm-f':'(x^2 - 4)/(x - 2)','lm-a':'2'}},
+ {tool:'mat',q:'Matrix A ka inverse (3×3)',inputs:{'mat-op':'inv','mat-a':'2 1 1\n1 3 2\n1 0 0','mat-b':'1 0 2\n0 1 1\n3 1 0'}}];
+let libOpen=false,libClass=0,libSearch='',exPending=null,exMine=[],exUrls=[],exViewId=null,exDelSure=false;
+const exForm={title:'',cls:'',tool:'',note:''};
+function exTool(id){return TOOLS.find(x=>x.id===id)}
+function exClassTags(tool){return (tool.cls||[]).map(c=>`<span class="lib-tag cls">${c}th</span>`).join('')}
+function renderLibrary(){
+  const box=$('#library');if(!box)return;
+  const q=libSearch.trim().toLowerCase();
+  const built=EXAMPLES.map((ex,i)=>({ex,i})).filter(({ex})=>{
+    const tool=exTool(ex.tool);if(!tool)return false;
+    const classOk=!libClass||(tool.cls||[]).includes(libClass);
+    const textOk=!q||(tool.name+' '+toolName(tool)+' '+tool.ur+' '+(tool.kw||'')+' '+ex.q).toLowerCase().includes(q);
+    return classOk&&textOk});
+  box.innerHTML=`
+  <div class="lib-head"><h2>${t('exLib')}</h2><p>${t('exLibHint')}</p></div>
+  <section class="lib-sec"><h3>${t('exBuiltIn')}</h3>
+    <p class="lib-empty" style="margin:0 0 12px">${t('exOpenHint')}</p>
+    <div class="lib-chips" role="group" aria-label="${t('chooseClass')}">
+      ${[[0,t('all')],[9,'9th'],[10,'10th'],[11,'11th'],[12,'12th']].map(([v,n])=>
+        `<button type="button" data-ex-class="${v}" aria-pressed="${v===libClass}">${n}</button>`).join('')}
+    </div>
+    <input id="exSearch" class="lib-search" type="search" autocomplete="off"
+      placeholder="${t('exSearchPh')}" aria-label="${t('exSearchPh')}" value="${escH(libSearch)}">
+    ${built.length?`<div class="lib-grid">${built.map(({ex,i})=>{const tool=exTool(ex.tool);return `
+      <div class="lib-item">
+        <button type="button" class="lib-open" data-ex-open="${i}">
+          <b>${tool.ic} ${escH(toolName(tool))}</b>
+          <span class="lib-q">${escH(ex.q)}</span></button>
+        <div class="lib-meta">${exClassTags(tool)}</div>
+        <button type="button" class="lib-own" data-ex-own="${i}">${t('exOwnQ')}</button>
+      </div>`}).join('')}</div>`
+      :`<p class="lib-empty">${t('exNoBuilt')}</p>`}
+  </section>
+  <section class="lib-sec"><h3>${t('exAdd')}</h3>
+    <p class="lib-privacy">${t('exPrivacy')}</p>
+    <div class="lib-form">
+      <div class="lib-photo-btns">
+        <button type="button" class="lib-cam" data-ex-cam>${t('photoCam')}</button>
+        <button type="button" class="lib-gal" data-ex-gal>${t('photoGal')}</button>
+      </div>
+      <img id="exPreview" alt="" ${exPending?'':'hidden'}>
+      <div><label for="exTitle">${t('exTitle')}</label>
+        <input id="exTitle" type="text" autocomplete="off" placeholder="${t('exTitlePh')}" value="${escH(exForm.title)}"></div>
+      <div class="lib-2col">
+        <div><label for="exCls">${t('exClass')}</label>
+          <select id="exCls"><option value="">${t('exNoTag')}</option>
+          ${[9,10,11,12].map(c=>`<option value="${c}"${String(c)===exForm.cls?' selected':''}>${c}th</option>`).join('')}</select></div>
+        <div><label for="exToolSel">${t('exToolTag')}</label>
+          <select id="exToolSel"><option value="">${t('exNoTag')}</option>
+          ${TOOLS.map(tool=>`<option value="${tool.id}"${tool.id===exForm.tool?' selected':''}>${escH(toolName(tool))}</option>`).join('')}</select></div>
+      </div>
+      <div><label for="exNote">${t('exNote')}</label>
+        <textarea id="exNote" placeholder="${t('exNotePh')}">${escH(exForm.note)}</textarea></div>
+      <button type="button" class="lib-save" data-ex-save>${t('exSave')}</button>
+      <div class="lib-status" id="exStatus" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="lib-sec"><h3>${t('exMine')}</h3>
+    <p class="lib-empty" style="margin:0 0 12px">${t('exMineHint')}</p>
+    <div id="exMineList"><p class="lib-empty">${t('exEmpty')}</p></div>
+  </section>`;
+  if(exPending){const pv=$('#exPreview');if(pv){pv.src=exPending.url;pv.hidden=false}}
+  renderMine()}
+function exStatus(msg,isErr){
+  const st=$('#exStatus');if(!st)return;
+  st.textContent=msg||'';st.classList.toggle('err',!!isErr)}
+function renderMine(){
+  const list=$('#exMineList');if(!list)return;
+  exUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});exUrls=[];
+  if(!exMine.length){list.innerHTML=`<p class="lib-empty">${t('exEmpty')}</p>`;return}
+  list.innerHTML=`<div class="lib-grid">${exMine.map(rec=>{
+    let url='';try{url=URL.createObjectURL(rec.blob);exUrls.push(url)}catch(e){}
+    const tool=rec.tool?exTool(rec.tool):null;
+    const meta=[rec.cls?rec.cls+'th':'',tool?toolName(tool):''].filter(Boolean).join(' · ');
+    return `<button type="button" class="lib-mine-item" data-ex-view="${rec.id}">
+      <img class="lib-thumb" src="${url}" alt="">
+      <span class="lib-mine-txt"><b>${escH(rec.title||t('exLib'))}</b>
+      ${meta?`<span>${escH(meta)}</span>`:''}
+      ${rec.note?`<span>${escH(rec.note)}</span>`:''}</span></button>`}).join('')}</div>`}
+function openLibrary(push){
+  libOpen=true;current=null;closeSidebar();
+  document.querySelectorAll('.sb-tool.cur').forEach(b=>b.classList.remove('cur'));
+  TOOLS.forEach(tool=>{$('#panel-'+tool.id).hidden=true});
+  $('#home').hidden=true;const lib=$('#library');if(lib)lib.hidden=false;
+  $('#toolbar').hidden=false;
+  $('#cur').innerHTML=`<span class="ti">📚</span>${escH(t('exLib').replace('📚 ',''))}`;
+  renderLibrary();exLoadMine();
+  if(push){try{history.pushState({library:true},'')}catch(_){}}
+  window.scrollTo(0,0)}
+function openExample(i,own){
+  const ex=EXAMPLES[i];if(!ex)return;
+  openTool(ex.tool,true);
+  restoreInputs(ex.tool,ex.inputs);
+  run(ex.tool,{record:false});
+  if(own){
+    const panel=document.getElementById('panel-'+ex.tool);
+    const first=panel?panel.querySelector('input.tin,textarea.tin'):null;
+    if(first){try{first.focus();first.select()}catch(e){}}}
+  window.scrollTo(0,0)}
+/* --- IndexedDB: photo sirf phone ke andar --- */
+function exDbOpen(){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB){reject(new Error('noidb'));return}
+    let req;
+    try{req=indexedDB.open('asaan-examples',1)}catch(e){reject(e);return}
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains('examples'))
+        db.createObjectStore('examples',{keyPath:'id',autoIncrement:true})};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error||new Error('idb'))})}
+function exDbTx(mode,fn){
+  return exDbOpen().then(db=>new Promise((resolve,reject)=>{
+    let out;
+    const tx=db.transaction('examples',mode);
+    const store=tx.objectStore('examples');
+    try{out=fn(store)}catch(e){reject(e);return}
+    tx.oncomplete=()=>{try{db.close()}catch(e){}resolve(out&&out._v)};
+    tx.onerror=()=>{try{db.close()}catch(e){}reject(tx.error||new Error('idb'))};
+    tx.onabort=()=>{try{db.close()}catch(e){}reject(tx.error||new Error('idb'))}}))}
+function exAdd(rec){
+  return exDbTx('readwrite',store=>{
+    const r=store.add(rec);const box={};
+    r.onsuccess=()=>{box._v=r.result};
+    return box})}
+function exAll(){
+  return exDbTx('readonly',store=>{
+    const r=store.getAll();const box={_v:[]};
+    r.onsuccess=()=>{box._v=(r.result||[]).sort((a,b)=>(b.time||0)-(a.time||0))};
+    return box})}
+function exDelete(id){
+  return exDbTx('readwrite',store=>{store.delete(id);return{_v:true}})}
+async function exLoadMine(){
+  try{exMine=await exAll()}catch(e){exMine=[];exStatus(t('exDbErr'),true)}
+  renderMine()}
+/* Photo chhoti karke rakho: zyada se zyada 1280px, JPEG —
+   jagah kam lage, likhai phir bhi parhi jaye. */
+function exCompress(file){
+  return new Promise(resolve=>{
+    const done=blob=>resolve(blob&&blob.size?blob:file);
+    try{
+      const url=URL.createObjectURL(file),img=new Image();
+      img.onload=()=>{
+        try{
+          const scale=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight,1));
+          const w=Math.max(1,Math.round(img.naturalWidth*scale)),
+                h=Math.max(1,Math.round(img.naturalHeight*scale));
+          const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+          const ctx=cv.getContext('2d');
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+          ctx.drawImage(img,0,0,w,h);
+          try{URL.revokeObjectURL(url)}catch(e){}
+          if(cv.toBlob)cv.toBlob(b=>done(b),'image/jpeg',0.82);
+          else done(file);
+        }catch(e){done(file)}};
+      img.onerror=()=>{try{URL.revokeObjectURL(url)}catch(e){}resolve(null)};
+      img.src=url;
+    }catch(e){resolve(file)}})}
+async function exPhotoChosen(file){
+  if(!file)return;
+  if(file.type&&!/^image\//.test(file.type)){exStatus(t('exPhotoErr'),true);return}
+  const blob=await exCompress(file);
+  if(!blob){exStatus(t('exPhotoErr'),true);return}
+  if(exPending&&exPending.url){try{URL.revokeObjectURL(exPending.url)}catch(e){}}
+  let url='';try{url=URL.createObjectURL(blob)}catch(e){}
+  exPending={blob,url};
+  const pv=$('#exPreview');if(pv&&url){pv.src=url;pv.hidden=false}
+  exStatus(t('exPhotoReady'),false)}
+async function exSave(){
+  if(!exPending){exStatus(t('exNeedPhoto'),true);return}
+  const rec={title:(exForm.title||'').trim()||t('exLib'),cls:exForm.cls||'',
+    tool:exForm.tool||'',note:(exForm.note||'').trim(),time:Date.now(),blob:exPending.blob};
+  try{
+    await exAdd(rec);
+  }catch(e){exStatus(t('exDbErr'),true);return}
+  if(exPending.url){try{URL.revokeObjectURL(exPending.url)}catch(e){}}
+  exPending=null;exForm.title='';exForm.note='';
+  renderLibrary();exStatus(t('exSaved'),false);exLoadMine()}
+function exViewOpen(id){
+  const rec=exMine.find(r=>r.id===id);if(!rec)return;
+  exViewId=id;exDelSure=false;
+  const v=$('#exViewer');if(!v)return;
+  $('#exvTitle').textContent=rec.title||t('exLib');
+  const tool=rec.tool?exTool(rec.tool):null;
+  $('#exvMeta').innerHTML=(rec.cls?`<span class="lib-tag cls">${escH(rec.cls)}th</span>`:'')+
+    (tool?`<span class="lib-tag">${escH(toolName(tool))}</span>`:'');
+  let url='';try{url=URL.createObjectURL(rec.blob);exUrls.push(url)}catch(e){}
+  const img=$('#exvImg');img.src=url;img.alt=rec.title||'';
+  $('#exvScroll').classList.remove('zoom');
+  $('#exvHint').textContent=t('exZoomHint');
+  $('#exvNote').textContent=rec.note||'';
+  $('#exvClose').textContent=t('vtClose');
+  $('#exvOcr').textContent=t('exOcr');
+  const del=$('#exvDel');del.textContent=t('exDelete');del.classList.remove('sure');
+  v.hidden=false}
+function exViewClose(){const v=$('#exViewer');if(v)v.hidden=true;exViewId=null;exDelSure=false}
+async function exViewDelete(){
+  if(exViewId==null)return;
+  if(!exDelSure){
+    exDelSure=true;
+    const del=$('#exvDel');del.textContent=t('exDeleteSure');del.classList.add('sure');
+    return}
+  try{await exDelete(exViewId)}catch(e){exStatus(t('exDbErr'),true);return}
+  exViewClose();await exLoadMine();exStatus(t('exDeleted'),false)}
+function exViewOcr(){
+  const rec=exMine.find(r=>r.id===exViewId);if(!rec)return;
+  exViewClose();
+  let file=rec.blob;
+  try{file=new File([rec.blob],'example.jpg',{type:rec.blob.type||'image/jpeg'})}catch(e){}
+  photoRead(file)}
+window.__exLib={EXAMPLES,exAdd,exAll,exDelete,openLibrary,exCompress};
+
 /* ===== Sidebar + Dashboard calculator ===== */
 const GROUP_COLORS=[['#4F46E5','#7C3AED'],['#0F766E','#059669'],['#C2410C','#D97706'],['#BE185D','#DB2777'],['#0369A1','#2563EB']];
 let dashExpr='',dashPlainAns='';
@@ -5362,6 +5725,7 @@ function buildSidebar(){
   const sb=$('#sidebar');if(!sb)return;
   sb.setAttribute('aria-label',t('menu'));
   const otherItems=`
+    <button type="button" class="sb-other-item" data-examples-open><span class="ti">📚</span><b>${t('exLib').replace('📚 ','')}<small>${t('exLibHint')}</small></b></button>
     <button type="button" class="sb-other-item" data-voice-open><span class="ti">${MIC_SVG}</span><b>${t('voiceAsk')}<small>${t('voiceAskHint')}</small></b></button>
     <button type="button" class="sb-other-item" data-photo-cam><span class="ti">${CAM_SVG}</span><b>${t('photoCam')}<small>${t('photoCamHint')}</small></b></button>
     <button type="button" class="sb-other-item" data-photo-gal><span class="ti">${GAL_SVG}</span><b>${t('photoGal')}<small>${t('photoGalHint')}</small></b></button>
@@ -5447,17 +5811,18 @@ function buildUI(){
   <section class="recent" id="recent" hidden></section></div>`;
   $('#panels').innerHTML=TOOLS.map(tool=>`<section class="panel" id="panel-${tool.id}" hidden>${trHTML(PANELS[tool.id])}</section>`).join('');
   pctLabels(true);geoInputs();cuFields();matFields();raFields(false);seqFields(false);cvUnits();
-  probFields();cxFields();bnFields();vrFields();renderHistory();applyFilter();addMicButtons();updateInstallBtn();dashSolve(false)}
+  probFields();cxFields();bnFields();vrFields();renderHistory();applyFilter();addMicButtons();updateInstallBtn();dashSolve(false);if(libOpen)renderLibrary()}
 function setLang(l){
   if(l===LANG)return;
   stopSpeak();
   const snap={};TOOLS.forEach(tool=>{snap[tool.id]=snapshotInputs(tool.id)});
-  const wasTool=current;
+  const wasTool=current,wasLib=libOpen;
   LANG=l;try{localStorage.setItem('asaan-calculator-lang',l)}catch(e){}
   PANELS=buildPanels();
   buildUI();
   TOOLS.forEach(tool=>restoreInputs(tool.id,snap[tool.id]));
   if(wasTool){openTool(wasTool,false);run(wasTool,{record:false})}
+  else if(wasLib)openLibrary(false);
   else goHome()}
 function mount(){
   buildUI();
@@ -5484,6 +5849,21 @@ function mount(){
     /* Cancel / camera ijazat na mile: asaan message + gallery ka rasta */
     inp.addEventListener('cancel',()=>{
       photoOpen();photoSetStatus(t('photoCancel'),null)})});
+  [['#exFileCam'],['#exFile']].forEach(([sel])=>{
+    const inp=$(sel);if(!inp)return;
+    inp.addEventListener('change',()=>{
+      const f=inp.files&&inp.files[0];inp.value='';
+      if(f)exPhotoChosen(f);else exStatus(t('photoCancel'),true)});
+    inp.addEventListener('cancel',()=>exStatus(t('photoCancel'),true))});
+  const exvCloseBtn=$('#exvClose');
+  if(exvCloseBtn)exvCloseBtn.addEventListener('click',exViewClose);
+  const exvDelBtn=$('#exvDel');
+  if(exvDelBtn)exvDelBtn.addEventListener('click',exViewDelete);
+  const exvOcrBtn=$('#exvOcr');
+  if(exvOcrBtn)exvOcrBtn.addEventListener('click',exViewOcr);
+  const exvImg=$('#exvImg');
+  if(exvImg)exvImg.addEventListener('click',()=>{
+    const sc=$('#exvScroll');if(sc)sc.classList.toggle('zoom')});
   const vtResetBtn=$('#vtReset');
   if(vtResetBtn)vtResetBtn.addEventListener('click',vtResetChat);
   $('#vtMic').addEventListener('click',()=>{
@@ -5515,6 +5895,19 @@ function mount(){
     const dk=e.target.closest('[data-dk]');if(dk){dashKey(dk.dataset.dk);return}
     if(e.target.closest('[data-install]')){closeSidebar();installTap();return}
     if(e.target.closest('#installClose,#installOk')){installGuideClose();return}
+    if(e.target.closest('[data-examples-open]')){openLibrary(true);return}
+    const exCls=e.target.closest('[data-ex-class]');
+    if(exCls){libClass=+exCls.dataset.exClass;renderLibrary();exLoadMine();return}
+    const exOpen=e.target.closest('[data-ex-open]');
+    if(exOpen){openExample(+exOpen.dataset.exOpen,false);return}
+    const exOwn=e.target.closest('[data-ex-own]');
+    if(exOwn){openExample(+exOwn.dataset.exOwn,true);return}
+    if(e.target.closest('[data-ex-cam]')){const i=$('#exFileCam');if(i)i.click();return}
+    if(e.target.closest('[data-ex-gal]')){const i=$('#exFile');if(i)i.click();return}
+    if(e.target.closest('[data-ex-save]')){exSave();return}
+    const exView=e.target.closest('[data-ex-view]');
+    if(exView){exViewOpen(+exView.dataset.exView);return}
+    if(e.target.id==='exViewer'){exViewClose();return}
     if(e.target.closest('[data-voice-open]')){closeSidebar();vtOpen();return}
     if(e.target.closest('[data-photo-cam]')){closeSidebar();photoPick('cam');return}
     if(e.target.closest('[data-photo-gal]')){closeSidebar();photoPick('gal');return}
@@ -5533,6 +5926,7 @@ function mount(){
       return}
     const o=e.target.closest('[data-open]');if(o){openTool(o.dataset.open,true);return}
     if(e.target.closest('#back')){stopSpeak();
+      if(libOpen){goHome();return}
       if(history.state&&history.state.tool){try{history.back();return}catch(_){}}goHome();return}
     const pad=e.target.closest('.numpad button');
     if(pad){const inp=$('#calc-in'),key=pad.dataset.key;
@@ -5556,12 +5950,17 @@ function mount(){
     const f=e.target.closest('[data-fill]');if(f){document.getElementById(f.dataset.fill).value=f.dataset.val;run(f.closest('.panel').id.slice(6));return}
     const sy=e.target.closest('[data-sys]');if(sy){JSON.parse(sy.dataset.sys).forEach((v,i)=>$('#sys-'+(i+1)).value=v);run('sys');return}
     const g=e.target.closest('[data-run]');if(g){run(g.dataset.run);const ot=$('#'+g.dataset.run+'-out');if(ot.getBoundingClientRect().top>window.innerHeight*.7)ot.scrollIntoView({behavior:'smooth',block:'start'})}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();if(e.key==='Enter'&&e.target.id==='dashIn'){e.preventDefault();dashKey('=');return}if(e.key==='Enter'&&e.target.matches('input.tin')){e.preventDefault();run(e.target.closest('.panel').id.slice(6))}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSidebar();exViewClose()}if(e.key==='Enter'&&e.target.id==='dashIn'){e.preventDefault();dashKey('=');return}if(e.key==='Enter'&&e.target.matches('input.tin')){e.preventDefault();run(e.target.closest('.panel').id.slice(6))}});
   const liveFromEvent=e=>{
     const panel=e.target.closest&&e.target.closest('.panel');
     if(panel)scheduleLive(panel.id.slice(6))};
   document.addEventListener('input',e=>{
     if(e.target.id==='toolSearch'){searchText=e.target.value;applyFilter();return}
+    if(e.target.id==='exSearch'){libSearch=e.target.value;
+      const pos=e.target.selectionStart;renderLibrary();exLoadMine();
+      const ns=$('#exSearch');if(ns){ns.focus();try{ns.setSelectionRange(pos,pos)}catch(_){}}return}
+    if(e.target.id==='exTitle'){exForm.title=e.target.value;return}
+    if(e.target.id==='exNote'){exForm.note=e.target.value;return}
     if(e.target.id==='dashIn'){dashSolve(false);return}
     liveFromEvent(e)});
   document.addEventListener('change',e=>{
@@ -5580,9 +5979,13 @@ function mount(){
     else if(id==='cx-op')cxFields();
     else if(id==='bn-mode')bnFields();
     else if(id==='vr-mode')vrFields();
+    else if(id==='exCls'){exForm.cls=e.target.value;return}
+    else if(id==='exToolSel'){exForm.tool=e.target.value;return}
     liveFromEvent(e)});
   window.addEventListener('popstate',e=>{stopSpeak();
-    if(e.state&&e.state.tool)openTool(e.state.tool,false);else goHome()});
+    if(e.state&&e.state.tool)openTool(e.state.tool,false);
+    else if(e.state&&e.state.library)openLibrary(false);
+    else goHome()});
   let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);
     rzT=setTimeout(()=>{if(current==='graph'&&done.graph)run('graph',{record:false})},250)});
   goHome()}
