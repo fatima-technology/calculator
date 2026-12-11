@@ -235,6 +235,19 @@ footer p{margin:0 auto 6px;max-width:58ch}
   /* graph */
   .graph-cv{width:100%;height:360px;display:block;border-radius:16px;background:#fffbfd}
   .sheet-actions{display:flex;gap:8px;flex-wrap:wrap}
+  /* wazahat (Roman Urdu explanation) */
+  .plan{margin:14px 18px 4px;background:linear-gradient(135deg,var(--amber-soft),var(--lilac-soft));
+    border:1px solid var(--line);border-radius:18px;padding:13px 16px}
+  .plan-h{font-weight:800;color:var(--amber);margin-bottom:4px}
+  .plan-q{font-family:var(--f-math);font-size:1.02rem;overflow-x:auto;margin-bottom:4px}
+  .plan p{margin:0;font-size:.98rem;line-height:1.65}
+  .waz{background:var(--lilac-soft);border-left:4px solid var(--accent-2);border-radius:12px;
+    padding:9px 13px;font-size:.97rem;line-height:1.65;color:var(--ink)}
+  .waz b{color:var(--accent-2)}
+  .ck-waz{font-size:.97rem;line-height:1.65;background:rgba(255,255,255,.55);
+    border-radius:12px;padding:9px 13px}
+  .sheet.no-waz .waz,.sheet.no-waz .plan,.sheet.no-waz .ck-waz{display:none}
+  .wz-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
   /* back to top (FT polish) */
   #toTop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
     bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:9;width:50px;height:50px;
@@ -254,6 +267,8 @@ footer p{margin:0 auto 6px;max-width:58ch}
   .ans{font-size:1.5rem;font-weight:700}
   .steps li{break-inside:avoid}
   .graph-cv{max-width:100%}
+  .plan,.waz,.ck-waz{border:1px solid #bbb;background:#fff;break-inside:avoid}
+  .sheet.no-waz .waz,.sheet.no-waz .plan,.sheet.no-waz .ck-waz{display:none!important}
 }
 </style>
 </head><body>
@@ -2750,18 +2765,216 @@ const RUN={
   conic:()=>solveConic($('#cn-in').value),
   complex:()=>solveComplex($('#cx-op').value,$('#cx-1').value,$('#cx-2').value),
   limit:()=>solveLimit($('#lm-f').value,$('#lm-a').value)};
-function renderRes(out,res){
-  const st=res.steps.map((s,i)=>`<li><span class="no">${i+1}</span><div class="sb"><div class="st">${s.t}</div>${s.m?`<div class="sm">${s.m}</div>`:''}${(s.lines||[]).map(l=>`<div class="sl">${l}</div>`).join('')}${s.n?`<div class="sn">${s.n}</div>`:''}${s.after?`<div class="sa">Now: <span class="math">${s.after}</span></div>`:''}</div></li>`).join('');
+/* ===== Wazahat: har step ki asaan Roman Urdu samjhani =====
+   Step ke title par pattern match hota hai; jo match na ho us ke liye
+   aakhir mein generic wazahat hai, taake koi step baghair samjhani ke na rahe. */
+const WAZ=[
+[/question \(as understood\)/i,'Pehle sawal ko waisay hi likh liya hai jaisay app ne samjha hai, taake ghalti ho to foran pata chal jaye. Hisab ka order BODMAS hai: pehle brackets, phir powers, phir ÷ aur ×, aakhir mein + aur −.'],
+[/equation \(as understood\)|expression \(as understood\)|function \(as understood\)/i,'Pehle sawal ko saaf likh liya hai taake pata chale hal kis cheez ka nikalna hai. Agar ye asal sawal se mukhtalif lage to typing check karo.'],
+[/^given/i,'Ye woh values hain jo sawal mein di gayi hain. Har sawal ki shuruaat yahin se hoti hai: pehle di gayi cheezein alag likh lo, phir formula lagao.'],
+[/identify a, b, c/i,'Quadratic equation ax² + bx + c = 0 ki shakal mein hoti hai. Yahan a, b aur c ki values pehchani gayi hain, kyun ke aage har formula mein yehi teen numbers lagne hain.'],
+[/standard form|write in standard form/i,'Sawal ko standard form mein laya gaya hai — yani saari terms aik taraf aur doosri taraf 0. Is shakal mein a, b, c saaf nazar aate hain aur formula lagana asaan ho jata hai.'],
+[/discriminant/i,'Discriminant D = b² − 4ac roots ki qisam batata hai: D > 0 ho to do alag real roots, D = 0 ho to dono roots barabar, aur D < 0 ho to roots complex hote hain. Is liye pehle D nikala gaya hai.'],
+[/nature of roots/i,'D ki value dekh kar bataya gaya hai ke roots real hain ya complex, aur barabar hain ya alag. Board ke sawal mein aksar sirf yehi poocha jata hai.'],
+[/quadratic formula|roots by quadratic formula/i,'Quadratic formula x = (−b ± √D) ÷ 2a har quadratic equation par lagta hai, chahe factorization ho ya na ho. ± ka matlab hai: aik dafa + le kar aur aik dafa − le kar, is liye do roots milte hain.'],
+[/simplify √d/i,'√D ko chhoti se chhoti shakal mein laya gaya hai (masalan √50 = 5√2), taake aakhir wala jawab saaf aur simple aye.'],
+[/both roots|complex roots/i,'Ye dono roots hain — yani x ki woh do values jin par equation bilkul 0 ho jati hai.'],
+[/sum and product of roots/i,'Roots ka sum = −b/a aur product = c/a hota hai. Ye shortcut hai: roots nikale baghair un ka jama aur zarb mil jata hai.'],
+[/vertex of the parabola/i,'Vertex parabola ka sab se neeche (ya sab se oopar) wala point hai. x = −b/2a se vertex ka x milta hai, phir wohi x equation mein rakh kar y nikala gaya hai.'],
+[/move everything to one side|all terms on one side/i,'Saari terms aik hi taraf le aye hain aur doosri taraf 0 kar diya hai. Jab tak equation = 0 ki shakal mein na ho, factorization ya formula nahi lag sakta.'],
+[/expand brackets|expand and simplify|expand each part|expand first|multiply out/i,'Brackets khole gaye hain: bracket ke bahar wali cheez andar ki har term se multiply hoti hai. Phir aik jaisi terms (like terms) jama kar ke equation simple kar di gayi hai.'],
+[/combine like terms/i,'Aik jaisi terms (masalan 3x aur 5x) ko jama kar diya gaya hai, taake equation chhoti aur saaf ho jaye.'],
+[/multiply every term in the first bracket/i,'Pehle bracket ki har term ko doosre bracket ki har term se multiply kiya gaya hai — koi term reh na jaye, yehi is step ka maqsad hai.'],
+[/use \(a/i,'Yahan mashhoor identity (a + b)² = a² + 2ab + b² lagi hai. Identity yaad ho to lambi multiplication ki zaroorat nahi parti.'],
+[/difference of two squares/i,'Identity a² − b² = (a − b)(a + b) lagi hai: jab do squares ke darmiyan minus ho to factors is tarah bante hain.'],
+[/take out the common factor/i,'Har term mein jo cheez common thi, wo bracket se bahar nikal li gayi hai. Ye factorization ka sab se pehla aur asaan step hota hai.'],
+[/factorize the denominator/i,'Denominator ko factors mein tora gaya hai, kyun ke har factor ke liye aik alag partial fraction banta hai.'],
+[/0\/0 form|factorize and cancel|cancel the common factor/i,'Value rakhne par 0/0 aya, jis ka koi matlab nahi — ye ishara hai ke oopar neeche aik common factor hai. Factorize kar ke wo factor cancel kiya gaya, phir value rakhne se limit mil gayi.'],
+[/factor form|factorized form|factorize/i,'Expression ko factors ki shakal mein likha gaya hai. Factors mil jayein to equation hal karna asaan ho jata hai, kyun ke har factor ko alag 0 ke barabar rakh sakte hain.'],
+[/no further factors/i,'Ab is se aage factors nahi bante — yehi sab se chhoti shakal hai, is liye yahin ruk gaye hain.'],
+[/rational root theorem/i,'Rational Root Theorem kehta hai ke agar koi fraction wala root hai to wo c ke factor ÷ a ke factor ki shakal mein hoga. Is se andazay ki jagah chand mumkin values reh jati hain jinhein test karna hai.'],
+[/try .* = |makes it 0, so/i,'Ye value equation mein rakh kar test ki gayi hai. Agar jawab 0 aye to ye root hai, aur usi se aik factor ban jata hai jis se equation chhoti ho jati hai.'],
+[/remaining (cubic|quartic|part)|split into two quadratics|check the quadratic factor/i,'Aik factor nikalne ke baad bachi hui chhoti equation alag hal ki gayi hai, taake baqi roots bhi mil jayein.'],
+[/cancelled out|both sides are identical/i,'Dono taraf ki cheezein kat gayi hain, is ka matlab hai equation har x ke liye sahi hai — is ke beshumar (infinite) jawab hain.'],
+[/impossible|no triangle|contradict/i,'Yahan pata chala ke sawal ki shartein aapas mein takrati hain, is liye koi jawab mumkin nahi. Ye bhi aik mukammal jawab hai — ghalti nahi.'],
+[/values that are not allowed|reject values|not allowed/i,'Ye values is liye reject ki gayi hain kyun ke in par denominator 0 ho jata hai, aur 0 se divide karna mumkin nahi. Equation hal karte waqt ye check lazmi hai.'],
+[/cross multiply/i,'Cross multiply kiya gaya hai: aik taraf ka denominator doosri taraf ke numerator se multiply ho jata hai. Is se fractions khatam ho jati hain aur equation asaan ho jati hai.'],
+[/write each side as a single fraction/i,'Har taraf ko aik hi fraction bana liya gaya hai, taake cross multiply saaf tareeqe se ho sake.'],
+[/multiply both sides by −1/i,'Dono taraf −1 se multiply kiya gaya hai. Yaad rakho: inequality mein −1 se multiply ya divide karne par < aur > ka rukh ulta ho jata hai.'],
+[/multiply both sides by/i,'Dono taraf aik hi cheez se multiply kiya gaya hai taake fractions (denominators) khatam ho jayein. Dono taraf barabar cheez se multiply karne se equation ka jawab nahi badalta.'],
+[/divide both sides by|divide every term by/i,'Dono taraf aik hi number se divide kiya gaya hai taake x akela reh jaye ya numbers chhote ho jayein. Barabar cheez se divide karne se jawab nahi badalta.'],
+[/multiply by 100|percent means/i,'Percent ka matlab hai "100 mein se". Is liye fraction ko 100 se multiply karne se percent ban jata hai.'],
+[/make the coefficients whole numbers|clear fractions/i,'Fractions khatam kar ke saare numbers whole bana liye gaye hain, taake aage ka hisab saaf aur asaan rahe.'],
+[/sign chart/i,'Sign chart mein number line ko hisso mein baant kar har hisse se aik test value rakhi gayi hai. Jahan jawab ka sign sawal ki shart se milta hai, wohi hissa jawab hai.'],
+[/determinant of the coefficients|determinant = product|determinant/i,'Determinant aik khaas number hai jo matrix se nikalta hai. Simultaneous equations mein ye batata hai ke jawab aik hi hai ya nahi, aur Cramer rule mein yehi neeche (denominator) ata hai.'],
+[/replaced by the constants|cramer/i,'Cramer rule laga hai: jis variable ki value chahiye, us ke column ki jagah constants (barabar ke doosri taraf wale numbers) rakh kar determinant nikala jata hai, phir usay D se divide kar dete hain.'],
+[/value of/i,'Ye is variable ki final value hai — determinant ko D se divide karne se mili hai.'],
+[/d = 0/i,'D = 0 ane ka matlab hai equations se aik hi pakka jawab nahi nikalta: ya to dono equations aik hi baat keh rahi hain, ya aapas mein takrati hain.'],
+[/cofactor/i,'Cofactor har entry ke liye chhota determinant hai, sign ke sath (+ − + − ki tartib). Inverse nikalne ke liye pehle cofactor matrix banti hai.'],
+[/adjoint/i,'Adjoint cofactor matrix ka transpose hai — yani rows ko columns bana diya gaya hai. Inverse = adjoint ÷ determinant, is liye ye step zaroori hai.'],
+[/inverse = adj|2×2 rule/i,'Inverse woh matrix hai jisay asal matrix se multiply karo to identity matrix milti hai. Formula: inverse = adjoint ÷ determinant.'],
+[/det\(a\) = 0/i,'Determinant 0 hai, is liye inverse mumkin nahi — aisi matrix ko singular kehte hain.'],
+[/turn rows into columns|transpose/i,'Transpose mein rows columns ban jati hain aur columns rows. Pehli row pehla column ban jati hai, doosri row doosra column, isi tarah aage.'],
+[/matching entries/i,'Matrix jama ya minus karte waqt sirf wohi entries milti hain jo aik hi jagah par hon — pehli row pehli entry pehli se, doosri doosri se.'],
+[/row .* × column/i,'Matrix multiplication ka rule: pehli matrix ki row ko doosri matrix ke column se aik aik kar ke multiply kar ke jama karte hain. Isi liye ye hisab lamba lagta hai.'],
+[/upper triangular|row operations/i,'Row operations se matrix ko upper triangular shakal mein laya gaya hai (diagonal ke neeche saare 0). Phir determinant sirf diagonal ke numbers ka product reh jata hai.'],
+[/matrices/i,'Ye di gayi matrices hain. Pehle inhein saaf likh liya hai taake har entry ki jagah wazeh rahe.'],
+[/first derivative|differentiate term by term|power rule on each term/i,'Derivative slope batata hai ke function kitni tezi se badal raha hai. Power rule: xⁿ ka derivative n·xⁿ⁻¹ hota hai — power neeche aati hai aur power mein se 1 kam ho jata hai. Har term par yehi rule laga hai.'],
+[/second derivative|differentiate again/i,'Doosra derivative pehle derivative ka derivative hai. Ye batata hai ke slope khud kitni tezi se badal raha hai (curve ka jhukao).'],
+[/antiderivative|integrate term by term|power rule \(integration\)/i,'Integral derivative ka ulta kaam hai. Power rule ulta lagta hai: xⁿ ka integral xⁿ⁺¹/(n+1) hota hai — power mein 1 jama, aur usi nayi power se divide. Aakhir mein +C is liye ata hai kyun ke kisi bhi constant ka derivative 0 hota hai.'],
+[/definite integral/i,'Definite integral ka jawab F(b) − F(a) hai: pehle oopar wali limit b rakho, phir neeche wali a, aur minus kar do. Ye graph ke neeche ka area bhi batata hai.'],
+[/numerical integration|simpson|why a numerical method/i,'Is function ka asaan antiderivative nahi banta, is liye Simpson rule se area ko bohat si patli strips mein baant kar jama kiya gaya hai. Jawab taqreeban (approx) hai lekin bohat qareeb hai.'],
+[/tangent line|slope and point/i,'Tangent woh seedhi line hai jo curve ko aik point par chooti hai. Us ka slope usi point par derivative f′(a) hai, phir line ki equation y − y₁ = m(x − x₁) se banti hai.'],
+[/value at|put .* =/i,'Di gayi value function mein rakh kar hisab kiya gaya hai — jahan jahan x tha, wahan ye number aa gaya hai.'],
+[/limit to find/i,'Limit ka matlab hai: x us value ke bohat qareeb jaye to function kis value ke qareeb jata hai — x wahan pohanchay ya na pohanchay, is se farq nahi parta.'],
+[/direct substitution/i,'Pehle seedha value rakh kar dekha gaya hai. Denominator 0 nahi hua, is liye yehi limit hai — koi khaas trick nahi chahiye.'],
+[/standard limit/i,'Ye mashhoor standard limit lagi hai jo board mein yaad karni hoti hai, masalan lim (sin x)/x = 1 jab x → 0 (radians mein).'],
+[/rationalize|square root present/i,'Square root wali limit mein oopar neeche conjugate se multiply karte hain (rationalization), taake root khatam ho jaye aur 0/0 wali mushkil hal ho jaye.'],
+[/denominator → 0|still denominator 0/i,'Denominator 0 ki taraf ja raha hai lekin numerator nahi, is liye jawab bohat bara (infinity ki taraf) jata hai — limit mojood nahi.'],
+[/both sides approach|numeric check|approach from both sides/i,'Tasdeeq ke liye value ke dono taraf se qareeb qareeb numbers rakh kar dekha gaya hai. Dono taraf se aik hi jawab ki taraf jana limit ki pehchan hai.'],
+[/value at the limits/i,'Dono limits par function ki values nikali gayi hain, taake aage ka hisab inhi se ho.'],
+[/prime check/i,'Prime number woh hai jo sirf 1 aur apne aap se divide ho. Yahan chhote prime numbers se divide kar ke check kiya gaya hai ke koi factor milta hai ya nahi.'],
+[/prime factorization|prime factors of/i,'Number ko prime factors mein tora gaya hai — ye number ki "asli banawat" hai. HCF, LCM aur roots, sab isi se asaan ho jate hain.'],
+[/hcf = common|hcf = 1/i,'HCF ke liye woh prime factors liye jate hain jo sab numbers mein common hon, aur un ki sab se chhoti power li jati hai.'],
+[/lcm = every/i,'LCM ke liye har prime factor liya jata hai jo kisi bhi number mein aya ho, aur us ki sab se bari power li jati hai.'],
+[/all factors|number of factors|sum of factors/i,'Factors woh saare numbers hain jin se ye number pura pura divide ho jata hai. Prime factorization se saare factors ginna aur jama karna asaan ho jata hai.'],
+[/even or odd/i,'Number even hai ya odd, ye us ke aakhri digit se pata chalta hai: 0, 2, 4, 6, 8 par khatam ho to even, warna odd.'],
+[/square and cube|square root and cube root/i,'Square matlab number ko apne aap se multiply, cube matlab teen dafa. Square root aur cube root in ke ultay hain.'],
+[/write the power as repeated multiplication/i,'Power ka matlab hai wohi number baar baar multiply karna. Is tarah likhne se power wale sawal saaf ho jate hain.'],
+[/ratio|write the proportion/i,'Ratio do cheezon ka muqabla hai. Proportion mein dono ratios barabar rakhe jate hain, phir cross multiply se unknown mil jata hai.'],
+[/hcf of all parts|share/i,'Ratio ko sab se chhoti shakal mein laya gaya hai, ya kul raqam ko ratio ke hisso ke mutabiq baanta gaya hai: pehle hisso ka total, phir har hissa = kul × (apna ratio ÷ total).'],
+[/n-th term/i,'n-th term ka formula sequence ki koi bhi term seedha nikal deta hai, baghair saari terms likhe. AP mein a + (n−1)d aur GP mein a·rⁿ⁻¹ lagta hai.'],
+[/first few terms/i,'Pehli chand terms likh kar dikhai gayi hain taake sequence ka pattern saaf nazar aye.'],
+[/sum:|sum to infinity|r = 1, so the sum/i,'Sum ka formula saari terms ko aik sath jama kar deta hai. GP mein agar |r| < 1 ho to infinite terms ka sum bhi aik pakki value par ruk jata hai.'],
+[/term .* means|so it is term/i,'Term number aur r ka taluq ye hai ke pehli term r = 0 se shuru hoti hai. Is liye term number mein se 1 kam kar ke r milta hai.'],
+[/percent change|change = new/i,'Percent change ke liye pehle farq (new − old) nikala, phir usay purani (old) value se divide kar ke 100 se multiply kiya. Hamesha purani value neeche ati hai.'],
+[/profit|loss/i,'Profit ya loss percent hamesha cost price (CP) par nikala jata hai, selling price par nahi — ye board ki aam ghalti hai.'],
+[/discount amount|sale price/i,'Discount marked price par milta hai. Pehle discount ki raqam nikali, phir marked price mein se minus kar ke sale price mili.'],
+[/part ÷ whole/i,'Percent nikalne ka asool: hissa ÷ kul × 100. Yahan yehi kiya gaya hai.'],
+[/simple interest formula|amount = p \+ si/i,'Simple interest ka formula SI = P × R × T ÷ 100 hai (P asal raqam, R sharah, T waqt saalo mein). Amount = asal raqam + interest.'],
+[/compound interest formula|compound interest = a|rate per period|period-by-period/i,'Compound interest mein har muddat ke baad interest asal raqam mein shamil ho jata hai, is liye agli muddat ka interest barh jata hai. Formula A = P(1 + R/100)ⁿ hai, aur compound interest = A − P.'],
+[/conversion factor|express both units|value × factor|same unit|convert to celsius|fahrenheit formula|kelvin formula/i,'Unit badalne ke liye conversion factor se multiply ya divide karte hain. Temperature mein pehle Celsius mein laya gaya hai kyun ke formulas Celsius se bante hain: °F = °C × 9/5 + 32 aur K = °C + 273.15.'],
+[/area|heron/i,'Area ka formula lagaya gaya hai. Triangle ke liye Heron formula tab lagta hai jab teeno sides maloom hon: pehle s = (a+b+c)/2, phir area = √(s(s−a)(s−b)(s−c)).'],
+[/angles|third angle|then cosine|cosine rule|sine rule|ambiguous|other sides/i,'Triangle mein sine rule aur cosine rule sides aur angles ka taluq batate hain. Do sides aur darmiyan wala angle maloom ho to cosine rule, aur aik side ke samne wala angle maloom ho to sine rule lagta hai. Teeno angles ka jama hamesha 180° hota hai.'],
+[/type of triangle/i,'Sides ya angles dekh kar triangle ki qisam batayi gayi hai — masalan teeno sides barabar hon to equilateral, do barabar hon to isosceles.'],
+[/distance ab|midpoint|slope|equation of line|parallel or perpendicular|centroid/i,'Coordinate geometry ke formulas lage hain: distance ke liye Pythagoras wali shakal √((x₂−x₁)² + (y₂−y₁)²), midpoint dono points ka average, aur slope m = (y₂−y₁)/(x₂−x₁). Slopes barabar hon to lines parallel, aur un ka product −1 ho to perpendicular hoti hain.'],
+[/mean =/i,'Mean yani average: saari values ka jama ÷ kul tadaad.'],
+[/median|arrange in ascending|middle term/i,'Median darmiyan wali value hai. Pehle numbers ko chhote se bare ki tartib mein rakha gaya hai, phir darmiyan wali value li gayi hai. Tadaad even ho to darmiyan ki do values ka average lete hain.'],
+[/mode/i,'Mode woh value hai jo sab se zyada dafa ayi ho.'],
+[/range =/i,'Range sab se bari aur sab se chhoti value ka farq hai — ye batata hai data kitna phaila hua hai.'],
+[/standard deviation|deviation table/i,'Standard deviation batata hai ke values mean se aam tor par kitni door hain. Har value ka mean se farq, us ka square, phir average, aur aakhir mein square root — yehi tartib hai.'],
+[/^graph$/i,'Graph par function ki shakal dikhai gayi hai. Jahan graph x-axis ko kaat-ta hai wahan y = 0 hota hai — wohi roots hain.'],
+[/roots — where the graph|sign changes found|narrow down each root|bisection/i,'Roots woh x values hain jahan graph x-axis ko kaat-ta hai (y = 0). Jahan function ka sign badalta hai wahan root hota hai; bisection mein interval ko baar baar aadha kar ke root ke bilkul qareeb pohanchte hain.'],
+[/y-intercept/i,'y-intercept woh point hai jahan graph y-axis ko kaat-ta hai — wahan x = 0 hota hai, is liye x = 0 rakh kar value nikali gayi hai.'],
+[/lowest and highest point|critical points/i,'Graph ka sab se neeche aur sab se oopar wala point is range mein dhoonda gaya hai. Ye taqreeban (approx) values hain jo graph se parhi gayi hain.'],
+[/table of values/i,'x ki mukhtalif values par y ki values ki table hai — graph banane aur function ka rawaiya samajhne ke liye yehi table kaam ati hai.'],
+[/add real parts|subtract real parts/i,'Complex numbers jama ya minus karte waqt real hisse real se aur imaginary hisse imaginary se milte hain — dono ko aapas mein nahi milate.'],
+[/multiply out, using i²|multiply .* times|powers of i/i,'Complex multiplication mein i² = −1 yaad rakhna sab se zaroori hai. i ki powers har 4 ke baad dohrai jati hain: i, −1, −i, 1, phir wohi tartib.'],
+[/conjugate/i,'Conjugate mein sirf imaginary hisse ka sign badalta hai: a + bi ka conjugate a − bi hai. Divide karte waqt conjugate se multiply karne se neeche wala hissa real number ban jata hai.'],
+[/multiply top and bottom by the conjugate/i,'Complex number se divide karne ke liye oopar neeche denominator ke conjugate se multiply karte hain. Is se neeche i khatam ho jata hai aur jawab a + bi ki shakal mein aa jata hai.'],
+[/modulus/i,'Modulus |z| = √(a² + b²) complex number ki origin se doori hai — bilkul Pythagoras ki tarah.'],
+[/argument|polar form/i,'Polar form mein complex number ko doori (r) aur angle (θ) se likhte hain: z = r(cos θ + i sin θ). θ nikalte waqt quadrant ka khayal rakha gaya hai, warna angle ghalat ho sakta hai.'],
+[/square root of a negative/i,'Negative number ka square root real numbers mein nahi hota — is liye jawab imaginary (i wali shakal) mein ata hai, masalan √−9 = 3i.'],
+[/probability =|total outcomes|favourable/i,'Probability ka asool: favourable outcomes ÷ total outcomes. Pehle kul mumkin nataij gine, phir woh jo sawal ke mutabiq hain. Jawab hamesha 0 aur 1 ke darmiyan hota hai.'],
+[/total ways|favourable ways|counting formula/i,'Choose karne ke tareeqe nCr se gine jate hain — tartib matter nahi karti. Favourable tareeqo ko kul tareeqo se divide karne se probability milti hai.'],
+[/conditional probability/i,'Conditional probability mein maloom hai ke aik waqia ho chuka hai, is liye total outcomes kam ho jate hain. Formula: P(A|B) = P(A aur B) ÷ P(B).'],
+[/use the complement|at least one|subtract from 1|at least .* heads/i,'"Kam az kam aik" wale sawal mein ulta hisab asaan hota hai: pehle "aik bhi nahi" ki probability nikalo, phir 1 mein se minus kar do.'],
+[/without replacement/i,'Baghair wapas rakhe nikalne par har dafa kul tadaad 1 kam ho jati hai — is liye har step par denominator badalta hai.'],
+[/binomial theorem|write every term/i,'Binomial theorem (a + b)ⁿ ko kholne ka formula hai. Har term mein nCr coefficients ate hain aur powers aik taraf barhti, doosri taraf ghatti jati hain.'],
+[/power of x in the general term|general term/i,'General term se koi bhi khaas term seedha nikal ata hai. Pehle ye dekha gaya hai ke x ki matlooba power kis r par ayegi, phir wohi term likhi gayi hai.'],
+[/no such term/i,'x ki ye power expansion mein ati hi nahi, is liye is term ka coefficient 0 hai.'],
+[/partial-fraction form|compare coefficients/i,'Partial fractions mein aik bare fraction ko chhote chhote fractions ka jama bana dete hain. Pehle shakal likhi gayi, phir dono taraf ke coefficients barabar rakh kar A, B ki values nikali gayi hain.'],
+[/top degree/i,'Jab oopar (numerator) ki degree neeche (denominator) se bari ya barabar ho to pehle divide karte hain, phir bache hue hisse ke partial fractions bante hain.'],
+[/magnitude|unit vector/i,'Vector ki magnitude (lambai) Pythagoras se nikalti hai: √(x² + y² + z²). Unit vector wohi direction rakhta hai lekin lambai 1 ho jati hai — vector ko us ki magnitude se divide kar dete hain.'],
+[/dot product/i,'Dot product a · b = a₁b₁ + a₂b₂ + a₃b₃ hai. Ye 0 aye to vectors perpendicular hain, aur isi se darmiyan wala angle bhi nikalta hai.'],
+[/cross product/i,'Cross product a × b aik naya vector deta hai jo dono vectors par perpendicular hota hai. Us ki magnitude dono ke darmiyan parallelogram ka area bhi hai.'],
+[/angle between/i,'Vectors ke darmiyan angle dot product se nikalta hai: cos θ = (a · b) ÷ (|a||b|).'],
+[/projection/i,'Projection batata hai ke aik vector ka kitna hissa doosre vector ki direction mein parhta hai — jaise saaya (shadow) ki lambai.'],
+[/union|intersection|complements|difference|subsets|de morgan/i,'Sets mein union (∪) matlab dono mein se kisi mein bhi, intersection (∩) matlab dono mein common, aur complement matlab universal set mein jo is set mein nahi. n elements ke subsets 2ⁿ hote hain.'],
+[/circle|parabola|ellipse|hyperbola|semi-axes|transverse|complete the square/i,'Equation ki shakal dekh kar conic pehchani gayi hai: x² aur y² ke coefficients barabar hon to circle, aik hi square ho to parabola, dono squares aur aik hi sign ho to ellipse, aur mukhalif sign hon to hyperbola. Complete the square kar ke centre/vertex saaf nazar ata hai.'],
+[/variation|y ∝|y varies/i,'Variation mein pehle constant k nikala jata hai di gayi values se, phir wohi k nayi values par lagta hai. Direct variation mein aik barhe to doosra bhi barhta hai; inverse mein aik barhe to doosra ghatta hai.'],
+[/use the same k/i,'k wohi purana constant hai jo pehle nikala tha — variation ke sawal mein k nahi badalta, sirf values badalti hain.'],
+[/amount \(decimal\)|^amount$/i,'Ye final raqam hai. Decimal wali shakal paiso mein samajhne ke liye dikhai gayi hai.'],
+[/numerical method/i,'Yahan jawab andazay (numerical) tareeqe se nikala gaya hai kyun ke seedha formula nahi lagta. Jawab bohat qareeb hai, lekin taqreeban (approx) hai.'],
+[/warning/i,'Yahan aik khaas baat ki taraf ishara hai jis ka khayal na rakha jaye to jawab ghalat ho sakta hai.'],
+[/^multiplication$|^addition$|^subtraction$|^division$|^power$/i,'BODMAS ke order mein ab is operation ki baari hai. Sirf yehi hisab kiya gaya hai, baqi expression waisi ki waisi hai — aik waqt mein aik kaam karne se ghalti nahi hoti.'],
+[/(add|subtract) .* (to|from) both sides/i,'Dono taraf aik hi cheez jama ya minus ki gayi hai taake x wali term aik taraf akeli reh jaye. Dono taraf barabar tabdeeli karne se equation ka jawab nahi badalta — yehi equation hal karne ka bunyadi asool hai.'],
+[/sum of the parts/i,'Ratio ke saare hisse jama kiye gaye hain. Kul raqam ko is total par baantne se aik hisse ki value milti hai, phir har hissa usi se nikalta hai.'],
+[/multiply by the number/i,'Percent ko number par lagaya gaya hai: number × percent ÷ 100.'],
+[/diameter|circumference|perimeter|volume/i,'Shape ka formula laga hai: diameter = 2r, circumference = 2πr, perimeter saari sides ka jama, aur volume woh jagah hai jo shape gher-ti hai. Values rakh kar hisab kiya gaya hai.'],
+[/^answer$/i,'Ye final jawab hai jo oopar wale steps se nikla hai.'],
+[/^rule$/i,'Ye woh rule ya formula hai jo is sawal par lag raha hai. Rule pehle likh lene se hisab mein ghalti kam hoti hai.'],
+[/linear part/i,'Equation ka linear hissa alag kar ke hal kiya gaya hai, taake x ki value saaf mil jaye.'],
+[/compare degrees/i,'Degrees ka muqabla is liye kiya gaya hai taake pata chale pehle divide karna parega ya seedha partial fractions banenge.'],
+];
+function wazFor(title){
+  const t=String(title||'').replace(/<[^>]+>/g,' ');
+  for(const[re,txt]of WAZ)if(re.test(t))return txt;
+  return 'Is step mein pichle step ke jawab ko aage barhaya gaya hai. Upar wali line ko ghaur se parho: jo cheez badli hai, wohi is step ka kaam hai — aur ye tabdeeli sawal ko jawab ke qareeb le jati hai.'}
+/* Har tool ka Plan (sawal ki qisam + tareeqa) aur jawab ka matlab */
+const PLANS={
+calc:['Ye hisab (arithmetic) ka sawal hai.','BODMAS ke order se hal hoga: pehle brackets aur functions, phir powers, phir ÷ ×, aakhir mein + −. Fractions exact rakhe jayenge, decimal sirf aakhir mein dikhega.','Jawab wohi number hai jo poori expression ki value hai.'],
+eq:['Ye equation hai — x ki woh value dhoondni hai jis par dono taraf barabar ho jayein.','Terms ko aik taraf la kar, factorize ya formula laga kar x alag kiya jayega. Har root ko wapas equation mein rakh kar check bhi hoga.','Root ka matlab: x ki ye value rakhne se equation bilkul sahi (dono taraf barabar) ho jati hai.'],
+ineq:['Ye inequality hai — x ki aik value nahi, values ki range dhoondni hai.','Pehle barabar wali equation hal kar ke critical points niklenge, phir sign chart se woh hisse chune jayenge jahan shart puri hoti hai.','Jawab woh range hai jis mein x ki har value shart ko pura karti hai.'],
+alg:['Ye algebra ka sawal hai — expression ko expand ya factorize karna hai.','Identities aur common factor ka istemal hoga, step by step, taake har tabdeeli saaf nazar aye.','Nayi shakal purani expression ke bilkul barabar hai, sirf likhne ka andaaz badla hai.'],
+sys:['Ye simultaneous equations hain — x, y (aur z) ki woh values jo saari equations ko aik sath sahi karein.','Cramer rule lagega: pehle determinant D, phir har variable ke liye alag determinant, aakhir mein divide.','Ye values saari equations mein rakhne se har equation sahi ho jati hai.'],
+calcu:['Ye calculus ka sawal hai — derivative, integral ya tangent nikalna hai.','Power rule aur mashhoor derivatives (sin, cos, eˣ, ln) term by term lagenge. Jawab ki tasdeeq numerical tareeqe se bhi hogi.','Derivative slope hai, integral area/antiderivative hai — jawab function ki shakal mein hai.'],
+mat:['Ye matrix ka sawal hai.','Matrix ke rules lagenge: jama/minus mein matching entries, multiply mein row × column, inverse mein adjoint ÷ determinant. Fractions exact rahenge.','Jawab wali matrix asal sawal ka natija hai; inverse ho to asal se multiply karne par identity milti hai.'],
+num:['Ye number ki pehchan ka sawal hai — prime hai ya nahi, factors kya hain.','Prime factorization se shuruaat hogi, phir usi se factors, roots aur baqi maloomat niklengi.','Ye number ki mukammal pehchan hai jo aage ke sawalon mein kaam ati hai.'],
+hcf:['Ye HCF aur LCM ka sawal hai.','Pehle har number ki prime factorization hogi. HCF ke liye common primes ki chhoti power, LCM ke liye har prime ki bari power li jayegi.','HCF sab se bara number hai jo sab ko divide kare; LCM sab se chhota number hai jo sab se divide ho.'],
+ratio:['Ye ratio/proportion ka sawal hai.','Ratio ko simple shakal mein la kar ya proportion bana kar cross multiply se unknown niklega.','Jawab ratio ke hisso ke mutabiq taqseem ya matlooba value hai.'],
+seq:['Ye sequence (AP/GP) ka sawal hai.','Pehle pehchana jayega ke farq (d) sabit hai ya ratio (r), phir n-th term aur sum ke formulas lagenge.','Jawab matlooba term ya terms ka kul jama hai.'],
+pct:['Ye percentage ka sawal hai — profit, loss, discount ya percent change.','Asal asool: hissa ÷ kul × 100. Profit/loss hamesha cost price par, discount marked price par niklega.','Percent batata hai ke har 100 par kitna farq para.'],
+int:['Ye interest (sood) ka sawal hai.','Simple interest mein SI = PRT/100; compound mein har muddat ke baad interest asal mein shamil ho jata hai, is liye A = P(1+R/100)ⁿ lagega.','Amount woh kul raqam hai jo aakhir mein milegi ya deni hogi.'],
+conv:['Ye unit convert karne ka sawal hai.','Conversion factor se multiply/divide hoga, aur jawab ko ulta convert kar ke check bhi kiya jayega.','Dono values aik hi miqdar hain, sirf unit badli hai.'],
+geo:['Ye geometry ka sawal hai — area, perimeter ya volume nikalna hai.','Shape ka formula lagega, values rakh kar step by step hisab hoga. Units ka khayal rakha jayega: area ke liye square unit, volume ke liye cubic.','Jawab shape ki miqdar hai usi unit mein jo sawal mein di gayi thi.'],
+stat:['Ye statistics ka sawal hai — data ka khulasa nikalna hai.','Mean, median, mode, range aur standard deviation apne apne formula se niklenge. Pehle data ko tartib mein rakha jayega.','Ye numbers batate hain data ka centre kahan hai aur kitna phaila hua hai.'],
+graph:['Ye graph ka sawal hai — function ki shakal dekhni hai.','Function ki values table bana kar graph khincha jayega; roots, y-intercept aur min/max graph se parhe aur hisab se confirm honge.','Graph batata hai x badalne par y kesy badalta hai; roots woh jagah hain jahan y = 0.'],
+quad:['Ye quadratic theory ka sawal hai — discriminant aur roots ki nature.','Pehle a, b, c pehchane jayenge, phir D = b² − 4ac. D ka sign roots ki qisam batayega, aur sum/product shortcut se milega.','D > 0: do alag real roots. D = 0: barabar roots. D < 0: complex roots.'],
+sets:['Ye sets ka sawal hai — union, intersection aur complement nikalne hain.','Har set ke elements likh kar common aur kul elements alag kiye jayenge; n(A∪B) ke formula se tasdeeq bhi hogi.','Union mein sab, intersection mein sirf common, complement mein jo set mein nahi.'],
+variation:['Ye variation ka sawal hai — aik cheez badalne se doosri kesy badalti hai.','Pehle di gayi values se constant k niklega, phir wohi k nayi values par lagega.','Jawab nayi shart par doosri cheez ki value hai; k poore sawal mein sabit rehta hai.'],
+binom:['Ye binomial theorem ka sawal hai — (a + b)ⁿ ki expansion ya koi khaas term.','General term T(r+1) = nCr · aⁿ⁻ʳ · bʳ lagega; khaas term ke liye pehle r dhoonda jayega.','Expansion ki har term isi pattern se banti hai; coefficients Pascal triangle wale hain.'],
+partial:['Ye partial fractions ka sawal hai — bare fraction ko chhote fractions mein torna hai.','Pehle denominator factorize hoga, phir har factor ke liye aik fraction likh kar coefficients compare kar ke A, B niklenge.','Chhote fractions ka jama asal fraction ke bilkul barabar hai.'],
+prob:['Ye probability ka sawal hai — kisi waqie ke hone ka chance.','Pehle kul outcomes, phir favourable outcomes gine jayenge; probability = favourable ÷ total. "Kam az kam aik" ho to complement wala tareeqa lagega.','Probability 0 matlab namumkin, 1 matlab pakka; darmiyan ki value chance batati hai.'],
+coord:['Ye coordinate geometry ka sawal hai — points, distance, slope aur line.','Distance, midpoint aur slope ke formulas lagenge; line ki equation y = mx + c ki shakal mein ayegi.','Jawab points ke darmiyan taluq batata hai: kitni doori, kis rukh mein line ja rahi hai.'],
+tri:['Ye triangle solver ka sawal hai — missing sides aur angles nikalne hain.','Di gayi maloomat ke mutabiq sine rule ya cosine rule lagega. Teeno angles ka jama 180° se check hoga.','Ye sides aur angles mil kar wohi triangle banate hain jo sawal mein diya gaya tha.'],
+vector:['Ye vectors ka sawal hai — magnitude, dot/cross product aur angle.','Har hisab component by component hoga: magnitude Pythagoras se, angle dot product se.','Dot product 0 ho to vectors perpendicular; cross product dono par perpendicular naya vector hai.'],
+conic:['Ye conic sections ka sawal hai — circle, parabola, ellipse ya hyperbola pehchanna hai.','Equation ki shakal se qisam pehchani jayegi, complete the square kar ke centre/vertex, focus aur eccentricity niklegi.','Ye maloomat conic ki shakal aur jagah mukammal tor par bayan karti hain.'],
+complex:['Ye complex numbers ka sawal hai — a + bi wali shakal.','Real aur imaginary hisse alag alag sambhale jayenge; i² = −1 har jagah yaad rakha jayega. Divide mein conjugate lagega.','Jawab a + bi ki shakal mein hai: a real hissa, b imaginary hissa.'],
+limit:['Ye limits ka sawal hai — x kisi value ke qareeb jaye to function kahan jata hai.','Pehle seedha value rakh kar dekha jayega. 0/0 aye to factorize/cancel ya rationalize kar ke phir value rakhi jayegi. Dono taraf se numeric check bhi hoga.','Limit woh value hai jis ke function qareeb jata hai, chahe wahan pohanchay ya na pohanchay.']};
+function planFor(id,inputs){
+  const p=PLANS[id];if(!p)return '';
+  const vals=Object.values(inputs||{}).map(v=>String(v).trim()).filter(Boolean).slice(0,3);
+  const q=vals.length?`<div class="plan-q">Sawal: <b>${escH(vals.join('  ·  '))}</b></div>`:'';
+  return `<div class="plan"><div class="plan-h">📋 Plan — sawal kesy solve hoga</div>${q}<p>${escH(p[0])} ${escH(p[1])}</p></div>`}
+function checkWaz(id,res){
+  const p=PLANS[id],matlab=p?p[2]:'';
+  const hasCheck=res.check&&res.check.length;
+  const tasdeeq=hasCheck
+    ?'Oopar wali tasdeeq mein jawab ko wapas asal sawal mein rakh kar dekha gaya hai — dono taraf barabar aya, is liye jawab pakka hai. Exam mein bhi aakhir mein ye check kar lene se ghalti pakri jati hai.'
+    :'Aakhir mein jawab ko asal sawal se mila kar parho: kya ye wohi cheez hai jo poochi gayi thi, aur unit/sign theek hai? Ye aadat exam mein number bachati hai.';
+  return `<div class="ck-waz"><b>Jawab ka matlab:</b> ${escH(matlab)} ${escH(tasdeeq)}</div>`}
+const WZ_KEY='multiple-calculator-wazahat-v1';
+let wzOn=true;try{wzOn=localStorage.getItem(WZ_KEY)!=='off'}catch(e){}
+function wzSave(){try{localStorage.setItem(WZ_KEY,wzOn?'on':'off')}catch(e){}}
+function renderRes(out,res,id){
+  const st=res.steps.map((s,i)=>`<li><span class="no">${i+1}</span><div class="sb"><div class="st">${s.t}</div>${s.m?`<div class="sm">${s.m}</div>`:''}${(s.lines||[]).map(l=>`<div class="sl">${l}</div>`).join('')}${s.n?`<div class="sn">${s.n}</div>`:''}${s.after?`<div class="sa">Now: <span class="math">${s.after}</span></div>`:''}<div class="waz"><b>Wazahat:</b> ${escH(wazFor(s.t))}</div></div></li>`).join('');
   out.innerHTML=`<section class="answer"><div class="lbl"><span class="dot">✓</span>Your answer</div><div class="ans">${res.answer}</div>${res.sub?`<div class="ans-sub">${res.sub}</div>`:''}</section>
-<section class="sheet"><div class="sheet-h"><h3>Full solution · step by step</h3><span class="sheet-actions"><button type="button" class="copy">Copy solution</button><button type="button" class="copy print-btn">Print</button></span></div><ol class="steps">${st}</ol>${res.check&&res.check.length?`<div class="check"><div class="ck-h">✓ Check</div>${res.check.map(c=>`<div class="ck">${c}</div>`).join('')}</div>`:''}</section>`;
+<section class="sheet${wzOn?'':' no-waz'}"><div class="sheet-h"><h3>Full solution · step by step</h3><span class="sheet-actions"><button type="button" class="copy wz-btn" aria-pressed="${wzOn}" title="Har step ki Roman Urdu wazahat on/off karo">Wazahat ${wzOn?'ON':'OFF'}</button><button type="button" class="copy">Copy solution</button><button type="button" class="copy print-btn">Print</button></span></div>${planFor(id,snapshotInputs(id))}<ol class="steps">${st}</ol><div class="check"><div class="ck-h">✓ Check — tasdeeq</div>${(res.check||[]).map(c=>`<div class="ck">${c}</div>`).join('')}${checkWaz(id,res)}</div></section>`;
   out.querySelector('.copy').addEventListener('click',e=>copyHal(out,e.currentTarget));
   const pb=out.querySelector('.print-btn');
   if(pb)pb.addEventListener('click',()=>window.print());
+  const wb=out.querySelector('.wz-btn');
+  if(wb)wb.addEventListener('click',()=>{wzOn=!wzOn;wzSave();
+    document.querySelectorAll('.sheet').forEach(sh=>sh.classList.toggle('no-waz',!wzOn));
+    document.querySelectorAll('.wz-btn').forEach(b=>{b.setAttribute('aria-pressed',wzOn);
+      b.textContent='Wazahat '+(wzOn?'ON':'OFF')})});
   if(res.afterRender)try{res.afterRender()}catch(e){console.error(e)}}
 function renderErr(out,e){
   const msg=e instanceof MErr?e.message:'This question could not be solved with this tool. Check it or write it another way.';
   out.innerHTML=`<div class="err" role="alert"><b>No answer given — please check the question</b><p>${escH(msg)}</p></div>`}
 function toText(el){let out='';for(const ch of el.childNodes){if(ch.nodeType===3){out+=ch.nodeValue;continue}if(ch.nodeType!==1)continue;const c=ch.classList;if(c.contains('copy'))continue;
+  if((c.contains('waz')||c.contains('plan')||c.contains('ck-waz'))&&ch.closest('.no-waz'))continue;
   if(c.contains('frac')){const n=toText(ch.querySelector('.n')).trim(),d=toText(ch.querySelector('.d')).trim();const w=s=>/^[\w.√]+$/.test(s)?s:`(${s})`;out+=`${w(n)}/${w(d)}`;continue}
   if(ch.tagName==='SUP'){const t=toText(ch);out+='^'+(t.length>1?`(${t})`:t);continue}
   if(ch.tagName==='SUB'){out+='_'+toText(ch);continue}
@@ -2827,7 +3040,7 @@ function run(id,opts={}){
   const out=$('#'+id+'-out');if(!out)return false;
   try{
     const res=RUN[id]();
-    renderRes(out,res);out.classList.remove('stale');done[id]=true;
+    renderRes(out,res,id);out.classList.remove('stale');done[id]=true;
     if(id==='calc'){const a=out.querySelector('.ans');
       if(a)lastAns=toText(a).replace(/≈/g,'').replace(/−/g,'-').replace(/\s+/g,'').trim()}
     if(opts.record!==false){
